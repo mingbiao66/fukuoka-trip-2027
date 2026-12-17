@@ -1,0 +1,2375 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>福岡 8 天 7 夜｜家族自由行隨身 App</title>
+  <style>
+    :root {
+      --bg: #F6F7FB;
+      --card: #FFFFFF;
+      --primary: #1D4ED8;
+      --primary-dark: #1E3A8A;
+      --primary-soft: #EFF6FF;
+      --primary-border: #BFDBFE;
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --danger-border: #FECACA;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --success: #059669;
+      --success-soft: #ECFDF5;
+      --success-border: #A7F3D0;
+      --orange: #C2410C;
+      --offroute-bg: #FFF7ED;
+      --offroute-border: #FED7AA;
+      --backup-bg: #F1F5F9;
+      --text: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --nav-height: 64px;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #E2E8F0;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-size: 15px;
+      line-height: 1.48;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      box-shadow: 0 0 28px rgba(15, 23, 42, 0.12);
+      padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 22px);
+    }
+
+    /* 頂部標題列 */
+    .app-header {
+      background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      padding: 12px 16px 10px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(29, 78, 216, 0.25);
+    }
+    .app-header h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .app-header .ver-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+    .app-header .subtitle {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      opacity: 0.92;
+    }
+
+    .main-content {
+      padding: 10px 12px 16px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .hidden { display: none !important; }
+    .muted { color: var(--text-muted); font-size: 12px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .flex-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    /* 極簡單行天氣條（預設收合） */
+    .weather-strip-wrap {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .weather-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 10px;
+      min-height: 38px;
+      gap: 8px;
+    }
+    .weather-strip-left {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .weather-strip-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .w-mini-btn {
+      border: 1px solid var(--primary-border);
+      background: #FFFFFF;
+      color: var(--primary);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+    .weather-drawer {
+      border-top: 1px solid var(--primary-border);
+      background: #FFFFFF;
+      padding: 9px 11px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .weather-drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 7px 0;
+    }
+    .weather-day-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 7px;
+      font-size: 11.5px;
+      line-height: 1.38;
+      text-align: center;
+    }
+    .weather-tip {
+      font-size: 11.5px;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      margin-bottom: 6px;
+    }
+
+    /* 卡片樣式 */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .card.backup-card {
+      background: var(--backup-bg);
+      border: 1px dashed #94A3B8;
+    }
+    .card.locked-card {
+      border-left: 4px solid var(--danger);
+    }
+    .card.note-card {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .group-divider {
+      font-size: 12px;
+      font-weight: 800;
+      color: #334155;
+      background: #E2E8F0;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin: 12px 0 8px;
+      display: inline-block;
+    }
+    .group-divider.offroute-div {
+      background: var(--offroute-bg);
+      color: var(--orange);
+      border: 1px solid var(--offroute-border);
+    }
+
+    /* 按鈕 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.08s ease, opacity 0.12s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-sm { font-size: 12px; padding: 6px 10px; border-radius: 8px; min-height: 32px; }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
+    .btn-emerald { background: var(--success-soft); color: var(--success); border: 1px solid var(--success-border); }
+    .btn-outline { background: #FFFFFF; color: var(--text); border: 1px solid var(--border); }
+    .btn-danger-outline { background: #FFFFFF; color: var(--danger); border: 1px solid var(--danger-border); }
+    .action-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+    /* Badge 標籤 */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      line-height: 1.35;
+    }
+    .badge-locked { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+    .badge-soft { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
+    .badge-emerald { background: var(--success-soft); color: var(--success); border: 1px solid var(--success-border); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge-backup { background: #E2E8F0; color: #334155; }
+    .badge-offroute { background: var(--offroute-bg); color: var(--orange); border: 1px solid var(--offroute-border); }
+    .badge-cat { background: #F1F5F9; color: #475569; border: 1px solid #E2E8F0; }
+
+    /* 橫向日期列 */
+    .day-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 8px;
+      scrollbar-width: none;
+    }
+    .day-strip::-webkit-scrollbar { display: none; }
+    .day-pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border-radius: 11px;
+      padding: 6px 11px;
+      text-align: center;
+      cursor: pointer;
+      min-width: 62px;
+      font-family: inherit;
+    }
+    .day-pill .dp-day { font-size: 12px; font-weight: 800; color: var(--text); display: block; }
+    .day-pill .dp-date { font-size: 10.5px; color: var(--text-muted); display: block; margin-top: 1px; }
+    .day-pill.active { background: var(--primary); border-color: var(--primary); }
+    .day-pill.active .dp-day, .day-pill.active .dp-date { color: #FFFFFF; }
+
+    /* 彈性微調控制列 */
+    .flex-controls {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+    }
+    .shift-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-label input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+    /* 行程卡片內容 */
+    .it-time {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      background: #F1F5F9;
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-variant-numeric: tabular-nums;
+    }
+    .it-time.locked {
+      color: var(--danger);
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+    }
+    .it-title { font-size: 15px; font-weight: 800; margin: 6px 0 3px; color: var(--text); }
+    .it-mode { font-size: 13px; color: var(--text-secondary); margin: 2px 0; }
+    .it-note { font-size: 12.5px; color: var(--text-muted); margin: 4px 0 0; }
+    details.planb-details {
+      margin-top: 8px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+    }
+    details.planb-details summary {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      list-style: none;
+    }
+    details.planb-details summary::-webkit-details-marker { display: none; }
+    details.planb-details p { margin: 5px 0 0; font-size: 12.5px; color: var(--text-secondary); }
+
+    /* 子分頁切換器 */
+    .subtabs-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      background: #E2E8F0;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .subtabs-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #E2E8F0;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .subtab-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .subtab-btn.active {
+      background: #FFFFFF;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    /* 篩選膠囊 */
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 8px;
+      scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .filter-pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: #475569;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    /* 表單元件 */
+    .form-group { margin-bottom: 9px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 3px; }
+    .input, select {
+      width: 100%;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #FFFFFF;
+    }
+    .input:focus, select:focus { outline: 2px solid #93C5FD; border-color: var(--primary); }
+
+    /* 必買商品卡片與 84x84 縮圖 */
+    .mustbuy-card { display: flex; gap: 12px; align-items: flex-start; }
+    .mustbuy-thumb-wrap {
+      flex: 0 0 84px;
+      width: 84px;
+      height: 84px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .mustbuy-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 4px;
+      gap: 2px;
+    }
+    .mustbuy-body { flex: 1; min-width: 0; }
+
+    /* 交通表格與站名複製晶片 */
+    .table-scroll { overflow-x: auto; }
+    table.mini-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.mini-table th, table.mini-table td { border: 1px solid var(--border); padding: 6px; text-align: left; vertical-align: top; }
+    table.mini-table th { background: #F1F5F9; font-weight: 800; color: var(--primary-dark); }
+    .stop-chip {
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      cursor: pointer;
+    }
+    .stop-chip:active { transform: scale(0.96); }
+
+    /* 頁尾標註 */
+    .attribution-footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 8px 6px 2px;
+    }
+
+    /* 底部固定 5 分頁導覽列 */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 50;
+      box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.06);
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    .nav-btn .nav-icon { font-size: 19px; line-height: 1; }
+    .nav-btn.active { color: var(--primary); }
+
+    /* 全螢幕燈箱 Modal */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .lightbox-overlay img {
+      max-width: 100%;
+      max-height: 66vh;
+      border-radius: 12px;
+      background: #FFFFFF;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+    .lightbox-caption { color: #FFFFFF; font-size: 16px; font-weight: 800; margin-top: 12px; text-align: center; }
+    .lightbox-meta { color: #CBD5E1; font-size: 13px; margin-top: 4px; text-align: center; max-width: 90vw; }
+    .lightbox-actions { display: flex; gap: 10px; margin-top: 14px; }
+
+    /* 勾選清單 */
+    .check-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #F1F5F9; }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input[type="checkbox"] { width: 19px; height: 19px; accent-color: var(--success); flex-shrink: 0; }
+    .check-item.done span { text-decoration: line-through; color: #94A3B8; }
+
+    /* 確認對話框 */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 250;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 18px;
+      width: 100%;
+      max-width: 340px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+    }
+
+    /* Toast 通知 */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 300;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <h1>
+        <span>🇯🇵 福岡 8 天 7 夜｜家族自由行</span>
+        <span class="ver-pill">v2.4</span>
+      </h1>
+      <p class="subtitle">2027/1/19–1/26 · 3 大 1 小 · Mystays 福岡天神</p>
+    </header>
+
+    <main class="main-content">
+      <!-- ==================== TAB 1：行程 ==================== -->
+      <section id="tab-itinerary" class="tab-panel active">
+        <div class="weather-strip-wrap">
+          <div class="weather-strip">
+            <div class="weather-strip-left" id="weather-compact-text">⛅ 福岡市區 載入中...</div>
+            <div class="weather-strip-right">
+              <button type="button" class="w-mini-btn" id="btn-weather-toggle">詳情 ▾</button>
+            </div>
+          </div>
+          <div class="weather-drawer hidden" id="weather-drawer">
+            <div class="row-between">
+              <strong id="weather-drawer-city">福岡市區 3 日預報</strong>
+              <button type="button" class="w-mini-btn" id="btn-refresh-weather">↻ 更新</button>
+            </div>
+            <div class="weather-drawer-grid" id="weather-drawer-grid">
+              <div class="weather-day-box" style="grid-column:1 / -1;">尚無預報資料</div>
+            </div>
+            <div class="weather-tip">🧣 1 月九州早晚偏冷（約 3–10°C），建議採洋蔥式穿搭並備防風外套與暖暖包。</div>
+            <div class="row-between" style="flex-wrap:wrap;gap:4px;">
+              <span class="muted" id="weather-drawer-meta" style="font-size:11px;">尚未更新</span>
+              <a href="https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=400010&amp;lang=cn_zt" target="_blank" rel="noopener" style="font-size:11.5px;color:var(--primary);font-weight:700;text-decoration:none;">日本氣象廳繁中 ↗</a>
+            </div>
+            <div class="muted" style="font-size:10.5px;margin-top:4px;">資料來源：Open-Meteo (CC BY 4.0)</div>
+          </div>
+        </div>
+
+        <div class="day-strip" id="day-strip"></div>
+
+        <div style="margin:2px 2px 8px;">
+          <div id="day-heading" style="font-size:16px;font-weight:800;color:var(--text);"></div>
+          <div id="day-subheading" class="muted"></div>
+        </div>
+
+        <div class="flex-controls">
+          <div class="row-between" style="margin-bottom:6px;">
+            <span style="font-size:12.5px;font-weight:800;">⏱️ 彈性微調（不動鎖定線）</span>
+            <span id="shift-badge" class="badge badge-soft">+0分</span>
+          </div>
+          <div class="row-between" style="flex-wrap:wrap;gap:6px;">
+            <div class="shift-group">
+              <button type="button" class="btn btn-outline btn-sm" data-shift="-15">-15分</button>
+              <button type="button" class="btn btn-soft btn-sm" data-shift="15">+15分</button>
+              <button type="button" class="btn btn-soft btn-sm" data-shift="30">+30分</button>
+              <button type="button" class="btn btn-outline btn-sm" data-shift="0">重設</button>
+            </div>
+            <label class="toggle-label">
+              <input type="checkbox" id="toggle-backups" />
+              顯示灰底備案
+            </label>
+          </div>
+        </div>
+
+        <div id="itinerary-list"></div>
+        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.4</div>
+      </section>
+
+      <!-- ==================== TAB 2：逛吃（2 子分頁） ==================== -->
+      <section id="tab-explore" class="tab-panel">
+        <div class="subtabs-2">
+          <button type="button" class="subtab-btn active" data-explore-tab="wishlist">鼠逼必去清單</button>
+          <button type="button" class="subtab-btn" data-explore-tab="food">附近推薦餐廳</button>
+        </div>
+
+        <!-- 子分頁 1：鼠逼必去清單 -->
+        <div id="explore-wishlist">
+          <div class="row-between" style="margin-bottom:6px;">
+            <div>
+              <span style="font-weight:800;font-size:15px;">🐹 鼠逼必去清單</span>
+              <span class="muted" id="wish-count" style="margin-left:6px;">已去 0 / 16</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-toggle-wish-form">+ 新增店家</button>
+          </div>
+
+          <div class="filter-pills" id="wish-area-filters"></div>
+
+          <form id="wish-form" class="card hidden">
+            <div class="section-title" id="wish-form-title">新增店家</div>
+            <input type="hidden" id="wish-edit-id" />
+            <div class="form-group">
+              <label for="wish-name">店名 *</label>
+              <input id="wish-name" class="input" type="text" placeholder="例如：駿河屋、寶可夢中心" required />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div class="form-group">
+                <label for="wish-area">區域</label>
+                <input id="wish-area" class="input" type="text" placeholder="博多(DAY1) / 北九州(DAY5) / 天神(DAY7) / 不順路" />
+              </div>
+              <div class="form-group">
+                <label for="wish-cat">分類</label>
+                <input id="wish-cat" class="input" type="text" placeholder="角色周邊 / 動漫二手 / 書店" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="wish-note">樓層 / 營業時間 / 備註</label>
+              <input id="wish-note" class="input" type="text" placeholder="例如：博多マルイ 7樓 10:00–21:00" />
+            </div>
+            <div class="form-group">
+              <label for="wish-url">Google 地圖連結（選填）</label>
+              <input id="wish-url" class="input" type="url" placeholder="https://maps.app.goo.gl/..." />
+            </div>
+            <div class="action-row">
+              <button type="submit" class="btn btn-primary" style="flex:1;">儲存店家</button>
+              <button type="button" class="btn btn-outline" id="btn-cancel-wish">取消</button>
+            </div>
+          </form>
+
+          <div id="wishlist-container"></div>
+        </div>
+
+        <!-- 子分頁 2：附近推薦餐廳 -->
+        <div id="explore-food" class="hidden">
+          <div class="row-between" style="margin-bottom:6px;">
+            <span style="font-weight:800;font-size:15px;">🍽️ 附近推薦餐廳</span>
+            <button type="button" class="btn btn-soft btn-sm" id="btn-toggle-food-form">+ 新增餐廳</button>
+          </div>
+          <div class="filter-pills" id="food-filters"></div>
+
+          <form id="food-form" class="card hidden">
+            <div class="section-title" id="food-form-title">新增口袋餐廳</div>
+            <input type="hidden" id="food-edit-id" />
+            <div class="form-group">
+              <label for="food-name">餐廳名稱 *</label>
+              <input id="food-name" class="input" type="text" required placeholder="例如：焼肉ライク" />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div class="form-group">
+                <label for="food-cat">分類</label>
+                <select id="food-cat">
+                  <option value="燒肉">燒肉</option>
+                  <option value="拉麵">拉麵</option>
+                  <option value="早餐">早餐</option>
+                  <option value="涮涮鍋">涮涮鍋</option>
+                  <option value="迴轉壽司">迴轉壽司</option>
+                  <option value="其他">其他</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="food-area">區域（選填）</label>
+                <input id="food-area" class="input" type="text" placeholder="天神 / 博多 / 小倉" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="food-note">備註（選填）</label>
+              <input id="food-note" class="input" type="text" placeholder="營業時間、點餐方式或特色" />
+            </div>
+            <div class="form-group">
+              <label for="food-url">Google 地圖連結（選填）</label>
+              <input id="food-url" class="input" type="url" placeholder="https://maps.app.goo.gl/..." />
+            </div>
+            <div class="action-row">
+              <button type="submit" class="btn btn-primary" style="flex:1;">儲存餐廳</button>
+              <button type="button" class="btn btn-outline" id="btn-cancel-food">取消</button>
+            </div>
+          </form>
+
+          <div id="food-container"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3：必買（無預估總金額與待買剩餘） ==================== -->
+      <section id="tab-mustbuy" class="tab-panel">
+        <div class="subtabs-3">
+          <button type="button" class="subtab-btn active" data-mbview="all">全部</button>
+          <button type="button" class="subtab-btn" data-mbview="items">必買商品</button>
+          <button type="button" class="subtab-btn" data-mbview="coupons">優惠券</button>
+        </div>
+
+        <div id="mb-section-items">
+          <div class="card">
+            <div class="row-between">
+              <div>
+                <div style="font-weight:800;font-size:15px;">🛍️ 必買商品清單</div>
+                <div class="muted" id="mb-progress-text">已買 0 / 5</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-toggle-mb-form">+ 新增必買商品</button>
+            </div>
+            <div class="filter-pills" id="mb-status-filters" style="padding:8px 0 0;">
+              <button type="button" class="filter-pill active" data-mbstatus="all">全部</button>
+              <button type="button" class="filter-pill" data-mbstatus="pending">待買</button>
+              <button type="button" class="filter-pill" data-mbstatus="bought">已買</button>
+            </div>
+          </div>
+
+          <form id="mb-form" class="card hidden">
+            <div class="section-title" id="mb-form-title">新增必買商品</div>
+            <input type="hidden" id="mb-edit-id" />
+            <div class="form-group">
+              <label for="mb-name">商品名稱 *</label>
+              <input id="mb-name" class="input" type="text" placeholder="例如：全家魷魚絲、藥妝" required />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div class="form-group">
+                <label for="mb-price">參考價格 ¥（選填）</label>
+                <input id="mb-price" class="input" type="number" min="0" placeholder="例如：480" />
+              </div>
+              <div class="form-group">
+                <label for="mb-place">購買地點／分類（選填）</label>
+                <input id="mb-place" class="input" type="text" placeholder="超市 / 博多阪急" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="mb-img">圖片連結 URL（選填）</label>
+              <input id="mb-img" class="input" type="url" placeholder="https://..." />
+              <div id="mb-img-preview-wrap" class="hidden" style="margin-top:8px;">
+                <img id="mb-img-preview" alt="預覽圖" referrerpolicy="no-referrer" style="width:88px;height:88px;object-fit:cover;border-radius:10px;border:1px solid var(--border);" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="mb-map">地圖連結 URL（選填）</label>
+              <input id="mb-map" class="input" type="url" placeholder="https://maps.app.goo.gl/..." />
+            </div>
+            <div class="form-group">
+              <label for="mb-note">備註（選填）</label>
+              <input id="mb-note" class="input" type="text" placeholder="樓層、規格、哪裡買最方便" />
+            </div>
+            <div class="action-row">
+              <button type="submit" class="btn btn-primary" style="flex:1;">儲存商品</button>
+              <button type="button" class="btn btn-outline" id="btn-cancel-mb">取消</button>
+            </div>
+          </form>
+
+          <div id="mb-items-container"></div>
+        </div>
+
+        <div id="mb-section-coupons" style="margin-top:14px;">
+          <div class="row-between" style="margin-bottom:8px;">
+            <span style="font-weight:800;font-size:15px;">🎟️ 免稅與商家優惠券</span>
+            <button type="button" class="btn btn-soft btn-sm" id="btn-toggle-coupon-form">+ 新增優惠券</button>
+          </div>
+
+          <form id="coupon-form" class="card hidden">
+            <div class="section-title" id="coupon-form-title">新增優惠券</div>
+            <input type="hidden" id="coupon-edit-id" />
+            <div class="form-group">
+              <label for="coupon-name">店家名稱 *</label>
+              <input id="coupon-name" class="input" type="text" placeholder="例如：松本清" required />
+            </div>
+            <div class="form-group">
+              <label for="coupon-note">折扣／備註</label>
+              <input id="coupon-note" class="input" type="text" placeholder="折扣條件與使用說明" />
+            </div>
+            <div class="form-group">
+              <label for="coupon-url">優惠券連結 URL（選填）</label>
+              <input id="coupon-url" class="input" type="url" placeholder="https://..." />
+            </div>
+            <div class="action-row">
+              <button type="submit" class="btn btn-primary" style="flex:1;">儲存優惠券</button>
+              <button type="button" class="btn btn-outline" id="btn-cancel-coupon">取消</button>
+            </div>
+          </form>
+
+          <div id="mb-coupons-container"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4：交通 ==================== -->
+      <section id="tab-transit" class="tab-panel">
+        <div class="card">
+          <div class="section-title">📋 日文站名一鍵複製（查にしてつバスナビ用）</div>
+          <div class="flex-wrap" id="quick-stop-chips"></div>
+        </div>
+
+        <div class="card note-card">
+          <div class="section-title">🎫 DAY 5 博多站筑紫口・新幹線換票提醒</div>
+          <p class="it-mode" style="margin-bottom:5px;"><strong>當日才可領票！</strong>請至 JR 博多站<strong>筑紫口</strong>新幹線剪票口旁，認明設有<strong>護照掃描台</strong>的 JR 西日本綠色售票機（<code>みどりの券売機プラス</code>）兌換自由席車票。</p>
+          <p class="it-mode" style="margin:0;">務必備齊 <strong>KKday QR Code ＋ 4 本護照</strong>；JR 在來線小學生請直接刷兒童半價 Suica 或購兒童票。</p>
+        </div>
+
+        <div class="card">
+          <div class="section-title">🚆 DAY 5 八幡站回程列車 3 秒辨識表</div>
+          <p class="it-note" style="margin:0 0 6px;color:var(--danger);font-weight:700;">網頁藍字 ≠ 實體 LED 顏色！請直接認明車頭漢字種別：</p>
+          <div class="table-scroll">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>車種</th>
+                  <th>實體車頭 LED</th>
+                  <th>直接刷 Suica</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>快速</strong></td>
+                  <td style="color:#DC2626;font-weight:700;">紅字「快速」</td>
+                  <td style="color:#059669;font-weight:700;">可（停站最少、最快）</td>
+                </tr>
+                <tr>
+                  <td><strong>区間快速</strong></td>
+                  <td style="color:#059669;font-weight:700;">綠字「区間快速」</td>
+                  <td style="color:#059669;font-weight:700;">可（半程各停）</td>
+                </tr>
+                <tr>
+                  <td><strong>普通</strong></td>
+                  <td>橘／白字「普通」</td>
+                  <td style="color:#059669;font-weight:700;">可（站站停）</td>
+                </tr>
+                <tr>
+                  <td><strong>特急</strong></td>
+                  <td style="color:#DC2626;font-weight:700;">流線型車頭「特急」</td>
+                  <td style="color:#DC2626;font-weight:700;">不要搭（需另購特急券）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="it-note" style="color:var(--danger);font-weight:700;margin-top:6px;">⚠️ 避開終點站寫「直方（筑豊経由）」（轉筑豐本線不到博多）與「遠賀川」（只開到半路）的班次！</p>
+        </div>
+
+        <div class="card">
+          <div class="section-title">🚌 DAY 6 週日西鐵巴士「兒童 ¥50 優惠」＆轉乘口訣</div>
+          <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--text-secondary);">
+            <li style="margin-bottom:5px;"><strong>兒童 ¥50 優惠（週日限定）：</strong>小學生搭西鐵公車<strong>上車抽整理券、下車不刷卡</strong>，將整理券＋<strong>¥50 硬幣</strong>投入運賃箱並對司機說 <strong>「Kodomo desu」</strong>。</li>
+            <li style="margin-bottom:5px;"><strong>太宰府 → LaLaport 轉乘：</strong>搭西鐵電車經 <code>西鉄二日市</code> 後，務必在 <strong>「西鐵大橋站（東口）」</strong> 下車轉乘直行接駁巴士，別一路坐回天神。</li>
+            <li><strong>平日兒童半價：</strong>DAY 3、DAY 4 搭公車若使用無記名 Suica，下車刷卡前先告知司機 <strong>「Kodomo desu」</strong> 再感應半價。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5：工具（無簡易記帳） ==================== -->
+      <section id="tab-tools" class="tab-panel">
+        <div class="card">
+          <div class="row-between">
+            <div class="section-title" style="margin:0;">✅ 行前＆隨身勾選清單</div>
+            <span class="muted" id="cl-count">0 / 9</span>
+          </div>
+          <div id="checklist-container" style="margin-top:6px;"></div>
+          <form id="cl-form" style="display:flex;gap:6px;margin-top:8px;">
+            <input id="cl-new" class="input" type="text" placeholder="新增檢查項目..." required />
+            <button type="submit" class="btn btn-soft btn-sm">加入</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="section-title">💱 日幣 ⇄ 台幣快速換算</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px;">
+            <div class="form-group" style="margin:0;">
+              <label for="fx-rate">匯率 (1 JPY)</label>
+              <input id="fx-rate" class="input" type="number" step="0.001" value="0.215" />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="fx-jpy">日幣 ¥</label>
+              <input id="fx-jpy" class="input" type="number" value="1000" />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="fx-twd">台幣 NT$</label>
+              <input id="fx-twd" class="input" type="number" value="215" />
+            </div>
+          </div>
+          <div class="action-row" style="margin:0 0 8px;">
+            <button type="button" class="btn btn-outline btn-sm fx-preset" data-jpy="500">¥500</button>
+            <button type="button" class="btn btn-outline btn-sm fx-preset" data-jpy="1000">¥1,000</button>
+            <button type="button" class="btn btn-outline btn-sm fx-preset" data-jpy="5000">¥5,000</button>
+            <button type="button" class="btn btn-outline btn-sm fx-preset" data-jpy="10000">¥10,000</button>
+          </div>
+          <label class="toggle-label" style="margin:0;">
+            <input type="checkbox" id="fx-taxfree" />
+            扣 10% 退稅預覽
+          </label>
+        </div>
+
+        <div class="card">
+          <div class="section-title">💾 資料備份（JSON 匯出／匯入）</div>
+          <div class="action-row" style="margin-top:4px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-export-json" style="flex:1;">匯出備份 JSON</button>
+            <label class="btn btn-outline btn-sm" style="flex:1;cursor:pointer;">
+              匯入備份 JSON
+              <input type="file" id="input-import-json" accept="application/json" style="display:none;" />
+            </label>
+          </div>
+          <div class="action-row" style="margin-top:8px;">
+            <button type="button" class="btn btn-danger-outline btn-sm" id="btn-reset-defaults" style="width:100%;">重置預設資料</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">🔗 常用外部捷徑</div>
+          <div class="action-row" style="margin-top:4px;">
+            <a class="btn btn-outline btn-sm" href="https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=400010&amp;lang=cn_zt" target="_blank" rel="noopener">日本氣象廳（繁中）↗</a>
+            <a class="btn btn-outline btn-sm" href="https://jik.nishitetsu.jp/" target="_blank" rel="noopener">にしてつバスナビ ↗</a>
+            <a class="btn btn-outline btn-sm" href="https://subway.city.fukuoka.lg.jp/fare/card/fami.php" target="_blank" rel="noopener">福岡地鐵優惠票券 ↗</a>
+            <a class="btn btn-outline btn-sm" href="https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28351" target="_blank" rel="noopener">JR 八幡站時刻表 ↗</a>
+          </div>
+        </div>
+
+        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.4</div>
+      </section>
+    </main>
+
+    <!-- 固定 5 分頁底部導覽列 -->
+    <nav class="bottom-nav" aria-label="主導覽">
+      <button type="button" class="nav-btn active" data-tab="itinerary"><span class="nav-icon">📅</span><span>行程</span></button>
+      <button type="button" class="nav-btn" data-tab="explore"><span class="nav-icon">🛍️</span><span>逛吃</span></button>
+      <button type="button" class="nav-btn" data-tab="mustbuy"><span class="nav-icon">🛒</span><span>必買</span></button>
+      <button type="button" class="nav-btn" data-tab="transit"><span class="nav-icon">🚌</span><span>交通</span></button>
+      <button type="button" class="nav-btn" data-tab="tools"><span class="nav-icon">🧰</span><span>工具</span></button>
+    </nav>
+
+    <!-- 全螢幕圖片燈箱 Modal -->
+    <div id="lightbox" class="lightbox-overlay hidden">
+      <img id="lightbox-img" alt="圖片放大預覽" referrerpolicy="no-referrer" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+      <div id="lightbox-meta" class="lightbox-meta"></div>
+      <div class="lightbox-actions">
+        <a id="lightbox-open-orig" class="btn btn-soft btn-sm" href="#" target="_blank" rel="noopener">開啟原圖 ↗</a>
+        <button type="button" class="btn btn-outline btn-sm" id="lightbox-close">關閉</button>
+      </div>
+    </div>
+
+    <!-- 自訂確認視窗 -->
+    <div id="confirm-modal" class="modal-overlay hidden">
+      <div class="modal-box">
+        <div id="confirm-title" style="font-size:16px;font-weight:800;margin-bottom:8px;">確認動作</div>
+        <div id="confirm-msg" style="font-size:13.5px;color:var(--text-secondary);margin-bottom:14px;"></div>
+        <div class="action-row" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-outline btn-sm" id="confirm-cancel">取消</button>
+          <button type="button" class="btn btn-primary btn-sm" id="confirm-ok">確定</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script>
+    'use strict';
+
+    const STORAGE_KEY = 'fukuoka_trip_app_v2';
+    const SEED_VERSION = 'v2.4';
+
+    /* 安全 HTML 跳脫與網址驗證 */
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(url) {
+      if (!url) return '';
+      const trimmed = String(url).trim();
+      return /^https?:\/\//i.test(trimmed) ? trimmed : '';
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    let confirmCallback = null;
+    function openConfirm(title, message, onOk) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-msg').textContent = message;
+      confirmCallback = onOk;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function copyText(text) {
+      const fallback = () => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('已複製：' + text);
+        } catch (e) {
+          showToast('請手動複製：' + text);
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('已複製：' + text)).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    /* 同步平移起訖時間（如 12:30~13:00 +15分 -> 12:45~13:15） */
+    function shiftTimeStr(timeStr, offsetMin) {
+      if (!offsetMin || !timeStr) return timeStr;
+      return String(timeStr).replace(/\b(\d{2}):(\d{2})\b/g, (_, hh, mm) => {
+        let total = parseInt(hh, 10) * 60 + parseInt(mm, 10) + offsetMin;
+        total = ((total % 1440) + 1440) % 1440;
+        return String(Math.floor(total / 60)).padStart(2, '0') + ':' + String(total % 60).padStart(2, '0');
+      });
+    }
+
+    function gmapDirUrl(origin, dest) {
+      return 'https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=' +
+        encodeURIComponent(origin) + '&destination=' + encodeURIComponent(dest);
+    }
+
+    function gmapSearchUrl(query) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+    }
+
+    /* 天氣城市座標 */
+    const WEATHER_CITIES = {
+      fukuoka: { name: '福岡市區', lat: 33.60, lon: 130.42 },
+      yufuin: { name: '由布院', lat: 33.26, lon: 131.35 },
+      kitakyushu: { name: '北九州', lat: 33.85, lon: 130.85 },
+      dazaifu: { name: '太宰府', lat: 33.51, lon: 130.52 }
+    };
+
+    /* 預設 5 筆必買商品 */
+    const DEFAULT_MUSTBUYS = [
+      {
+        id: 'mb_strawberry',
+        name: '草莓',
+        price: null,
+        place: '超市/百貨',
+        imageUrl: 'https://hips.hearstapps.com/hmg-prod/images/fotojet-3-67244f3a89dd9.jpg',
+        mapUrl: '',
+        note: '當季草莓',
+        bought: false
+      },
+      {
+        id: 'mb_squid',
+        name: '全家魷魚絲',
+        price: 480,
+        place: '全家便利商店',
+        imageUrl: 'https://www.family.co.jp/content/dam/family/goods/5011223.jpg',
+        mapUrl: '',
+        note: '',
+        bought: false
+      },
+      {
+        id: 'mb_oyster_soy',
+        name: '日本東丸牡蠣醬油',
+        price: 451,
+        place: '超市',
+        imageUrl: 'https://makeshop-multi-images.akamaized.net/hgmarushoyu/itemimages/000000000005_8HLBs6j.jpg',
+        mapUrl: '',
+        note: '',
+        bought: false
+      },
+      {
+        id: 'mb_shimamoto_mentaiko',
+        name: '島本明太子醬',
+        price: 600,
+        place: '博多阪急地下1樓、博多辛子明太子島本-博多站前店',
+        imageUrl: 'https://static.gltjp.com/glt/data/article/22000/21278/20260114_023954_77be0381_w1920.webp',
+        mapUrl: 'https://maps.app.goo.gl/sD1GRmsSBYmkhbWw6',
+        note: '博多阪急地下1樓、博多辛子明太子島本-博多站前店',
+        bought: false
+      },
+      {
+        id: 'mb_muji_grill',
+        name: '無印良品-微波烤盤',
+        price: 6990,
+        place: '無印良品',
+        imageUrl: 'https://tshop.r10s.com/091/b5a/71bc/e1f4/be10/9323/b180/450fe8ac77871f7369f91b.jpg',
+        mapUrl: '',
+        note: '',
+        bought: false
+      }
+    ];
+
+    /* 預設 3 筆優惠券 */
+    const DEFAULT_COUPONS = [
+      { id: 'cp_all', name: '優惠券大集合', note: '各大藥妝、百貨與免稅商家優惠券總覽', url: 'https://www.taxfreeshops.jp/zhtw/tieup/2' },
+      { id: 'cp_donki', name: '驚安殿堂 Donki', note: '唐吉訶德免稅＋滿額折扣電子優惠券', url: 'https://japanportal.donki-global.com/coupon/cp001_zhtw.html' },
+      { id: 'cp_bic', name: 'Bic Camera', note: '電器／藥妝免稅＋最高 7% 折扣券', url: 'https://www.taxfreeshops.jp/img/tieup2/coupon_zhtw.png?v=20261028' }
+    ];
+
+    /* 預設 16 筆鼠逼必去清單 */
+    const DEFAULT_STORES = [
+      { id: 'wl_01', order: 1, name: 'サンリオギャラリー 博多店', area: '博多(DAY1)', filterKey: '博多', category: '角色周邊', offRoute: false, note: '博多一番街/博多站周邊 10:00–20:30', mapUrl: 'https://maps.app.goo.gl/26kzEihjTJSGBhJ6A', visited: false },
+      { id: 'wl_02', order: 2, name: 'らしんばん博多マルイ店', area: '博多(DAY1)', filterKey: '博多', category: '動漫二手', offRoute: false, note: '博多マルイ 7樓 10:00–21:00', mapUrl: 'https://maps.app.goo.gl/cthnnRDkpZ3w457Z6', visited: false },
+      { id: 'wl_03', order: 3, name: '駿河屋 博多マルイ店', area: '博多(DAY1)', filterKey: '博多', category: '動漫二手', offRoute: false, note: '博多マルイ 7樓 10:00–21:00', mapUrl: 'https://maps.app.goo.gl/z2e3zyoh952zJyk36', visited: false },
+      { id: 'wl_04', order: 4, name: 'HMV&BOOKS HAKATA', area: '博多(DAY1)', filterKey: '博多', category: '唱片書籍', offRoute: false, note: '博多マルイ 6樓 10:00–21:00', mapUrl: 'https://maps.app.goo.gl/EPDUQPP2fA7qUQfu7', visited: false },
+      { id: 'wl_05', order: 5, name: '丸善 博多店', area: '博多(DAY1)', filterKey: '博多', category: '書店文具', offRoute: false, note: 'JR博多城 AMU PLAZA 8樓 10:00–20:00', mapUrl: 'https://maps.app.goo.gl/dwPqKtdCfbBJy1jc9', visited: false },
+      { id: 'wl_06', order: 6, name: 'タワーレコード アミュプラザ博多店', area: '博多(DAY1)', filterKey: '博多', category: '唱片周邊', offRoute: false, note: 'JR博多城 AMU PLAZA 7樓 10:00–20:00', mapUrl: 'https://maps.app.goo.gl/TStG3x9FSVaW77Xr6', visited: false },
+      { id: 'wl_07', order: 7, name: '紀伊國屋書店 福岡本店', area: '博多(DAY1)', filterKey: '博多', category: '書店', offRoute: false, note: '博多巴士總站 6樓 10:00–21:00', mapUrl: 'https://maps.app.goo.gl/Wxgh45k1We5gy4Sm6', visited: false },
+      { id: 'wl_08', order: 8, name: '駿河屋 小倉あるあるCity店 1号店・2号店', area: '北九州(DAY5)', filterKey: '北九州', category: '動漫二手', offRoute: false, note: 'Aruaru City 1樓/2樓 11:00–20:00', mapUrl: 'https://maps.app.goo.gl/PWmfvz8pDGZGR33q8', visited: false },
+      { id: 'wl_09', order: 9, name: '六本松 蔦屋書店', area: '六本松(DAY7)', filterKey: '六本松', category: '書店選物', offRoute: false, note: '六本松421 2樓 09:00–22:00', mapUrl: 'https://maps.app.goo.gl/BqV6ukjNjw5rBhef6', visited: false },
+      { id: 'wl_10', order: 10, name: '天神Kyara公園KiddyLand 福岡Parco店', area: '天神(DAY7)', filterKey: '天神', category: '角色周邊', offRoute: false, note: '福岡PARCO 本館8樓 10:00–20:30', mapUrl: 'https://maps.app.goo.gl/pn74rXsfw4Mk8n7G7', visited: false },
+      { id: 'wl_11', order: 11, name: 'タワーレコード 福岡パルコ店', area: '天神(DAY7)', filterKey: '天神', category: '唱片周邊', offRoute: false, note: '福岡PARCO 本館6樓 10:00–20:30', mapUrl: 'https://maps.app.goo.gl/T8eFtLpNsTYA92qZ7', visited: false },
+      { id: 'wl_12', order: 12, name: 'ジュンク堂書店 福岡店', area: '天神(DAY7)', filterKey: '天神', category: '書店', offRoute: false, note: '福岡大名西通/天神周邊（大名1丁目 1-3F）10:00–21:00', mapUrl: 'https://maps.app.goo.gl/PVUGVBNjTUhEjCKV6', visited: false },
+      { id: 'wl_13', order: 13, name: 'MANDARAKE 福岡店', area: '天神(DAY7)', filterKey: '天神', category: '動漫二手', offRoute: false, note: '大名2丁目 12:00–20:00', mapUrl: 'https://maps.app.goo.gl/9xAbf7C7p1WmZqhR8', visited: false },
+      { id: 'wl_14', order: 14, name: '古賀神社', area: '古賀(不順路)', filterKey: '不順路', category: '神社', offRoute: true, note: '不順路・距JR古賀站步行約10分', mapUrl: 'https://maps.app.goo.gl/QsVDEQUagJMEcWe98', visited: false },
+      { id: 'wl_15', order: 15, name: 'HMV福津', area: '福津(不順路)', filterKey: '不順路', category: '唱片', offRoute: true, note: '不順路・AEON MALL福津 3樓 10:00–21:00', mapUrl: 'https://maps.app.goo.gl/Rpzq8q1SJPSZDrYB8', visited: false },
+      { id: 'wl_16', order: 16, name: 'HMV直方', area: '直方(不順路)', filterKey: '不順路', category: '唱片', offRoute: true, note: '不順路・AEON MALL直方 2樓 10:00–21:00', mapUrl: 'https://maps.app.goo.gl/TEhzDKLmFtBkPojE6', visited: false }
+    ];
+
+    /* 預設推薦餐廳（依 Google 文件完整分類） */
+    const DEFAULT_RESTAURANTS = [
+      { id: 'res_01', name: '焼肉ライク', cat: '燒肉', area: '天神/博多', note: '一人燒肉也方便、出餐快', url: 'https://maps.app.goo.gl/Z8Pc8vUbzmF9Z9UR9' },
+      { id: 'res_02', name: '焼肉 参星', cat: '燒肉', area: '天神', note: '天神人氣燒肉', url: 'https://maps.app.goo.gl/UjkjzjGXxghSEJmu5' },
+      { id: 'res_03', name: 'Niku no Yamasho 肉の山翔', cat: '燒肉', area: '福岡', note: '平板點餐', url: 'https://maps.app.goo.gl/HXbiXCzNzJTXN7Kb7' },
+      { id: 'res_04', name: '博多焼肉 ヌルボン NURUBON', cat: '燒肉', area: '博多/天神', note: '博多和牛燒肉', url: 'https://maps.app.goo.gl/Ko2DnVGguyMQpYTw9' },
+      { id: 'res_05', name: '豚そば 月や', cat: '拉麵', area: '福岡', note: '清湯豚骨（無豬臭味）', url: '' },
+      { id: 'res_06', name: '拉麵海鳴', cat: '拉麵', area: '福岡', note: '魚介豚骨（無豬臭味）', url: '' },
+      { id: 'res_07', name: '一風堂', cat: '拉麵', area: '天神/博多', note: '經典拉麵（無豬臭味）', url: '' },
+      { id: 'res_08', name: '一蘭', cat: '拉麵', area: '天神/博多', note: '經典豚骨（無豬臭味）', url: '' },
+      { id: 'res_09', name: 'どんぶり居酒屋 喜水丸', cat: '早餐', area: '天神/博多', note: '平日07:30 / 假日08:00', url: 'https://maps.app.goo.gl/BUBxZ3ekXMxM5ke3A' },
+      { id: 'res_10', name: '博多やりうどん 福岡店', cat: '早餐', area: '天神', note: '週一~六 07:30 / 週日 08:30（DAY 5 早餐推薦）', url: 'https://maps.app.goo.gl/cr3GP6WTF76Y9RGp9' },
+      { id: 'res_11', name: 'だし茶漬け＋肉うどん えん', cat: '早餐', area: '天神/博多', note: '07:30~11:00', url: 'https://maps.app.goo.gl/HwbAghN3xUHuHXwy7' },
+      { id: 'res_12', name: 'VIE DE FRANCE', cat: '早餐', area: '天神/博多', note: '07:00起 麵包咖啡早餐', url: 'https://maps.app.goo.gl/cmyxFDvLLLtR1rvJ6' },
+      { id: 'res_13', name: '涮涮鍋禪 花柚香', cat: '涮涮鍋', area: '天神/博多', note: '涮涮鍋／壽喜燒', url: 'https://maps.app.goo.gl/6KAFTxgdMZw9UqZF6' },
+      { id: 'res_14', name: '但馬屋ソラリアプラザ店', cat: '涮涮鍋', area: '天神', note: '涮涮鍋／壽喜燒（Solaria Plaza）', url: 'https://maps.app.goo.gl/kZZ2XqU8MqoxQWgLA' },
+      { id: 'res_15', name: 'ひょうたんの回転寿司', cat: '迴轉壽司', area: '天神', note: '天神人氣葫蘆迴轉壽司', url: 'https://maps.app.goo.gl/zZZFLPWNSH4fT8UTA' },
+      { id: 'res_16', name: '迴轉壽司平四郎 AMU PLAZA 小倉店', cat: '迴轉壽司', area: '小倉', note: 'DAY 5 小倉站午餐推薦', url: 'https://maps.app.goo.gl/jo55Q17kB2iVt9t1A' },
+      { id: 'res_17', name: 'はま寿司 博多筑紫通り店', cat: '迴轉壽司', area: '博多', note: '平價迴轉壽司', url: 'https://maps.app.goo.gl/9FBh6tFZgjonfGaT6' }
+    ];
+
+    /* 預設行前＆隨身勾選清單（9 項） */
+    const DEFAULT_CHECKLIST = [
+      { id: 'cl_01', text: '4本護照', done: false },
+      { id: 'cl_02', text: '網路SIM卡', done: false },
+      { id: 'cl_03', text: 'KKday QR Code 截圖', done: false },
+      { id: 'cl_04', text: 'Suica 儲值（含兒童半價卡）', done: false },
+      { id: 'cl_05', text: '¥50 硬幣零錢（週日搭公車用）', done: false },
+      { id: 'cl_06', text: '行動電源與充電線', done: false },
+      { id: 'cl_07', text: '保暖衣物／雨具', done: false },
+      { id: 'cl_08', text: '日幣現金與信用卡', done: false },
+      { id: 'cl_09', text: '愉快的心情 😊', done: false }
+    ];
+
+    /* 交通頁快複製站名 */
+    const QUICK_STOPS = [
+      '天神北', '能古渡船場', '九州医療センター', '福岡タワー', 'トリアス久山',
+      '天神三丁目', 'スペースワールド', '八幡', '太宰府', 'ららぽーと福岡', '博多ふ頭'
+    ];
+
+    /* 完整 DAY 1–8 行程資料（100% 核對起訖時間 HH:MM~HH:MM） */
+    const ITINERARY = [
+      {
+        day: 1, date: '1/19 (二)', title: 'DAY 1｜初訪先試掃一波', sub: '住宿：Mystays天神（場勘集合地點）', city: 'fukuoka',
+        items: [
+          {
+            time: '04:30~05:00', isLocked: true, title: '桃園機場(第一航廈)',
+            mode: '開車', note: '★ 出發報到、托運行李',
+            origin: '桃園國際機場第一航廈', dest: '桃園國際機場第一航廈'
+          },
+          {
+            time: '07:45~11:00', isLocked: true, title: '福岡機場',
+            mode: '星宇航空', note: '飛行抵達福岡機場國際線'
+          },
+          {
+            time: '12:30~13:00', isLocked: false, title: '飯店寄放行李（Mystays天神）',
+            fare: '¥260', mode: 'A3搭乘巴士至國內線 > 機場線',
+            note: '購買「家庭地下鐵一日券」+1日乗車券(大人 ¥640)',
+            origin: '福岡空港国際線', dest: 'ホテルマイステイズ福岡天神',
+            copy: ['天神'],
+            links: [{ label: '家庭一日券說明 ↗', url: 'https://subway.city.fukuoka.lg.jp/fare/card/fami.php' }]
+          },
+          {
+            time: '彈性時間', isLocked: false, title: '川端通商店街 + 櫛田神社',
+            mode: '步行 or 地鐵', note: '午餐可選燒肉口袋名單',
+            origin: 'ホテルマイステイズ福岡天神', dest: '櫛田神社'
+          },
+          {
+            time: '彈性時間', isLocked: false, title: '博多運河城 + 博多車站',
+            mode: '步行 or 地鐵', note: '可順逛鼠逼必去清單（博多區店家）',
+            origin: '櫛田神社', dest: '博多駅'
+          },
+          {
+            time: '彈性時間', isLocked: false, title: '返回天神',
+            fare: '¥210', mode: '機場線', note: '順路場勘隔天 KKDay 集合地點',
+            origin: '博多駅', dest: 'ホテルマイステイズ福岡天神'
+          }
+        ]
+      },
+      {
+        day: 2, date: '1/20 (三)', title: 'DAY 2｜九州野生動物園+由布院(一日團)', sub: '住宿：Mystays天神（洗衣服）', city: 'yufuin',
+        items: [
+          {
+            time: '07:15~07:30', isLocked: true, title: 'KKDay集合(07:50)',
+            fare: '¥210', mode: '機場線',
+            origin: 'ホテルマイステイズ福岡天神', dest: '博多駅',
+            links: [{ label: '集合地點地圖 ↗', url: 'https://maps.app.goo.gl/ecE1DrmSvbKXXMHT9' }]
+          },
+          {
+            time: '07:50~18:30', isLocked: true, title: '九州野生動物園 + 由布院 (一日團)',
+            fare: 'NT$2,000', mode: 'KKDay 一日團巴士',
+            links: [
+              { label: 'KKday 行程頁 ↗', url: 'https://www.kkday.com/zh-tw/product/168926' },
+              { label: '由布院景點圖 ↗', url: 'https://farm1.staticflickr.com/660/31802347460_e691ac77d4_b.jpg' }
+            ]
+          },
+          {
+            time: '視狀況安排', isLocked: false, title: '返回天神',
+            fare: '¥210', mode: '機場線', note: '回飯店洗衣服、晚餐彈性安排',
+            origin: '博多駅', dest: 'ホテルマイステイズ福岡天神'
+          }
+        ]
+      },
+      {
+        day: 3, date: '1/21 (四)', title: 'DAY 3｜能古島+福岡巨蛋+王貞治博物館+福岡塔', sub: '住宿：Mystays天神', city: 'fukuoka',
+        items: [
+          {
+            time: '08:26~09:00', isLocked: false, title: '姪浜渡船場',
+            fare: '¥430', mode: '公車 302/300（天神北→能古渡船場）',
+            note: '上車站牌：天神北(3:フタタ前)',
+            origin: '天神北', dest: '能古渡船場',
+            copy: ['能古渡船場'],
+            links: [
+              { label: '天神北 3號站牌 ↗', url: 'https://maps.app.goo.gl/2DvQZT9RaC29WK839' },
+              { label: '時刻表 ↗', url: 'https://drive.google.com/file/d/1btwBIPQITzsBNWoCFJvfSVwiiM1RrWTE/view?usp=sharing' }
+            ],
+            backupText: '錯過 302 同站牌 300 也可搭。'
+          },
+          {
+            time: '09:15~09:52', isLocked: true, title: '能古島海島公園',
+            fare: '¥230+¥260', mode: '渡輪 > 島內公車',
+            note: '船每15分/h、門票¥1500',
+            links: [{ label: '能古島官網交通 ↗', url: 'https://nokonoshima.com/zh-hant/access' }]
+          },
+          {
+            time: '12:35~12:48 / 13:00~13:10', isLocked: true, title: '能古渡船場 > 姪浜渡船場',
+            fare: '¥260+¥230', mode: '島內公車(12:35~12:48) > 渡輪(13:00~13:10)',
+            note: '船每整點00分開船'
+          },
+          {
+            time: '13:14~13:40', isLocked: false, title: '福岡巨蛋 + 89 Park棒球體驗區',
+            fare: '¥240', mode: '公車300 (九州医療センター)',
+            note: '棒球體驗區¥1000',
+            origin: '能古渡船場', dest: '九州医療センター',
+            copy: ['九州医療センター'],
+            backupText: '錯過公車4人搭計程車約¥1,200~1,800。'
+          },
+          {
+            time: '16:30~17:00', isLocked: false, title: '福岡塔 + 海濱百道',
+            mode: '步行', note: '福岡塔觀景¥1000',
+            origin: 'みずほPayPayドーム福岡', dest: '福岡タワー'
+          },
+          {
+            time: '18:00~18:30', isLocked: false, title: '返回天神',
+            fare: '¥260', mode: '公車302 > 天神北(バス)',
+            origin: '福岡タワー', dest: '天神北',
+            copy: ['福岡タワー'],
+            links: [{ label: '福岡塔站點 ↗', url: 'https://maps.app.goo.gl/uc3GqxrE2kgCZicZ8' }],
+            backupText: '300/301/302/305/306 皆回天神北。'
+          }
+        ]
+      },
+      {
+        day: 4, date: '1/22 (五)', title: 'DAY 4｜COSTCO 久山倉庫店 + Workman Colors', sub: '住宿：Mystays天神（洗衣服）', city: 'fukuoka',
+        items: [
+          {
+            time: '09:55~10:46', isLocked: false, title: 'COSTCO(久山倉庫店) + Workman Colors',
+            fare: '¥620', mode: '270巴士直達',
+            note: '站牌：天神中央郵便局前 18B(東向き)',
+            origin: '天神中央郵便局前', dest: 'トリアス久山',
+            copy: ['トリアス久山'],
+            links: [
+              { label: '18B 站牌地圖 ↗', url: 'https://maps.app.goo.gl/cpubcSz9g4Z7FgQY9' },
+              { label: '時刻表 ↗', url: 'https://drive.google.com/file/d/1ChT2g0o4wkO08KYC2LWd8QDVklIbAmHp/view?usp=sharing' }
+            ],
+            backupText: '錯過直達車可開啟灰底備案改由香椎参道轉270。'
+          },
+          {
+            time: '09:00~09:30', isBackup: true, title: '備案：筥崎宮(洗錢)',
+            fare: '¥260', mode: '地鐵箱崎線',
+            origin: '天神駅', dest: '箱崎宮前駅'
+          },
+          {
+            time: '10:41~11:00', isBackup: true, title: '備案：香椎参道巴士站',
+            fare: '¥330', mode: '箱崎線 > 西鐵貝塚線（貝塚02,17,32,47）',
+            origin: '箱崎宮前駅', dest: '香椎宮前駅'
+          },
+          {
+            time: '11:18~11:43', isBackup: true, title: '備案：COSTCO(久山倉庫店)',
+            fare: '¥340', mode: '香椎参道 270巴士（每18分、平日34）',
+            origin: '香椎参道', dest: 'トリアス久山',
+            links: [{ label: '香椎参道站牌 ↗', url: 'https://maps.app.goo.gl/NSbzS3FuoWZA5kFdA' }]
+          },
+          {
+            time: '17:09~17:58', isLocked: false, title: '返回天神',
+            fare: '¥620', mode: '270巴士（大濠公園・西新方面，每09分）',
+            note: '下車於天神三丁目 15:西向き，回飯店洗衣服',
+            origin: 'トリアス久山', dest: '天神三丁目',
+            copy: ['天神三丁目']
+          }
+        ]
+      },
+      {
+        day: 5, date: '1/23 (六)', title: 'DAY 5｜北九州(賽馬場 + OUTLETS + 皿倉山纜車)', sub: '住宿：Mystays天神（早餐：博多やりうどん 福岡店 07:30）', city: 'kitakyushu',
+        items: [
+          {
+            time: '09:15~09:30', isLocked: true, title: '小倉駅',
+            fare: '¥1600兌換', mode: '山陽新幹線（博多站筑紫口 JR 西日本機台當日領票，備齊 QR Code 與 4 本護照）',
+            origin: '博多駅', dest: '小倉駅',
+            links: [{ label: '兌換教學 ↗', url: 'https://www.okgood1788.com/2026/03/1600.html' }]
+          },
+          {
+            time: '09:50~10:05', isLocked: false, title: '小倉賽馬場',
+            fare: '¥290', mode: '北九州單軌電車',
+            origin: '小倉駅', dest: '競馬場前駅',
+            links: [{ label: '賽馬場介紹 ↗', url: 'https://imksw.pixnet.net/blog/posts/12226884256' }]
+          },
+          {
+            time: '08:25~09:39', isBackup: true, title: '備案(Plan B)：直達小倉賽馬場',
+            fare: '¥1350', mode: '西鐵高速巴士（西鉄天神高速BT 3F → 2號月台）',
+            origin: '西鉄天神高速バスターミナル', dest: '競馬場前北九州市立大学前'
+          },
+          {
+            time: '12:38~13:00', isLocked: false, title: '小倉駅（午餐＋逛街）',
+            fare: '¥290', mode: '北九州單軌電車',
+            note: '午餐 迴轉壽司平四郎，順逛駿河屋小倉Aruaru City',
+            origin: '競馬場前駅', dest: '小倉駅',
+            links: [{ label: '迴轉壽司平四郎 ↗', url: 'https://maps.app.goo.gl/ZX8zup9rSDVia4AH7' }]
+          },
+          {
+            time: '14:07~14:20', isLocked: false, title: '北九州 THE OUTLETS',
+            fare: '¥340', mode: '鹿兒島本線 > 太空世界站（スペースワールド駅）',
+            origin: '小倉駅', dest: 'スペースワールド駅',
+            copy: ['スペースワールド']
+          },
+          {
+            time: '16:45~17:00', isLocked: true, title: '皿倉山纜車 (PLAN A)',
+            fare: '免費接駁', mode: '太空世界站搭JR 1站(3分)→八幡站轉免費接駁車',
+            note: '纜車來回¥1230、OUTLETS逛街2~3hr',
+            origin: 'スペースワールド駅', dest: '八幡駅',
+            links: [{ label: '纜車時刻表 ↗', url: 'https://www.sarakurayama-cablecar.co.jp/timetable/' }],
+            backupText: '錯過接駁車4人直接從OUTLETS搭計程車上山麓站約5分(¥1,200~1,500)。'
+          },
+          {
+            time: '18:55~19:10', isLocked: false, title: '下山至 JR八幡站',
+            fare: '免費接駁', mode: '皿倉山免費接駁巴士',
+            note: '出發前先看皿倉山即時天氣',
+            links: [{ label: '皿倉山即時天氣 ↗', url: 'https://www.sarakurayama-cablecar.co.jp/' }]
+          },
+          {
+            time: '19:33~21:00', isLocked: false, title: '返回天神',
+            fare: '¥1300+¥210', mode: '鹿兒島本線（快速／区間快速）+ 機場線',
+            note: '小學生刷半價兒童Suica；避開特急與直方/遠賀川',
+            origin: '八幡駅', dest: '博多駅',
+            copy: ['八幡'],
+            links: [{ label: '八幡站時刻表 ↗', url: 'https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28351' }]
+          },
+          {
+            time: '17:20~17:30', isBackup: true, title: '備案(PLAN B)：太空世界站',
+            mode: '至八幡站換車', note: '若不上皿倉山，OUTLETS可逛3~4hr',
+            origin: 'スペースワールド駅', dest: '八幡駅'
+          },
+          {
+            time: '17:41~19:20', isBackup: true, title: '備案(PLAN B)：返回天神',
+            fare: '¥1300+¥210', mode: '鹿兒島本線 + 機場線',
+            origin: '八幡駅', dest: '博多駅'
+          }
+        ]
+      },
+      {
+        day: 6, date: '1/24 (日)', title: 'DAY 6｜太宰府 + LaLaport 福岡', sub: '住宿：Mystays天神（洗衣服）', city: 'dazaifu',
+        items: [
+          {
+            time: '09:48~10:17', isLocked: false, title: '太宰府',
+            fare: '¥480', mode: '西鐵天神大牟田線 > 西鐵太宰府線（旅人號）',
+            origin: '西鉄福岡（天神）駅', dest: '太宰府駅',
+            copy: ['太宰府'],
+            backupText: '沒趕上旅人號可搭任一特急/急行至西鉄二日市轉車。'
+          },
+          {
+            time: '12:11~12:55', isLocked: false, title: 'LaLaport 福岡',
+            fare: '¥420+¥220', mode: '西鐵太宰府線 > 西鐵天神大牟田線（於西鐵大橋站東口轉乘）> 直行巴士 LaLaport',
+            origin: '太宰府駅', dest: 'ららぽーと福岡',
+            copy: ['ららぽーと福岡'],
+            links: [{ label: '大橋站接駁站點 ↗', url: 'https://maps.app.goo.gl/BPYMRtPz3dq2C3by9' }]
+          },
+          {
+            time: '16:00~16:30', isLocked: false, title: '返回博多車站或天神',
+            fare: '¥370', mode: '公車 46L、L',
+            note: '週日小學生搭西鐵巴士享「兒童 ¥50 優惠」（抽整理券＋下車投¥50現金）；回飯店洗衣服',
+            origin: 'ららぽーと福岡', dest: '天神北',
+            links: [{ label: '公車站點 ↗', url: 'https://maps.app.goo.gl/Kdc9rU4bkk6qbP5B9' }],
+            backupText: '錯過46L可搭直行接駁回西鉄大橋駅轉西鐵電車。'
+          }
+        ]
+      },
+      {
+        day: 7, date: '1/25 (一)', title: 'DAY 7｜集中火力掃貨（自由行程）', sub: '住宿：Mystays天神', city: 'fukuoka',
+        items: [
+          {
+            time: '09:00~20:00', isLocked: false, title: '自由行程建議路線',
+            mode: '依體力彈性安排順序',
+            note: '建議順序：① 09:00~10:15 筥崎宮(洗錢) → ② 10:45~13:30 福岡市科學館＋六本松蔦屋書店 → ③ 14:00~17:30 天神掃貨（思夢樂/生日城/Avail：大名1-15-1 天神西通Square 2.3F）→ ④ 18:00~19:40 博多港塔 → ⑤ 20:00~22:00 波葉之湯'
+          },
+          {
+            time: '18:00~19:40', isLocked: true, title: '博多港塔（務必先登塔再泡湯）',
+            mode: '公車或計程車至博多ふ頭',
+            note: '19:40 最後入場、20:00 閉館；波葉之湯開到 23:00',
+            origin: '天神北', dest: '博多ふ頭',
+            copy: ['博多ふ頭']
+          }
+        ]
+      },
+      {
+        day: 8, date: '1/26 (二)', title: 'DAY 8｜下次再見', sub: '溫暖的家（洗衣服）', city: 'fukuoka',
+        items: [
+          {
+            time: '07:30~07:45', isLocked: false, title: '步行至西鉄天神高速巴士總站',
+            mode: '經福岡三越獅子廣場',
+            origin: 'ホテルマイステイズ福岡天神', dest: '西鉄天神高速バスターミナル',
+            links: [{ label: '步行路線 ↗', url: 'https://maps.app.goo.gl/X86uNzavp13NuBh28' }]
+          },
+          {
+            time: '08:10~08:50', isLocked: true, title: '福岡機場國際線',
+            fare: '¥500', mode: 'Airport Express（3樓 6號月台，刷卡嗶2次）',
+            origin: '西鉄天神高速バスターミナル', dest: '福岡空港国際線',
+            links: [{ label: '時刻表 ↗', url: 'https://drive.google.com/file/d/1tneBBXsoS8guUqWqv1CMePLhYwMMsm-m/view?usp=sharing' }],
+            backupText: '若排隊客滿或塞車，立刻改搭地鐵機場線至國內線轉免費接駁巴士。'
+          },
+          {
+            time: '12:10~13:50', isLocked: true, title: '桃園機場(第一航廈)',
+            mode: '星宇航空', note: '平安返家'
+          }
+        ]
+      }
+    ];
+
+    /* ========== localStorage 載入與非破壞性自動合併（v2.4） ========== */
+    function loadAndMergeState() {
+      let raw = null;
+      try {
+        raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      } catch (e) {
+        raw = null;
+      }
+      const s = (raw && typeof raw === 'object') ? raw : {};
+      const isUpgrade = !s.seedVersion || s.seedVersion < SEED_VERSION;
+
+      // 1. 必買商品合併
+      const oldMb = Array.isArray(s.mustBuys) ? s.mustBuys : (Array.isArray(s.mustBuy) ? s.mustBuy : []);
+      const oldMbById = new Map();
+      oldMb.forEach(item => { if (item && item.id) oldMbById.set(item.id, item); });
+      const defaultMbIds = new Set(DEFAULT_MUSTBUYS.map(d => d.id));
+      const mergedDefaultMb = DEFAULT_MUSTBUYS.map(def => {
+        const existing = oldMbById.get(def.id);
+        if (existing) return existing.userEdited ? { ...def, ...existing, bought: !!existing.bought } : { ...def, bought: !!existing.bought };
+        return { ...def };
+      });
+      const customMb = oldMb.filter(item => item && item.id && !defaultMbIds.has(item.id));
+      const mustBuys = [...mergedDefaultMb, ...customMb];
+
+      // 2. 鼠逼必去清單合併（保留 visited 與自訂店家）
+      const oldStores = Array.isArray(s.stores) ? s.stores : [];
+      const oldStoreByName = new Map();
+      oldStores.forEach(item => { if (item && item.name) oldStoreByName.set(item.name, item); });
+      const defaultStoreNames = new Set(DEFAULT_STORES.map(d => d.name));
+      const mergedDefaultStores = DEFAULT_STORES.map(def => {
+        const existing = oldStoreByName.get(def.name);
+        return existing ? { ...def, visited: !!(existing.visited || existing.done) } : { ...def };
+      });
+      const customStores = oldStores.filter(item => item && item.name && !defaultStoreNames.has(item.name) && String(item.id || '').startsWith('wl_custom_'));
+      const stores = [...mergedDefaultStores, ...customStores];
+
+      // 3. 推薦餐廳合併
+      const oldRes = Array.isArray(s.restaurants) ? s.restaurants : [];
+      const defaultResNames = new Set(DEFAULT_RESTAURANTS.map(d => d.name));
+      const customRes = oldRes.filter(item => item && item.name && !defaultResNames.has(item.name) && String(item.id || '').startsWith('res_custom_'));
+      const restaurants = [...DEFAULT_RESTAURANTS.map(d => ({ ...d })), ...customRes];
+
+      // 4. 優惠券合併
+      const oldCp = Array.isArray(s.coupons) ? s.coupons : [];
+      const defaultCpIds = new Set(DEFAULT_COUPONS.map(d => d.id));
+      const customCp = oldCp.filter(item => item && item.id && !defaultCpIds.has(item.id) && String(item.id).startsWith('cp_custom_'));
+      const coupons = [...DEFAULT_COUPONS.map(d => ({ ...d })), ...customCp];
+
+      // 5. 行前＆隨身勾選清單合併（排除過期票券，保留已勾選狀態）
+      const expiredPattern = /兒童冒險|こどもぼうけん/;
+      const oldCl = Array.isArray(s.checklist) ? s.checklist : [];
+      const cleanedOldCl = oldCl.filter(item => item && !expiredPattern.test(item.text || ''));
+      const oldClByText = new Map();
+      cleanedOldCl.forEach(item => { if (item && item.text) oldClByText.set(item.text, item); });
+      const defaultClTexts = new Set(DEFAULT_CHECKLIST.map(d => d.text));
+      const mergedDefaultCl = DEFAULT_CHECKLIST.map(def => {
+        const existing = oldClByText.get(def.text);
+        return existing ? { ...def, done: !!existing.done } : { ...def };
+      });
+      const customCl = cleanedOldCl.filter(item => item && item.text && !defaultClTexts.has(item.text) && String(item.id || '').startsWith('cl_custom_'));
+      const checklist = [...mergedDefaultCl, ...customCl];
+
+      // 6. 灰底備案預設不勾選
+      const showBackupByDay = isUpgrade
+        ? {}
+        : ((s.showBackupByDay && typeof s.showBackupByDay === 'object') ? s.showBackupByDay : {});
+
+      return {
+        seedVersion: SEED_VERSION,
+        selectedDay: Number(s.selectedDay) || 1,
+        dayTimeOffsets: (s.dayTimeOffsets && typeof s.dayTimeOffsets === 'object') ? s.dayTimeOffsets : {},
+        showBackupByDay,
+        stores,
+        restaurants,
+        mustBuys,
+        coupons,
+        checklist,
+        exchangeRate: Number(s.exchangeRate) || 0.215,
+        taxFreePreview: !!s.taxFreePreview,
+        weatherCache: (s.weatherCache && typeof s.weatherCache === 'object') ? s.weatherCache : {}
+      };
+    }
+
+    let state = loadAndMergeState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    saveState();
+
+    /* ========== TAB 1：極簡單行天氣條 ========== */
+    function weatherIcon(code) {
+      if (code === 0) return '☀️';
+      if (code <= 3) return '⛅';
+      if (code <= 48) return '🌫️';
+      if (code <= 67) return '🌧️';
+      if (code <= 77) return '❄️';
+      if (code <= 82) return '🌦️';
+      return '⛈️';
+    }
+
+    function renderWeather(cityKey, data, isCached) {
+      const city = WEATHER_CITIES[cityKey] || WEATHER_CITIES.fukuoka;
+      const compactEl = document.getElementById('weather-compact-text');
+      const titleEl = document.getElementById('weather-drawer-city');
+      const gridEl = document.getElementById('weather-drawer-grid');
+      const metaEl = document.getElementById('weather-drawer-meta');
+
+      titleEl.textContent = `${city.name} 3 日預報`;
+      if (!data || !data.daily || !data.daily.time || !data.daily.time.length) {
+        compactEl.textContent = `⛅ ${city.name} 離線（無快取）`;
+        gridEl.innerHTML = '<div class="weather-day-box" style="grid-column:1 / -1;">目前無法取得預報，請點右上更新或開啟日本氣象廳。</div>';
+        return;
+      }
+
+      const codes = data.daily.weathercode || data.daily.weather_code || [];
+      const hi0 = Math.round(data.daily.temperature_2m_max[0]);
+      const lo0 = Math.round(data.daily.temperature_2m_min[0]);
+      const pop0 = (data.daily.precipitation_probability_max && data.daily.precipitation_probability_max[0] != null) ? data.daily.precipitation_probability_max[0] : 0;
+      compactEl.textContent = `${weatherIcon(codes[0] || 0)} ${city.name} ${lo0}~${hi0}°C ☂${pop0}%`;
+
+      const labels = ['今日', '明日', '後天'];
+      gridEl.innerHTML = data.daily.time.slice(0, 3).map((t, i) => {
+        const hi = Math.round(data.daily.temperature_2m_max[i]);
+        const lo = Math.round(data.daily.temperature_2m_min[i]);
+        const pop = (data.daily.precipitation_probability_max && data.daily.precipitation_probability_max[i] != null) ? data.daily.precipitation_probability_max[i] : 0;
+        return `<div class="weather-day-box"><strong>${labels[i] || t.slice(5)}</strong><div style="font-size:16px;margin:2px 0;">${weatherIcon(codes[i] || 0)}</div><div>${lo}~${hi}°C</div><div class="muted" style="font-size:10.5px;">☂ ${pop}%</div></div>`;
+      }).join('');
+
+      const ts = data._updatedAt ? new Date(data._updatedAt).toLocaleString('zh-TW', { hour12: false, month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+      metaEl.textContent = `${isCached ? '離線快取 · ' : ''}更新 ${ts}`;
+    }
+
+    async function fetchWeather(cityKey, force) {
+      const city = WEATHER_CITIES[cityKey] || WEATHER_CITIES.fukuoka;
+      const cached = state.weatherCache[cityKey];
+      if (!force && cached && cached._updatedAt && (Date.now() - cached._updatedAt < 30 * 60 * 1000)) {
+        renderWeather(cityKey, cached, false);
+        return;
+      }
+      if (cached) renderWeather(cityKey, cached, true);
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=3`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        json._updatedAt = Date.now();
+        state.weatherCache[cityKey] = json;
+        saveState();
+        renderWeather(cityKey, json, false);
+      } catch (e) {
+        renderWeather(cityKey, cached || null, true);
+      }
+    }
+
+    /* ========== TAB 1：行程渲染 ========== */
+    function renderItinerary() {
+      const strip = document.getElementById('day-strip');
+      strip.innerHTML = ITINERARY.map(d => `
+        <button type="button" class="day-pill ${d.day === state.selectedDay ? 'active' : ''}" data-day="${d.day}">
+          <span class="dp-day">D${d.day}</span>
+          <span class="dp-date">${escapeHtml(d.date.replace(' ', ''))}</span>
+        </button>`).join('');
+
+      strip.querySelectorAll('.day-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedDay = Number(btn.dataset.day);
+          saveState();
+          renderItinerary();
+          const d = ITINERARY.find(x => x.day === state.selectedDay);
+          if (d) fetchWeather(d.city, false);
+        });
+      });
+
+      const dayObj = ITINERARY.find(x => x.day === state.selectedDay) || ITINERARY[0];
+      const offset = Number(state.dayTimeOffsets[dayObj.day]) || 0;
+      const showBackup = !!state.showBackupByDay[dayObj.day];
+
+      document.getElementById('day-heading').textContent = dayObj.title;
+      document.getElementById('day-subheading').textContent = `${dayObj.date} · ${dayObj.sub}`;
+      document.getElementById('shift-badge').textContent = offset > 0 ? `+${offset}分` : `${offset}分`;
+      document.getElementById('toggle-backups').checked = showBackup;
+
+      const listEl = document.getElementById('itinerary-list');
+      listEl.innerHTML = dayObj.items
+        .filter(it => showBackup || !it.isBackup)
+        .map(it => {
+          const isLocked = !!it.isLocked;
+          const isBackup = !!it.isBackup;
+          // 鎖定線不平移；非鎖定線的起訖時間 (HH:MM~HH:MM) 一起平移
+          const shownTime = isLocked ? it.time : shiftTimeStr(it.time, offset);
+          const statusBadge = isLocked
+            ? '<span class="badge badge-locked">🔒 鎖定線</span>'
+            : (isBackup ? '<span class="badge badge-backup">備案</span>' : '<span class="badge badge-soft">彈性</span>');
+          const fareBadge = it.fare ? `<span class="badge badge-amber">${escapeHtml(it.fare)}</span>` : '';
+
+          const goNowBtn = (it.origin && it.dest)
+            ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(gmapDirUrl(it.origin, it.dest))}" target="_blank" rel="noopener">🚀 現在就走</a>` : '';
+
+          const copyBtns = (it.copy || []).map(c =>
+            `<button type="button" class="btn btn-outline btn-sm btn-copy" data-copy="${escapeHtml(c)}">📋 複製站名：${escapeHtml(c)}</button>`
+          ).join('');
+
+          const extLinks = (it.links || []).map(lk => {
+            const u = safeUrl(lk.url);
+            return u ? `<a class="btn btn-soft btn-sm" href="${escapeHtml(u)}" target="_blank" rel="noopener">${escapeHtml(lk.label)}</a>` : '';
+          }).join('');
+
+          const backupBox = it.backupText
+            ? `<details class="planb-details"><summary>錯過／太累了？ ▾</summary><p>${escapeHtml(it.backupText)}</p></details>` : '';
+
+          return `
+            <div class="card ${isBackup ? 'backup-card' : ''} ${isLocked ? 'locked-card' : ''}">
+              <div class="row-between" style="flex-wrap:wrap;gap:6px;">
+                <span class="it-time ${isLocked ? 'locked' : ''}">${escapeHtml(shownTime)}</span>
+                <div class="flex-wrap">${fareBadge}${statusBadge}</div>
+              </div>
+              <div class="it-title">${escapeHtml(it.title)}</div>
+              ${it.mode ? `<div class="it-mode">📍 ${escapeHtml(it.mode)}</div>` : ''}
+              ${it.note ? `<div class="it-note">${escapeHtml(it.note)}</div>` : ''}
+              ${(goNowBtn || copyBtns || extLinks) ? `<div class="action-row">${goNowBtn}${copyBtns}${extLinks}</div>` : ''}
+              ${backupBox}
+            </div>`;
+        }).join('');
+
+      listEl.querySelectorAll('.btn-copy').forEach(b => b.addEventListener('click', () => copyText(b.dataset.copy)));
+    }
+
+    /* ========== TAB 2：鼠逼必去清單 ========== */
+    const WISH_FILTERS = ['全部', '博多', '北九州', '六本松', '天神', '不順路'];
+    let currentWishFilter = '全部';
+
+    function renderWishlist() {
+      const fEl = document.getElementById('wish-area-filters');
+      fEl.innerHTML = WISH_FILTERS.map(f =>
+        `<button type="button" class="filter-pill ${f === currentWishFilter ? 'active' : ''}" data-wf="${escapeHtml(f)}">${escapeHtml(f)}</button>`
+      ).join('');
+      fEl.querySelectorAll('.filter-pill').forEach(b => {
+        b.addEventListener('click', () => { currentWishFilter = b.dataset.wf; renderWishlist(); });
+      });
+
+      const sorted = [...state.stores].sort((a, b) => (a.order || 999) - (b.order || 999));
+      const visitedCount = sorted.filter(w => w.visited).length;
+      document.getElementById('wish-count').textContent = `已去 ${visitedCount} / ${sorted.length}`;
+
+      const filtered = sorted.filter(w => {
+        if (currentWishFilter === '全部') return true;
+        if (currentWishFilter === '不順路') return !!w.offRoute || (w.area || '').includes('不順路');
+        return w.filterKey === currentWishFilter || (w.area || '').includes(currentWishFilter);
+      });
+
+      const container = document.getElementById('wishlist-container');
+      if (!filtered.length) {
+        container.innerHTML = '<div class="card muted" style="text-align:center;">此區域目前沒有店家</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(w => {
+        const isOff = !!w.offRoute || (w.area || '').includes('不順路');
+        const mUrl = safeUrl(w.mapUrl);
+        return `
+          <div class="card ${isOff ? 'backup-card' : ''}">
+            <div style="display:flex;align-items:flex-start;gap:10px;">
+              <input type="checkbox" class="wish-check" data-id="${escapeHtml(w.id)}" ${w.visited ? 'checked' : ''} style="width:19px;height:19px;accent-color:var(--success);margin-top:3px;flex-shrink:0;" />
+              <div style="flex:1;min-width:0;">
+                <div style="font-weight:800;font-size:15px;${w.visited ? 'text-decoration:line-through;color:#94A3B8;' : ''}">${escapeHtml(w.name)}</div>
+                <div class="flex-wrap" style="margin-top:4px;">
+                  ${w.area ? `<span class="badge ${isOff ? 'badge-offroute' : 'badge-soft'}">${escapeHtml(w.area)}</span>` : ''}
+                  ${w.category ? `<span class="badge badge-cat">${escapeHtml(w.category)}</span>` : ''}
+                </div>
+                ${w.note ? `<div class="it-note">${escapeHtml(w.note)}</div>` : ''}
+                <div class="action-row">
+                  ${mUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(mUrl)}" target="_blank" rel="noopener">📍 Google 地圖</a>` : ''}
+                  <button type="button" class="btn btn-outline btn-sm wish-copy" data-copy="${escapeHtml(w.name)}">複製店名</button>
+                  <button type="button" class="btn btn-soft btn-sm wish-edit" data-id="${escapeHtml(w.id)}">編輯</button>
+                  <button type="button" class="btn btn-danger-outline btn-sm wish-del" data-id="${escapeHtml(w.id)}">刪除</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      container.querySelectorAll('.wish-check').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const item = state.stores.find(x => x.id === cb.dataset.id);
+          if (item) { item.visited = cb.checked; saveState(); renderWishlist(); }
+        });
+      });
+      container.querySelectorAll('.wish-copy').forEach(b => b.addEventListener('click', () => copyText(b.dataset.copy)));
+      container.querySelectorAll('.wish-edit').forEach(b => {
+        b.addEventListener('click', () => {
+          const w = state.stores.find(x => x.id === b.dataset.id);
+          if (!w) return;
+          document.getElementById('wish-form-title').textContent = '編輯店家';
+          document.getElementById('wish-edit-id').value = w.id;
+          document.getElementById('wish-name').value = w.name;
+          document.getElementById('wish-area').value = w.area || '';
+          document.getElementById('wish-cat').value = w.category || '';
+          document.getElementById('wish-note').value = w.note || '';
+          document.getElementById('wish-url').value = w.mapUrl || '';
+          document.getElementById('wish-form').classList.remove('hidden');
+          document.getElementById('wish-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+      container.querySelectorAll('.wish-del').forEach(b => {
+        b.addEventListener('click', () => {
+          openConfirm('刪除店家', '確定要從清單中移除這家店嗎？', () => {
+            state.stores = state.stores.filter(x => x.id !== b.dataset.id);
+            saveState(); renderWishlist(); showToast('已刪除店家');
+          });
+        });
+      });
+    }
+
+    /* ========== TAB 2：附近推薦餐廳 ========== */
+    const FOOD_CATS = ['全部', '燒肉', '拉麵', '早餐', '涮涮鍋', '迴轉壽司'];
+    let currentFoodCat = '全部';
+
+    function renderFood() {
+      const fEl = document.getElementById('food-filters');
+      fEl.innerHTML = FOOD_CATS.map(c =>
+        `<button type="button" class="filter-pill ${c === currentFoodCat ? 'active' : ''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+      ).join('');
+      fEl.querySelectorAll('.filter-pill').forEach(b => {
+        b.addEventListener('click', () => { currentFoodCat = b.dataset.cat; renderFood(); });
+      });
+
+      const filtered = currentFoodCat === '全部'
+        ? state.restaurants
+        : state.restaurants.filter(f => f.cat === currentFoodCat);
+      const container = document.getElementById('food-container');
+      container.innerHTML = filtered.map(f => {
+        const mUrl = safeUrl(f.url) || gmapSearchUrl(f.name + ' 福岡');
+        return `
+          <div class="card" style="padding:11px 13px;">
+            <div class="row-between">
+              <div style="font-weight:800;font-size:14.5px;">${escapeHtml(f.name)}</div>
+              <span class="badge badge-soft">${escapeHtml(f.cat || '美食')}</span>
+            </div>
+            <div class="it-note">${f.area ? escapeHtml(f.area) : ''}${f.note ? (f.area ? ' · ' : '') + escapeHtml(f.note) : ''}</div>
+            <div class="action-row">
+              <a class="btn btn-soft btn-sm" href="${escapeHtml(mUrl)}" target="_blank" rel="noopener">📍 Google 地圖 ↗</a>
+              <button type="button" class="btn btn-soft btn-sm food-edit" data-id="${escapeHtml(f.id)}">編輯</button>
+              <button type="button" class="btn btn-danger-outline btn-sm food-del" data-id="${escapeHtml(f.id)}">刪除</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      container.querySelectorAll('.food-edit').forEach(b => {
+        b.addEventListener('click', () => {
+          const f = state.restaurants.find(x => x.id === b.dataset.id);
+          if (!f) return;
+          document.getElementById('food-form-title').textContent = '編輯口袋餐廳';
+          document.getElementById('food-edit-id').value = f.id;
+          document.getElementById('food-name').value = f.name;
+          document.getElementById('food-cat').value = f.cat || '燒肉';
+          document.getElementById('food-area').value = f.area || '';
+          document.getElementById('food-note').value = f.note || '';
+          document.getElementById('food-url').value = f.url || '';
+          document.getElementById('food-form').classList.remove('hidden');
+        });
+      });
+      container.querySelectorAll('.food-del').forEach(b => {
+        b.addEventListener('click', () => {
+          state.restaurants = state.restaurants.filter(x => x.id !== b.dataset.id);
+          saveState(); renderFood(); showToast('已刪除餐廳');
+        });
+      });
+    }
+
+    /* ========== TAB 3：必買商品與優惠券（無預估總金額與待買剩餘） ========== */
+    let currentMbView = 'all';
+    let currentMbStatus = 'all';
+
+    function openLightbox(item) {
+      const imgUrl = safeUrl(item.imageUrl);
+      if (!imgUrl) return;
+      document.getElementById('lightbox-img').src = imgUrl;
+      document.getElementById('lightbox-caption').textContent = item.name || '';
+      const metaParts = [];
+      const pv = Number(item.price);
+      if (pv > 0) metaParts.push(`¥${pv.toLocaleString()}`);
+      if (item.place) metaParts.push(item.place);
+      if (item.note && item.note !== item.place) metaParts.push(item.note);
+      document.getElementById('lightbox-meta').textContent = metaParts.join(' · ');
+      document.getElementById('lightbox-open-orig').href = imgUrl;
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+
+    function renderMustBuy() {
+      document.getElementById('mb-section-items').classList.toggle('hidden', currentMbView === 'coupons');
+      document.getElementById('mb-section-coupons').classList.toggle('hidden', currentMbView === 'items');
+
+      const total = state.mustBuys.length;
+      const boughtCount = state.mustBuys.filter(x => x.bought).length;
+      document.getElementById('mb-progress-text').textContent = `已買 ${boughtCount} / ${total}`;
+
+      const filtered = state.mustBuys.filter(x => {
+        if (currentMbStatus === 'bought') return !!x.bought;
+        if (currentMbStatus === 'pending') return !x.bought;
+        return true;
+      });
+
+      const container = document.getElementById('mb-items-container');
+      if (!filtered.length) {
+        container.innerHTML = '<div class="card muted" style="text-align:center;">目前沒有符合條件的必買商品</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const pv = Number(item.price) > 0 ? Number(item.price) : 0;
+        const priceBadge = pv > 0 ? `<span class="badge badge-emerald">¥${pv.toLocaleString()}</span>` : '';
+        const imgUrl = safeUrl(item.imageUrl);
+        const mapUrl = safeUrl(item.mapUrl);
+        const thumb = imgUrl
+          ? `<div class="mustbuy-thumb-wrap" data-lb-id="${escapeHtml(item.id)}">
+              <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(item.name)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+              <div class="thumb-fallback"><span style="font-size:18px;">🖼️</span><span>點開原圖</span></div>
+             </div>`
+          : `<div class="mustbuy-thumb-wrap" style="cursor:default;"><div class="thumb-fallback" style="display:flex;"><span style="font-size:18px;">🛒</span><span>無圖片</span></div></div>`;
+
+        return `
+          <div class="card" style="padding:12px;">
+            <div class="mustbuy-card">
+              ${thumb}
+              <div class="mustbuy-body">
+                <div style="display:flex;align-items:flex-start;gap:8px;">
+                  <input type="checkbox" class="mb-check" data-id="${escapeHtml(item.id)}" ${item.bought ? 'checked' : ''} style="width:19px;height:19px;accent-color:var(--success);margin-top:2px;flex-shrink:0;" />
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-weight:800;font-size:15px;${item.bought ? 'text-decoration:line-through;color:#94A3B8;' : ''}">${escapeHtml(item.name)}</div>
+                    <div class="flex-wrap" style="margin-top:4px;">
+                      ${priceBadge}
+                      ${item.place ? `<span class="badge badge-cat">${escapeHtml(item.place)}</span>` : ''}
+                    </div>
+                    ${item.note && item.note !== item.place ? `<div class="it-note">${escapeHtml(item.note)}</div>` : ''}
+                  </div>
+                </div>
+                <div class="action-row">
+                  ${mapUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener">📍 購買地點</a>` : ''}
+                  <button type="button" class="btn btn-soft btn-sm mb-edit" data-id="${escapeHtml(item.id)}">編輯</button>
+                  <button type="button" class="btn btn-danger-outline btn-sm mb-del" data-id="${escapeHtml(item.id)}">刪除</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      container.querySelectorAll('.mustbuy-thumb-wrap[data-lb-id]').forEach(el => {
+        el.addEventListener('click', () => {
+          const item = state.mustBuys.find(x => x.id === el.dataset.lbId);
+          if (item) openLightbox(item);
+        });
+      });
+      container.querySelectorAll('.mb-check').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const item = state.mustBuys.find(x => x.id === cb.dataset.id);
+          if (item) { item.bought = cb.checked; saveState(); renderMustBuy(); }
+        });
+      });
+      container.querySelectorAll('.mb-edit').forEach(b => {
+        b.addEventListener('click', () => {
+          const item = state.mustBuys.find(x => x.id === b.dataset.id);
+          if (!item) return;
+          document.getElementById('mb-form-title').textContent = '編輯必買商品';
+          document.getElementById('mb-edit-id').value = item.id;
+          document.getElementById('mb-name').value = item.name;
+          document.getElementById('mb-price').value = item.price != null ? item.price : '';
+          document.getElementById('mb-place').value = item.place || '';
+          document.getElementById('mb-img').value = item.imageUrl || '';
+          document.getElementById('mb-map').value = item.mapUrl || '';
+          document.getElementById('mb-note').value = item.note || '';
+          const pw = document.getElementById('mb-img-preview-wrap');
+          const pi = document.getElementById('mb-img-preview');
+          if (safeUrl(item.imageUrl)) { pi.src = item.imageUrl; pw.classList.remove('hidden'); } else { pw.classList.add('hidden'); }
+          document.getElementById('mb-form').classList.remove('hidden');
+          document.getElementById('mb-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+      container.querySelectorAll('.mb-del').forEach(b => {
+        b.addEventListener('click', () => {
+          openConfirm('刪除必買商品', '確定要刪除這個必買商品嗎？', () => {
+            state.mustBuys = state.mustBuys.filter(x => x.id !== b.dataset.id);
+            saveState(); renderMustBuy(); showToast('已刪除商品');
+          });
+        });
+      });
+    }
+
+    function renderCoupons() {
+      const container = document.getElementById('mb-coupons-container');
+      container.innerHTML = state.coupons.map(cp => {
+        const u = safeUrl(cp.url);
+        return `
+          <div class="card" style="padding:11px 13px;">
+            <div style="font-weight:800;font-size:14.5px;">${escapeHtml(cp.name)}</div>
+            ${cp.note ? `<div class="it-note">${escapeHtml(cp.note)}</div>` : ''}
+            <div class="action-row">
+              ${u ? `<a class="btn btn-primary btn-sm" style="flex:1;" href="${escapeHtml(u)}" target="_blank" rel="noopener">開啟優惠券 ↗</a>` : ''}
+              <button type="button" class="btn btn-soft btn-sm cp-edit" data-id="${escapeHtml(cp.id)}">編輯</button>
+              <button type="button" class="btn btn-danger-outline btn-sm cp-del" data-id="${escapeHtml(cp.id)}">刪除</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      container.querySelectorAll('.cp-edit').forEach(b => {
+        b.addEventListener('click', () => {
+          const cp = state.coupons.find(x => x.id === b.dataset.id);
+          if (!cp) return;
+          document.getElementById('coupon-form-title').textContent = '編輯優惠券';
+          document.getElementById('coupon-edit-id').value = cp.id;
+          document.getElementById('coupon-name').value = cp.name;
+          document.getElementById('coupon-note').value = cp.note || '';
+          document.getElementById('coupon-url').value = cp.url || '';
+          document.getElementById('coupon-form').classList.remove('hidden');
+        });
+      });
+      container.querySelectorAll('.cp-del').forEach(b => {
+        b.addEventListener('click', () => {
+          state.coupons = state.coupons.filter(x => x.id !== b.dataset.id);
+          saveState(); renderCoupons(); showToast('已刪除優惠券');
+        });
+      });
+    }
+
+    /* ========== TAB 4：站名複製晶片 ========== */
+    function renderQuickStops() {
+      const el = document.getElementById('quick-stop-chips');
+      el.innerHTML = QUICK_STOPS.map(s => `<button type="button" class="stop-chip" data-copy="${escapeHtml(s)}">📋 ${escapeHtml(s)}</button>`).join('');
+      el.querySelectorAll('.stop-chip').forEach(b => b.addEventListener('click', () => copyText(b.dataset.copy)));
+    }
+
+    /* ========== TAB 5：工具（勾選清單＋匯率換算） ========== */
+    function syncFxValues(from) {
+      const rate = parseFloat(document.getElementById('fx-rate').value) || 0.215;
+      const taxFree = document.getElementById('fx-taxfree').checked;
+      state.exchangeRate = rate;
+      state.taxFreePreview = taxFree;
+      saveState();
+
+      if (from === 'jpy') {
+        const jpy = parseFloat(document.getElementById('fx-jpy').value) || 0;
+        const eff = taxFree ? jpy / 1.1 : jpy;
+        document.getElementById('fx-twd').value = Math.round(eff * rate);
+      } else {
+        const twd = parseFloat(document.getElementById('fx-twd').value) || 0;
+        const base = twd / rate;
+        document.getElementById('fx-jpy').value = Math.round(taxFree ? base * 1.1 : base);
+      }
+    }
+
+    function renderChecklist() {
+      const done = state.checklist.filter(c => c.done).length;
+      document.getElementById('cl-count').textContent = `${done} / ${state.checklist.length}`;
+      const el = document.getElementById('checklist-container');
+      el.innerHTML = state.checklist.map(c => `
+        <div class="check-item ${c.done ? 'done' : ''}">
+          <input type="checkbox" class="cl-cb" data-id="${escapeHtml(c.id)}" ${c.done ? 'checked' : ''} />
+          <span style="flex:1;">${escapeHtml(c.text)}</span>
+          <button type="button" class="btn btn-danger-outline btn-sm cl-del" data-id="${escapeHtml(c.id)}" style="padding:2px 8px;min-height:26px;">×</button>
+        </div>`).join('');
+      el.querySelectorAll('.cl-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const item = state.checklist.find(x => x.id === cb.dataset.id);
+          if (item) { item.done = cb.checked; saveState(); renderChecklist(); }
+        });
+      });
+      el.querySelectorAll('.cl-del').forEach(b => {
+        b.addEventListener('click', () => {
+          state.checklist = state.checklist.filter(x => x.id !== b.dataset.id);
+          saveState(); renderChecklist();
+        });
+      });
+    }
+
+    /* ========== 事件綁定 ========== */
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + target));
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+    });
+
+    document.getElementById('btn-weather-toggle').addEventListener('click', () => {
+      const d = document.getElementById('weather-drawer');
+      const hidden = d.classList.toggle('hidden');
+      document.getElementById('btn-weather-toggle').textContent = hidden ? '詳情 ▾' : '收合 ▴';
+    });
+    document.getElementById('btn-refresh-weather').addEventListener('click', () => {
+      const dayObj = ITINERARY.find(x => x.day === state.selectedDay) || ITINERARY[0];
+      fetchWeather(dayObj.city, true);
+      showToast('正在更新天氣預報...');
+    });
+
+    document.querySelectorAll('[data-shift]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const v = Number(btn.dataset.shift);
+        const d = state.selectedDay;
+        state.dayTimeOffsets[d] = v === 0 ? 0 : (Number(state.dayTimeOffsets[d]) || 0) + v;
+        saveState(); renderItinerary();
+        showToast(v === 0 ? '時間已重設' : '彈性行程起訖時間已同步平移');
+      });
+    });
+    document.getElementById('toggle-backups').addEventListener('change', e => {
+      state.showBackupByDay[state.selectedDay] = e.target.checked;
+      saveState(); renderItinerary();
+    });
+
+    document.querySelectorAll('[data-explore-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.exploreTab;
+        document.querySelectorAll('[data-explore-tab]').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('explore-wishlist').classList.toggle('hidden', k !== 'wishlist');
+        document.getElementById('explore-food').classList.toggle('hidden', k !== 'food');
+      });
+    });
+
+    document.getElementById('btn-toggle-wish-form').addEventListener('click', () => {
+      document.getElementById('wish-form-title').textContent = '新增店家';
+      document.getElementById('wish-edit-id').value = '';
+      document.getElementById('wish-form').reset();
+      document.getElementById('wish-form').classList.toggle('hidden');
+    });
+    document.getElementById('btn-cancel-wish').addEventListener('click', () => document.getElementById('wish-form').classList.add('hidden'));
+    document.getElementById('wish-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const editId = document.getElementById('wish-edit-id').value;
+      const area = document.getElementById('wish-area').value.trim();
+      const payload = {
+        name: document.getElementById('wish-name').value.trim(),
+        area,
+        filterKey: area.includes('不順路') ? '不順路' : (area.includes('博多') ? '博多' : area.includes('北九州') ? '北九州' : area.includes('六本松') ? '六本松' : area.includes('天神') ? '天神' : area),
+        category: document.getElementById('wish-cat').value.trim(),
+        note: document.getElementById('wish-note').value.trim(),
+        mapUrl: document.getElementById('wish-url').value.trim(),
+        offRoute: area.includes('不順路')
+      };
+      if (editId) {
+        const idx = state.stores.findIndex(x => x.id === editId);
+        if (idx !== -1) state.stores[idx] = { ...state.stores[idx], ...payload };
+        showToast('已更新店家');
+      } else {
+        state.stores.push({ id: 'wl_custom_' + Date.now(), order: 900 + state.stores.length, visited: false, ...payload });
+        showToast('已新增店家');
+      }
+      saveState(); e.target.reset(); e.target.classList.add('hidden'); renderWishlist();
+    });
+
+    document.getElementById('btn-toggle-food-form').addEventListener('click', () => {
+      document.getElementById('food-form-title').textContent = '新增口袋餐廳';
+      document.getElementById('food-edit-id').value = '';
+      document.getElementById('food-form').reset();
+      document.getElementById('food-form').classList.toggle('hidden');
+    });
+    document.getElementById('btn-cancel-food').addEventListener('click', () => document.getElementById('food-form').classList.add('hidden'));
+    document.getElementById('food-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const editId = document.getElementById('food-edit-id').value;
+      const payload = {
+        name: document.getElementById('food-name').value.trim(),
+        cat: document.getElementById('food-cat').value,
+        area: document.getElementById('food-area').value.trim(),
+        note: document.getElementById('food-note').value.trim(),
+        url: document.getElementById('food-url').value.trim()
+      };
+      if (editId) {
+        const idx = state.restaurants.findIndex(x => x.id === editId);
+        if (idx !== -1) state.restaurants[idx] = { ...state.restaurants[idx], ...payload };
+        showToast('已更新餐廳');
+      } else {
+        state.restaurants.unshift({ id: 'res_custom_' + Date.now(), ...payload });
+        showToast('已新增餐廳');
+      }
+      saveState(); e.target.reset(); e.target.classList.add('hidden'); renderFood();
+    });
+
+    document.querySelectorAll('[data-mbview]').forEach(b => {
+      b.addEventListener('click', () => {
+        currentMbView = b.dataset.mbview;
+        document.querySelectorAll('[data-mbview]').forEach(x => x.classList.toggle('active', x === b));
+        renderMustBuy();
+      });
+    });
+    document.querySelectorAll('[data-mbstatus]').forEach(b => {
+      b.addEventListener('click', () => {
+        currentMbStatus = b.dataset.mbstatus;
+        document.querySelectorAll('[data-mbstatus]').forEach(x => x.classList.toggle('active', x === b));
+        renderMustBuy();
+      });
+    });
+
+    document.getElementById('mb-img').addEventListener('input', e => {
+      const u = safeUrl(e.target.value);
+      const pw = document.getElementById('mb-img-preview-wrap');
+      const pi = document.getElementById('mb-img-preview');
+      if (u) { pi.src = u; pw.classList.remove('hidden'); } else { pw.classList.add('hidden'); }
+    });
+    document.getElementById('btn-toggle-mb-form').addEventListener('click', () => {
+      document.getElementById('mb-form-title').textContent = '新增必買商品';
+      document.getElementById('mb-edit-id').value = '';
+      document.getElementById('mb-form').reset();
+      document.getElementById('mb-img-preview-wrap').classList.add('hidden');
+      document.getElementById('mb-form').classList.toggle('hidden');
+    });
+    document.getElementById('btn-cancel-mb').addEventListener('click', () => document.getElementById('mb-form').classList.add('hidden'));
+    document.getElementById('mb-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const editId = document.getElementById('mb-edit-id').value;
+      const rawPrice = document.getElementById('mb-price').value.trim();
+      const payload = {
+        name: document.getElementById('mb-name').value.trim(),
+        price: rawPrice !== '' ? Number(rawPrice) : null,
+        place: document.getElementById('mb-place').value.trim(),
+        imageUrl: document.getElementById('mb-img').value.trim(),
+        mapUrl: document.getElementById('mb-map').value.trim(),
+        note: document.getElementById('mb-note').value.trim(),
+        userEdited: true
+      };
+      if (editId) {
+        const idx = state.mustBuys.findIndex(x => x.id === editId);
+        if (idx !== -1) state.mustBuys[idx] = { ...state.mustBuys[idx], ...payload };
+        showToast('已更新必買商品');
+      } else {
+        state.mustBuys.unshift({ id: 'mb_custom_' + Date.now(), bought: false, ...payload });
+        showToast('已新增必買商品');
+      }
+      saveState(); e.target.reset(); document.getElementById('mb-img-preview-wrap').classList.add('hidden'); e.target.classList.add('hidden'); renderMustBuy();
+    });
+
+    document.getElementById('btn-toggle-coupon-form').addEventListener('click', () => {
+      document.getElementById('coupon-form-title').textContent = '新增優惠券';
+      document.getElementById('coupon-edit-id').value = '';
+      document.getElementById('coupon-form').reset();
+      document.getElementById('coupon-form').classList.toggle('hidden');
+    });
+    document.getElementById('btn-cancel-coupon').addEventListener('click', () => document.getElementById('coupon-form').classList.add('hidden'));
+    document.getElementById('coupon-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const editId = document.getElementById('coupon-edit-id').value;
+      const payload = {
+        name: document.getElementById('coupon-name').value.trim(),
+        note: document.getElementById('coupon-note').value.trim(),
+        url: document.getElementById('coupon-url').value.trim()
+      };
+      if (editId) {
+        const idx = state.coupons.findIndex(x => x.id === editId);
+        if (idx !== -1) state.coupons[idx] = { ...state.coupons[idx], ...payload };
+        showToast('已更新優惠券');
+      } else {
+        state.coupons.push({ id: 'cp_custom_' + Date.now(), ...payload });
+        showToast('已新增優惠券');
+      }
+      saveState(); e.target.reset(); e.target.classList.add('hidden'); renderCoupons();
+    });
+
+    document.getElementById('lightbox-close').addEventListener('click', () => document.getElementById('lightbox').classList.add('hidden'));
+    document.getElementById('lightbox').addEventListener('click', e => {
+      if (e.target.id === 'lightbox') document.getElementById('lightbox').classList.add('hidden');
+    });
+
+    document.getElementById('confirm-cancel').addEventListener('click', () => {
+      confirmCallback = null;
+      document.getElementById('confirm-modal').classList.add('hidden');
+    });
+    document.getElementById('confirm-ok').addEventListener('click', () => {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      if (typeof confirmCallback === 'function') confirmCallback();
+      confirmCallback = null;
+    });
+
+    document.getElementById('fx-rate').value = state.exchangeRate;
+    document.getElementById('fx-taxfree').checked = state.taxFreePreview;
+    document.getElementById('fx-rate').addEventListener('input', () => syncFxValues('jpy'));
+    document.getElementById('fx-jpy').addEventListener('input', () => syncFxValues('jpy'));
+    document.getElementById('fx-twd').addEventListener('input', () => syncFxValues('twd'));
+    document.getElementById('fx-taxfree').addEventListener('change', () => syncFxValues('jpy'));
+    document.querySelectorAll('.fx-preset').forEach(b => {
+      b.addEventListener('click', () => {
+        document.getElementById('fx-jpy').value = b.dataset.jpy;
+        syncFxValues('jpy');
+      });
+    });
+
+    document.getElementById('cl-form').addEventListener('submit', e => {
+      e.preventDefault();
+      state.checklist.push({ id: 'cl_custom_' + Date.now(), text: document.getElementById('cl-new').value.trim(), done: false });
+      saveState(); e.target.reset(); renderChecklist();
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      try {
+        const now = new Date();
+        const ymd = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `fukuoka_backup_${ymd}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('已匯出 JSON 備份');
+      } catch (e) {
+        showToast('匯出失敗');
+      }
+    });
+
+    document.getElementById('input-import-json').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          openConfirm('匯入備份', '確定要以此備份檔還原目前裝置上的資料嗎？', () => {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+            state = loadAndMergeState();
+            saveState();
+            document.getElementById('fx-rate').value = state.exchangeRate;
+            document.getElementById('fx-taxfree').checked = state.taxFreePreview;
+            renderItinerary(); renderWishlist(); renderFood(); renderMustBuy(); renderCoupons(); renderChecklist(); syncFxValues('jpy');
+            showToast('匯入備份成功！');
+          });
+        } catch (err) {
+          showToast('JSON 格式錯誤');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('btn-reset-defaults').addEventListener('click', () => {
+      openConfirm('重置預設資料', '這將清除本機所有自訂紀錄與勾選狀態，並還原為 v2.4 預設清單，確定嗎？', () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state = loadAndMergeState();
+        saveState();
+        document.getElementById('fx-rate').value = state.exchangeRate;
+        document.getElementById('fx-taxfree').checked = state.taxFreePreview;
+        renderItinerary(); renderWishlist(); renderFood(); renderMustBuy(); renderCoupons(); renderChecklist(); syncFxValues('jpy');
+        showToast('已重置為 v2.4 預設資料');
+      });
+    });
+
+    /* 初始化啟動 */
+    renderItinerary();
+    renderWishlist();
+    renderFood();
+    renderMustBuy();
+    renderCoupons();
+    renderQuickStops();
+    renderChecklist();
+    syncFxValues('jpy');
+    const initDay = ITINERARY.find(x => x.day === state.selectedDay) || ITINERARY[0];
+    fetchWeather(initDay.city, false);
+  </script>
+</body>
+</html>
