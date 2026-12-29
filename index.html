@@ -596,7 +596,7 @@
     <header class="app-header">
       <h1>
         <span>🇯🇵 福岡 8 天 7 夜｜家族自由行</span>
-        <span class="ver-pill">v2.5</span>
+        <span class="ver-pill">v2.7</span>
       </h1>
       <p class="subtitle">2027/1/19–1/26 · 3 大 1 小 · Mystays 福岡天神</p>
     </header>
@@ -655,7 +655,7 @@
         </div>
 
         <div id="itinerary-list"></div>
-        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.5</div>
+        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.7</div>
       </section>
 
       <!-- ==================== TAB 2：逛吃（2 子分頁） ==================== -->
@@ -985,7 +985,7 @@
           </div>
         </div>
 
-        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.5</div>
+        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.7</div>
       </section>
     </main>
 
@@ -1028,7 +1028,7 @@
     'use strict';
 
     const STORAGE_KEY = 'fukuoka_trip_app_v2';
-    const SEED_VERSION = 'v2.5';
+    const SEED_VERSION = 'v2.7';
 
     /* 安全 HTML 跳脫與網址驗證 */
     function escapeHtml(str) {
@@ -1110,18 +1110,8 @@
       dazaifu: { name: '太宰府', lat: 33.51, lon: 130.52 }
     };
 
-    /* 預設 7 筆必買商品 */
+    /* 預設 7 筆必買商品（已移除草莓、更新猩猩之握吹風機價格、新增全家蛋花湯與明太子粉） */
     const DEFAULT_MUSTBUYS = [
-      {
-        id: 'mb_strawberry',
-        name: '草莓',
-        price: null,
-        place: '超市/百貨',
-        imageUrl: 'https://hips.hearstapps.com/hmg-prod/images/fotojet-3-67244f3a89dd9.jpg',
-        mapUrl: '',
-        note: '當季草莓',
-        bought: false
-      },
       {
         id: 'mb_squid',
         name: '全家魷魚絲',
@@ -1175,9 +1165,19 @@
       {
         id: 'mb_gorilla_dryer',
         name: '猩猩之握吹風機',
-        price: 3390,
-        place: '電器行/唐吉訶德',
+        price: 16277,
+        place: '電器行/藥妝',
         imageUrl: 'https://i6.momoshop.com.tw/1796038318/goodsimg/TP000/0114/0000/228/TP00001140000228_R_m.jpg',
+        mapUrl: '',
+        note: '',
+        bought: false
+      },
+      {
+        id: 'mb_mentaiko_powder',
+        name: '明太子粉',
+        price: 1058,
+        place: '伴手禮/超市',
+        imageUrl: 'https://ai-customs.tw/uploads/202611/item_20261130_134318_86380ccf50ce48fe_0.webp',
         mapUrl: '',
         note: '',
         bought: false
@@ -1187,9 +1187,9 @@
     /* 預設 4 筆優惠券 */
     const DEFAULT_COUPONS = [
       { id: 'cp_all', name: '優惠券大集合', note: '各大藥妝、百貨與免稅商家優惠券總覽', url: 'https://www.taxfreeshops.jp/zhtw/tieup/2' },
+      { id: 'cp_fukuoka', name: '福岡優惠券', note: '福岡藥妝／百貨／家電免稅優惠券懶人包', url: 'https://gogojp.tw/fukuoka-coupon/' },
       { id: 'cp_donki', name: '驚安殿堂 Donki', note: '唐吉訶德免稅＋滿額折扣電子優惠券', url: 'https://japanportal.donki-global.com/coupon/cp001_zhtw.html' },
-      { id: 'cp_bic', name: 'Bic Camera', note: '電器／藥妝免稅＋最高 7% 折扣券', url: 'https://www.taxfreeshops.jp/img/tieup2/coupon_zhtw.png?v=20261028' },
-      { id: 'cp_fukuoka', name: '福岡優惠券', note: '福岡地區免稅與商家優惠券彙整', url: 'https://gogojp.tw/fukuoka-coupon/' }
+      { id: 'cp_bic', name: 'Bic Camera', note: '電器／藥妝免稅＋最高 7% 折扣券', url: 'https://www.taxfreeshops.jp/img/tieup2/coupon_zhtw.png?v=20261028' }
     ];
 
     /* 預設 17 筆鼠逼必去清單 */
@@ -1207,13 +1207,13 @@
       { id: 'wl_11', order: 11, name: 'タワーレコード 福岡パルコ店', area: '天神(DAY7)', filterKey: '天神', category: '唱片周邊', offRoute: false, note: '福岡PARCO 本館6樓 10:00–20:30', mapUrl: 'https://maps.app.goo.gl/T8eFtLpNsTYA92qZ7', visited: false },
       { id: 'wl_12', order: 12, name: 'ジュンク堂書店 福岡店', area: '天神(DAY7)', filterKey: '天神', category: '書店', offRoute: false, note: '福岡大名西通/天神周邊（大名1丁目 1-3F）10:00–21:00', mapUrl: 'https://maps.app.goo.gl/PVUGVBNjTUhEjCKV6', visited: false },
       { id: 'wl_13', order: 13, name: 'MANDARAKE 福岡店', area: '天神(DAY7)', filterKey: '天神', category: '動漫二手', offRoute: false, note: '大名2丁目 12:00–20:00', mapUrl: 'https://maps.app.goo.gl/9xAbf7C7p1WmZqhR8', visited: false },
-      { id: 'wl_17', order: 13.5, name: 'ファミクラストア 福岡店', area: '天神(DAY7)', filterKey: '天神', category: '偶像周邊', offRoute: false, note: '天神周邊（建議出發前確認營業與入場規定）', mapUrl: 'https://maps.app.goo.gl/zL4gDmAugR7UG9W58', visited: false },
-      { id: 'wl_14', order: 14, name: '古賀神社', area: '古賀(不順路)', filterKey: '不順路', category: '神社', offRoute: true, note: '不順路・距JR古賀站步行約10分', mapUrl: 'https://maps.app.goo.gl/QsVDEQUagJMEcWe98', visited: false },
-      { id: 'wl_15', order: 15, name: 'HMV福津', area: '福津(不順路)', filterKey: '不順路', category: '唱片', offRoute: true, note: '不順路・AEON MALL福津 3樓 10:00–21:00', mapUrl: 'https://maps.app.goo.gl/Rpzq8q1SJPSZDrYB8', visited: false },
-      { id: 'wl_16', order: 16, name: 'HMV直方', area: '直方(不順路)', filterKey: '不順路', category: '唱片', offRoute: true, note: '不順路・AEON MALL直方 2樓 10:00–21:00', mapUrl: 'https://maps.app.goo.gl/TEhzDKLmFtBkPojE6', visited: false }
+      { id: 'wl_17', order: 14, name: 'ファミクラストア 福岡店', area: '天神(DAY7)', filterKey: '天神', category: '偶像周邊', offRoute: false, note: '大名／天神周邊（須預約入場，請留意官網公告）', mapUrl: 'https://maps.app.goo.gl/zL4gDmAugR7UG9W58', visited: false },
+      { id: 'wl_14', order: 15, name: '古賀神社', area: '古賀(不順路)', filterKey: '不順路', category: '神社', offRoute: true, note: '不順路・距JR古賀站步行約10分', mapUrl: 'https://maps.app.goo.gl/QsVDEQUagJMEcWe98', visited: false },
+      { id: 'wl_15', order: 16, name: 'HMV福津', area: '福津(不順路)', filterKey: '不順路', category: '唱片', offRoute: true, note: '不順路・AEON MALL福津 3樓 10:00–21:00', mapUrl: 'https://maps.app.goo.gl/Rpzq8q1SJPSZDrYB8', visited: false },
+      { id: 'wl_16', order: 17, name: 'HMV直方', area: '直方(不順路)', filterKey: '不順路', category: '唱片', offRoute: true, note: '不順路・AEON MALL直方 2樓 10:00–21:00', mapUrl: 'https://maps.app.goo.gl/TEhzDKLmFtBkPojE6', visited: false }
     ];
 
-    /* 預設推薦餐廳（依 Google 文件完整分類） */
+    /* 預設推薦餐廳 */
     const DEFAULT_RESTAURANTS = [
       { id: 'res_01', name: '焼肉ライク', cat: '燒肉', area: '天神/博多', note: '一人燒肉也方便、出餐快', url: 'https://maps.app.goo.gl/Z8Pc8vUbzmF9Z9UR9' },
       { id: 'res_02', name: '焼肉 参星', cat: '燒肉', area: '天神', note: '天神人氣燒肉', url: 'https://maps.app.goo.gl/UjkjzjGXxghSEJmu5' },
@@ -1227,7 +1227,7 @@
       { id: 'res_10', name: '博多やりうどん 福岡店', cat: '早餐', area: '天神', note: '週一~六 07:30 / 週日 08:30（DAY 5 早餐推薦）', url: 'https://maps.app.goo.gl/cr3GP6WTF76Y9RGp9' },
       { id: 'res_11', name: 'だし茶漬け＋肉うどん えん', cat: '早餐', area: '天神/博多', note: '07:30~11:00', url: 'https://maps.app.goo.gl/HwbAghN3xUHuHXwy7' },
       { id: 'res_12', name: 'VIE DE FRANCE', cat: '早餐', area: '天神/博多', note: '07:00起 麵包咖啡早餐', url: 'https://maps.app.goo.gl/cmyxFDvLLLtR1rvJ6' },
-      { id: 'res_13', name: '涮涮鍋禪 花柚香', cat: '涮涮鍋', area: '天神/博多', note: '週一、二、四至日為 11:00–16:00，週三僅營業午餐時段（11:00–17:00）', url: 'https://maps.app.goo.gl/6KAFTxgdMZw9UqZF6' },
+      { id: 'res_13', name: '涮涮鍋禪 花柚香', cat: '涮涮鍋', area: '天神/博多', note: '涮涮鍋／壽喜燒', url: 'https://maps.app.goo.gl/6KAFTxgdMZw9UqZF6' },
       { id: 'res_14', name: '但馬屋ソラリアプラザ店', cat: '涮涮鍋', area: '天神', note: '涮涮鍋／壽喜燒（Solaria Plaza）', url: 'https://maps.app.goo.gl/kZZ2XqU8MqoxQWgLA' },
       { id: 'res_15', name: 'ひょうたんの回転寿司', cat: '迴轉壽司', area: '天神', note: '天神人氣葫蘆迴轉壽司', url: 'https://maps.app.goo.gl/zZZFLPWNSH4fT8UTA' },
       { id: 'res_16', name: '迴轉壽司平四郎 AMU PLAZA 小倉店', cat: '迴轉壽司', area: '小倉', note: 'DAY 5 小倉站午餐推薦', url: 'https://maps.app.goo.gl/jo55Q17kB2iVt9t1A' },
@@ -1253,7 +1253,7 @@
       '天神三丁目', 'スペースワールド', '八幡', '太宰府', 'ららぽーと福岡', '博多ふ頭'
     ];
 
-    /* 完整 DAY 1–8 行程資料（100% 核對起訖時間 HH:MM~HH:MM） */
+    /* 完整 DAY 1–8 行程資料 */
     const ITINERARY = [
       {
         day: 1, date: '1/19 (二)', title: 'DAY 1｜初訪先試掃一波', sub: '住宿：Mystays天神（場勘集合地點）', city: 'fukuoka',
@@ -1269,28 +1269,25 @@
           },
           {
             time: '12:30~13:00', isLocked: false, title: '飯店寄放行李（Mystays天神）',
-            fare: '一日券', mode: 'A3搭乘巴士至國內線 > 機場線',
-            note: '家庭地下鐵一日券 ¥700',
+            fare: '¥260', mode: 'A3搭乘巴士至國內線 > 機場線',
+            note: '購買「家庭地下鐵一日券」+1日乗車券(大人 ¥640)',
             origin: '福岡空港国際線', dest: 'ホテルマイステイズ福岡天神',
             copy: ['天神'],
-            links: [
-              { label: '家庭一日券說明 ↗', url: 'https://nicklee.tw/3549/fukuoka-family-ticket/' },
-              { label: '福岡地鐵優惠票券 ↗', url: 'https://subway.city.fukuoka.lg.jp/fare/card/' }
-            ]
+            links: [{ label: '家庭一日券說明 ↗', url: 'https://subway.city.fukuoka.lg.jp/fare/card/fami.php' }]
           },
           {
             time: '彈性時間', isLocked: false, title: '川端通商店街 + 櫛田神社',
-            fare: '一日券', mode: '步行 or 地鐵', note: '午餐：焼肉（詳見逛吃＞附近推薦餐廳）',
+            mode: '步行 or 地鐵', note: '午餐可選燒肉口袋名單',
             origin: 'ホテルマイステイズ福岡天神', dest: '櫛田神社'
           },
           {
             time: '彈性時間', isLocked: false, title: '博多運河城 + 博多車站',
-            fare: '一日券', mode: '步行 or 地鐵', note: '可順逛鼠逼必去清單（博多區店家）',
+            mode: '步行 or 地鐵', note: '可順逛鼠逼必去清單（博多區店家）',
             origin: '櫛田神社', dest: '博多駅'
           },
           {
             time: '彈性時間', isLocked: false, title: '返回天神',
-            fare: '一日券', mode: '機場線', note: '順路場勘隔天 KKDay 集合地點',
+            fare: '¥210', mode: '機場線', note: '順路場勘隔天 KKDay 集合地點',
             origin: '博多駅', dest: 'ホテルマイステイズ福岡天神'
           }
         ]
@@ -1300,7 +1297,7 @@
         items: [
           {
             time: '07:15~07:30', isLocked: true, title: 'KKDay集合(07:50)',
-            fare: '一日券', mode: '機場線',
+            fare: '¥210', mode: '機場線',
             origin: 'ホテルマイステイズ福岡天神', dest: '博多駅',
             links: [{ label: '集合地點地圖 ↗', url: 'https://maps.app.goo.gl/ecE1DrmSvbKXXMHT9' }]
           },
@@ -1314,7 +1311,7 @@
           },
           {
             time: '視狀況安排', isLocked: false, title: '返回天神',
-            fare: '一日券', mode: '機場線', note: '回飯店洗衣服、晚餐彈性安排',
+            fare: '¥210', mode: '機場線', note: '回飯店洗衣服、晚餐彈性安排',
             origin: '博多駅', dest: 'ホテルマイステイズ福岡天神'
           }
         ]
@@ -1330,8 +1327,7 @@
             copy: ['能古渡船場'],
             links: [
               { label: '天神北 3號站牌 ↗', url: 'https://maps.app.goo.gl/2DvQZT9RaC29WK839' },
-              { label: '時刻表 ↗', url: 'https://drive.google.com/file/d/1btwBIPQITzsBNWoCFJvfSVwiiM1RrWTE/view?usp=sharing' },
-              { label: '姪浜渡船場 ↗', url: 'https://maps.app.goo.gl/A7nURRkuPJPrckRR8' }
+              { label: '時刻表 ↗', url: 'https://drive.google.com/file/d/1btwBIPQITzsBNWoCFJvfSVwiiM1RrWTE/view?usp=sharing' }
             ],
             backupText: '錯過 302 同站牌 300 也可搭。'
           },
@@ -1342,10 +1338,9 @@
             links: [{ label: '能古島官網交通 ↗', url: 'https://nokonoshima.com/zh-hant/access' }]
           },
           {
-            time: '12:35~12:48 / 13:21~13:34', isLocked: true, title: '能古渡船場 > 姪浜渡船場',
-            fare: '¥260+¥230', mode: '島內公車(12:35~12:48 / 13:21~13:34) > 渡輪',
-            note: '船每整點00分開船',
-            links: [{ label: '島內公車 ↗', url: 'https://jik.nishitetsu.jp/busroute?t=14358579201794886882' }]
+            time: '12:35~12:48 / 13:00~13:10', isLocked: true, title: '能古渡船場 > 姪浜渡船場',
+            fare: '¥260+¥230', mode: '島內公車(12:35~12:48) > 渡輪(13:00~13:10)',
+            note: '船每整點00分開船'
           },
           {
             time: '13:14~13:40', isLocked: false, title: '福岡巨蛋 + 89 Park棒球體驗區',
@@ -1371,19 +1366,19 @@
         ]
       },
       {
-        day: 4, date: '1/22 (五)', title: 'DAY 4｜筥崎宮+COSTCO', sub: '住宿：Mystays天神（洗衣服）', city: 'fukuoka',
+        day: 4, date: '1/22 (五)', title: 'DAY 4｜COSTCO + トリアスふれあい動物園', sub: '住宿：Mystays天神（洗衣服）', city: 'fukuoka',
         items: [
           {
-            time: '09:55~10:46', isLocked: false, title: 'COSTCO(久山倉庫店) + Workman Colors',
+            time: '09:55~10:46', isLocked: false, title: 'COSTCO(久山倉庫店) + Workman Colors + トリアスふれあい動物園',
             fare: '¥620', mode: '270巴士直達',
-            note: '站牌：天神中央郵便局前 18B(東向き)',
+            note: '站牌：天神中央郵便局前 18B(東向き)；動物園與 COSTCO、Workman Colors 同在トリアス久山園區',
             origin: '天神中央郵便局前', dest: 'トリアス久山',
             copy: ['トリアス久山'],
             links: [
               { label: '18B 站牌地圖 ↗', url: 'https://maps.app.goo.gl/cpubcSz9g4Z7FgQY9' },
               { label: '時刻表 ↗', url: 'https://drive.google.com/file/d/1ChT2g0o4wkO08KYC2LWd8QDVklIbAmHp/view?usp=sharing' }
             ],
-            backupText: '錯過直達車可開啟灰底備案改由香椎参道轉270。'
+            backupText: '想順路去筥崎宮或錯過直達車，請勾選「顯示灰底備案」改由香椎参道轉 270 巴士。'
           },
           {
             time: '09:00~09:30', isBackup: true, title: '備案：筥崎宮(洗錢)',
@@ -1512,9 +1507,16 @@
         day: 7, date: '1/25 (一)', title: 'DAY 7｜集中火力掃貨（自由行程）', sub: '住宿：Mystays天神', city: 'fukuoka',
         items: [
           {
-            time: '09:00~20:00', isLocked: false, fare: '一日券', title: '自由行程建議路線',
-            mode: '依體力彈性安排順序',
-            note: '建議順序：① 09:00~10:15 筥崎宮(洗錢) → ② 10:45~13:30 福岡市科學館＋六本松蔦屋書店 → ③ 14:00~17:30 天神掃貨（思夢樂/生日城/Avail：大名1-15-1 天神西通Square 2.3F）→ ④ 18:00~19:40 博多港塔 → ⑤ 20:00~22:00 波葉之湯'
+            time: '09:00~20:00', isLocked: false, fare: '一日券', title: '筥崎宮(洗錢)',
+            mode: '機場線（中洲川端轉箱崎線）',
+            note: '上午可先去筥崎宮洗錢祈福，再接續市區最後衝刺',
+            origin: '天神駅', dest: '箱崎宮前駅'
+          },
+          {
+            time: '彈性時間', isLocked: false, fare: '一日券', title: '博多 + 天神 最後衝刺',
+            mode: '機場線／公車',
+            note: '建議搭配：福岡市科學館、六本松蔦屋書店、思夢樂/生日城/Avail（大名1-15-1 天神西通Square 2.3F）、鼠逼必去清單',
+            origin: 'ホテルマイステイズ福岡天神', dest: '博多駅'
           },
           {
             time: '18:00~19:40', isLocked: true, title: '博多港塔（務必先登塔再泡湯）',
@@ -1549,7 +1551,7 @@
       }
     ];
 
-    /* ========== localStorage 載入與非破壞性自動合併（v2.5） ========== */
+    /* ========== localStorage 載入與非破壞性自動合併（v2.7） ========== */
     function loadAndMergeState() {
       let raw = null;
       try {
@@ -1560,17 +1562,20 @@
       const s = (raw && typeof raw === 'object') ? raw : {};
       const isUpgrade = !s.seedVersion || s.seedVersion < SEED_VERSION;
 
-      // 1. 必買商品合併
+      // 1. 必買商品合併（移除已下架的 mb_strawberry，並更新預設價格）
       const oldMb = Array.isArray(s.mustBuys) ? s.mustBuys : (Array.isArray(s.mustBuy) ? s.mustBuy : []);
       const oldMbById = new Map();
       oldMb.forEach(item => { if (item && item.id) oldMbById.set(item.id, item); });
       const defaultMbIds = new Set(DEFAULT_MUSTBUYS.map(d => d.id));
       const mergedDefaultMb = DEFAULT_MUSTBUYS.map(def => {
         const existing = oldMbById.get(def.id);
-        if (existing) return existing.userEdited ? { ...def, ...existing, bought: !!existing.bought } : { ...def, bought: !!existing.bought };
+        if (existing) {
+          if (def.id === 'mb_gorilla_dryer' && isUpgrade) return { ...def, bought: !!existing.bought, userEdited: false };
+          return existing.userEdited ? { ...def, ...existing, bought: !!existing.bought } : { ...def, bought: !!existing.bought };
+        }
         return { ...def };
       });
-      const customMb = oldMb.filter(item => item && item.id && !defaultMbIds.has(item.id));
+      const customMb = oldMb.filter(item => item && item.id && item.id !== 'mb_strawberry' && !defaultMbIds.has(item.id));
       const mustBuys = [...mergedDefaultMb, ...customMb];
 
       // 2. 鼠逼必去清單合併（保留 visited 與自訂店家）
@@ -2379,14 +2384,14 @@
     });
 
     document.getElementById('btn-reset-defaults').addEventListener('click', () => {
-      openConfirm('重置預設資料', '這將清除本機所有自訂紀錄與勾選狀態，並還原為 v2.5 預設清單，確定嗎？', () => {
+      openConfirm('重置預設資料', '這將清除本機所有自訂紀錄與勾選狀態，並還原為 v2.7 預設清單，確定嗎？', () => {
         try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
         state = loadAndMergeState();
         saveState();
         document.getElementById('fx-rate').value = state.exchangeRate;
         document.getElementById('fx-taxfree').checked = state.taxFreePreview;
         renderItinerary(); renderWishlist(); renderFood(); renderMustBuy(); renderCoupons(); renderChecklist(); syncFxValues('jpy');
-        showToast('已重置為 v2.5 預設資料');
+        showToast('已重置為 v2.7 預設資料');
       });
     });
 
