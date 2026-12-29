@@ -69,7 +69,19 @@
       position: sticky;
       top: 0;
       z-index: 40;
+      overflow: hidden;
       box-shadow: 0 2px 10px rgba(29, 78, 216, 0.25);
+    }
+    .header-inner {
+      position: relative;
+      z-index: 2;
+    }
+    .header-anim-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
     }
     .app-header h1 {
       margin: 0;
@@ -81,18 +93,142 @@
       justify-content: space-between;
       gap: 6px;
     }
-    .app-header .ver-pill {
-      font-size: 10.5px;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.22);
-      padding: 2px 8px;
-      border-radius: 999px;
-      letter-spacing: 0.03em;
-    }
     .app-header .subtitle {
       margin: 2px 0 0;
       font-size: 11.5px;
       opacity: 0.92;
+    }
+
+    /* 頂部藍色塊：隨行程天數切換的純 CSS 可愛小動畫 */
+    .ha-item {
+      position: absolute;
+      user-select: none;
+      line-height: 1;
+      will-change: transform, opacity;
+    }
+    .ha-fly-right {
+      top: 9px;
+      left: -32px;
+      font-size: 19px;
+      opacity: 0.4;
+      animation: haFlyRight 10s linear infinite;
+    }
+    .ha-drift {
+      font-size: 17px;
+      opacity: 0.28;
+      animation: haDrift 12s linear infinite;
+    }
+    .ha-fall {
+      top: -20px;
+      font-size: 14px;
+      opacity: 0.36;
+      animation: haFall 9s linear infinite;
+    }
+    .ha-rise {
+      right: 16px;
+      bottom: 4px;
+      font-size: 20px;
+      opacity: 0.38;
+      animation: haRise 4.5s ease-in-out infinite;
+    }
+    .ha-sail {
+      bottom: 3px;
+      left: -32px;
+      font-size: 19px;
+      opacity: 0.4;
+      animation: haSail 11s linear infinite;
+    }
+    .ha-float {
+      font-size: 17px;
+      opacity: 0.34;
+      animation: haFloat 4.2s ease-in-out infinite;
+    }
+    .ha-glide {
+      bottom: 4px;
+      left: -32px;
+      font-size: 18px;
+      opacity: 0.38;
+      animation: haGlide 10s linear infinite;
+    }
+    .ha-hop {
+      font-size: 17px;
+      opacity: 0.38;
+      animation: haHop 2.8s ease-in-out infinite;
+    }
+    .ha-trot {
+      bottom: 4px;
+      left: -32px;
+      font-size: 19px;
+      opacity: 0.4;
+      animation: haTrot 9.5s linear infinite;
+    }
+    .ha-sway {
+      font-size: 18px;
+      opacity: 0.38;
+      animation: haSway 3.4s ease-in-out infinite;
+    }
+    @keyframes haFlyRight {
+      0% { transform: translate3d(0, 4px, 0) rotate(-6deg); opacity: 0; }
+      10% { opacity: 0.42; }
+      50% { transform: translate3d(260px, -4px, 0) rotate(2deg); }
+      90% { opacity: 0.42; }
+      100% { transform: translate3d(520px, 2px, 0) rotate(-4deg); opacity: 0; }
+    }
+    @keyframes haDrift {
+      0% { transform: translate3d(-40px, 0, 0); opacity: 0; }
+      15% { opacity: 0.28; }
+      85% { opacity: 0.28; }
+      100% { transform: translate3d(520px, 0, 0); opacity: 0; }
+    }
+    @keyframes haFall {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.38; }
+      85% { opacity: 0.35; }
+      100% { transform: translate3d(24px, 84px, 0) rotate(140deg); opacity: 0; }
+    }
+    @keyframes haRise {
+      0%, 100% { transform: translate3d(0, 4px, 0) scale(0.95); opacity: 0.26; }
+      50% { transform: translate3d(0, -6px, 0) scale(1.06); opacity: 0.42; }
+    }
+    @keyframes haSail {
+      0% { transform: translate3d(0, 0, 0) rotate(-3deg); opacity: 0; }
+      10% { opacity: 0.4; }
+      25% { transform: translate3d(130px, -3px, 0) rotate(3deg); }
+      50% { transform: translate3d(260px, 1px, 0) rotate(-3deg); }
+      75% { transform: translate3d(390px, -3px, 0) rotate(3deg); }
+      90% { opacity: 0.4; }
+      100% { transform: translate3d(520px, 0, 0) rotate(-2deg); opacity: 0; }
+    }
+    @keyframes haFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -5px, 0); }
+    }
+    @keyframes haGlide {
+      0% { transform: translate3d(0, 0, 0); opacity: 0; }
+      10% { opacity: 0.38; }
+      90% { opacity: 0.38; }
+      100% { transform: translate3d(520px, 0, 0); opacity: 0; }
+    }
+    @keyframes haHop {
+      0%, 100% { transform: translate3d(0, 2px, 0) scale(1); }
+      40% { transform: translate3d(0, -6px, 0) scale(1.08); }
+      65% { transform: translate3d(0, 1px, 0) scale(0.97); }
+    }
+    @keyframes haTrot {
+      0% { transform: translate3d(0, 0, 0) scaleX(-1); opacity: 0; }
+      10% { opacity: 0.42; }
+      25% { transform: translate3d(130px, -4px, 0) scaleX(-1); }
+      50% { transform: translate3d(260px, 0, 0) scaleX(-1); }
+      75% { transform: translate3d(390px, -4px, 0) scaleX(-1); }
+      90% { opacity: 0.42; }
+      100% { transform: translate3d(520px, 0, 0) scaleX(-1); opacity: 0; }
+    }
+    @keyframes haSway {
+      0%, 100% { transform: rotate(-8deg) translate3d(0, 0, 0); }
+      50% { transform: rotate(8deg) translate3d(0, -3px, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ha-item { animation: none !important; opacity: 0.25 !important; }
     }
 
     .main-content {
@@ -594,11 +730,13 @@
 <body>
   <div class="app-shell">
     <header class="app-header">
-      <h1>
-        <span>🇯🇵 福岡 8 天 7 夜｜家族自由行</span>
-        <span class="ver-pill">v2.7</span>
-      </h1>
-      <p class="subtitle">2027/1/19–1/26 · 3 大 1 小 · Mystays 福岡天神</p>
+      <div id="header-anim-layer" class="header-anim-layer" aria-hidden="true"></div>
+      <div class="header-inner">
+        <h1>
+          <span>🇯🇵 福岡 8 天 7 夜｜家族自由行</span>
+        </h1>
+        <p class="subtitle">2027/1/19–1/26 · 3 大 1 小 · Mystays 福岡天神</p>
+      </div>
     </header>
 
     <main class="main-content">
@@ -655,7 +793,7 @@
         </div>
 
         <div id="itinerary-list"></div>
-        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.7</div>
+        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.8</div>
       </section>
 
       <!-- ==================== TAB 2：逛吃（2 子分頁） ==================== -->
@@ -985,7 +1123,7 @@
           </div>
         </div>
 
-        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.7</div>
+        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.8</div>
       </section>
     </main>
 
@@ -1028,7 +1166,7 @@
     'use strict';
 
     const STORAGE_KEY = 'fukuoka_trip_app_v2';
-    const SEED_VERSION = 'v2.7';
+    const SEED_VERSION = 'v2.8';
 
     /* 安全 HTML 跳脫與網址驗證 */
     function escapeHtml(str) {
@@ -1227,7 +1365,7 @@
       { id: 'res_10', name: '博多やりうどん 福岡店', cat: '早餐', area: '天神', note: '週一~六 07:30 / 週日 08:30（DAY 5 早餐推薦）', url: 'https://maps.app.goo.gl/cr3GP6WTF76Y9RGp9' },
       { id: 'res_11', name: 'だし茶漬け＋肉うどん えん', cat: '早餐', area: '天神/博多', note: '07:30~11:00', url: 'https://maps.app.goo.gl/HwbAghN3xUHuHXwy7' },
       { id: 'res_12', name: 'VIE DE FRANCE', cat: '早餐', area: '天神/博多', note: '07:00起 麵包咖啡早餐', url: 'https://maps.app.goo.gl/cmyxFDvLLLtR1rvJ6' },
-      { id: 'res_13', name: '涮涮鍋禪 花柚香', cat: '涮涮鍋', area: '天神/博多', note: '涮涮鍋／壽喜燒', url: 'https://maps.app.goo.gl/6KAFTxgdMZw9UqZF6' },
+      { id: 'res_13', name: '涮涮鍋禪 花柚香', cat: '涮涮鍋', area: '天神/博多', note: '週一、二、四至日 11:00–16:00；週三僅營業午餐時段（11:00–17:00）', url: 'https://maps.app.goo.gl/6KAFTxgdMZw9UqZF6' },
       { id: 'res_14', name: '但馬屋ソラリアプラザ店', cat: '涮涮鍋', area: '天神', note: '涮涮鍋／壽喜燒（Solaria Plaza）', url: 'https://maps.app.goo.gl/kZZ2XqU8MqoxQWgLA' },
       { id: 'res_15', name: 'ひょうたんの回転寿司', cat: '迴轉壽司', area: '天神', note: '天神人氣葫蘆迴轉壽司', url: 'https://maps.app.goo.gl/zZZFLPWNSH4fT8UTA' },
       { id: 'res_16', name: '迴轉壽司平四郎 AMU PLAZA 小倉店', cat: '迴轉壽司', area: '小倉', note: 'DAY 5 小倉站午餐推薦', url: 'https://maps.app.goo.gl/jo55Q17kB2iVt9t1A' },
@@ -1269,25 +1407,28 @@
           },
           {
             time: '12:30~13:00', isLocked: false, title: '飯店寄放行李（Mystays天神）',
-            fare: '¥260', mode: 'A3搭乘巴士至國內線 > 機場線',
-            note: '購買「家庭地下鐵一日券」+1日乗車券(大人 ¥640)',
+            fare: '一日券', mode: 'A3搭乘巴士至國內線 > 機場線',
+            note: '家庭地下鐵一日券 ¥700',
             origin: '福岡空港国際線', dest: 'ホテルマイステイズ福岡天神',
             copy: ['天神'],
-            links: [{ label: '家庭一日券說明 ↗', url: 'https://subway.city.fukuoka.lg.jp/fare/card/fami.php' }]
+            links: [
+              { label: '家庭一日券說明 ↗', url: 'https://nicklee.tw/3549/fukuoka-family-ticket/' },
+              { label: '福岡地鐵優惠票券 ↗', url: 'https://subway.city.fukuoka.lg.jp/fare/card/' }
+            ]
           },
           {
-            time: '彈性時間', isLocked: false, title: '川端通商店街 + 櫛田神社',
+            time: '彈性時間', isLocked: false, fare: '一日券', title: '川端通商店街 + 櫛田神社',
             mode: '步行 or 地鐵', note: '午餐可選燒肉口袋名單',
             origin: 'ホテルマイステイズ福岡天神', dest: '櫛田神社'
           },
           {
-            time: '彈性時間', isLocked: false, title: '博多運河城 + 博多車站',
+            time: '彈性時間', isLocked: false, fare: '一日券', title: '博多運河城 + 博多車站',
             mode: '步行 or 地鐵', note: '可順逛鼠逼必去清單（博多區店家）',
             origin: '櫛田神社', dest: '博多駅'
           },
           {
-            time: '彈性時間', isLocked: false, title: '返回天神',
-            fare: '¥210', mode: '機場線', note: '順路場勘隔天 KKDay 集合地點',
+            time: '彈性時間', isLocked: false, fare: '一日券', title: '返回天神',
+            mode: '機場線', note: '順路場勘隔天 KKDay 集合地點',
             origin: '博多駅', dest: 'ホテルマイステイズ福岡天神'
           }
         ]
@@ -1297,7 +1438,7 @@
         items: [
           {
             time: '07:15~07:30', isLocked: true, title: 'KKDay集合(07:50)',
-            fare: '¥210', mode: '機場線',
+            fare: '一日券', mode: '機場線',
             origin: 'ホテルマイステイズ福岡天神', dest: '博多駅',
             links: [{ label: '集合地點地圖 ↗', url: 'https://maps.app.goo.gl/ecE1DrmSvbKXXMHT9' }]
           },
@@ -1311,7 +1452,7 @@
           },
           {
             time: '視狀況安排', isLocked: false, title: '返回天神',
-            fare: '¥210', mode: '機場線', note: '回飯店洗衣服、晚餐彈性安排',
+            fare: '一日券', mode: '機場線', note: '回飯店洗衣服、晚餐彈性安排',
             origin: '博多駅', dest: 'ホテルマイステイズ福岡天神'
           }
         ]
@@ -1326,6 +1467,7 @@
             origin: '天神北', dest: '能古渡船場',
             copy: ['能古渡船場'],
             links: [
+              { label: '姪浜渡船場地圖 ↗', url: 'https://maps.app.goo.gl/A7nURRkuPJPrckRR8' },
               { label: '天神北 3號站牌 ↗', url: 'https://maps.app.goo.gl/2DvQZT9RaC29WK839' },
               { label: '時刻表 ↗', url: 'https://drive.google.com/file/d/1btwBIPQITzsBNWoCFJvfSVwiiM1RrWTE/view?usp=sharing' }
             ],
@@ -1338,9 +1480,10 @@
             links: [{ label: '能古島官網交通 ↗', url: 'https://nokonoshima.com/zh-hant/access' }]
           },
           {
-            time: '12:35~12:48 / 13:00~13:10', isLocked: true, title: '能古渡船場 > 姪浜渡船場',
-            fare: '¥260+¥230', mode: '島內公車(12:35~12:48) > 渡輪(13:00~13:10)',
-            note: '船每整點00分開船'
+            time: '12:35~12:48 / 13:21~13:34', isLocked: true, title: '能古渡船場 > 姪浜渡船場',
+            fare: '¥260+¥230', mode: '島內公車 > 渡輪',
+            note: '船每整點00分開船',
+            links: [{ label: '島內公車 ↗', url: 'https://jik.nishitetsu.jp/busroute?t=14358579201794886882' }]
           },
           {
             time: '13:14~13:40', isLocked: false, title: '福岡巨蛋 + 89 Park棒球體驗區',
@@ -1459,7 +1602,7 @@
           {
             time: '19:33~21:00', isLocked: false, title: '返回天神',
             fare: '¥1300+¥210', mode: '鹿兒島本線（快速／区間快速）+ 機場線',
-            note: '小學生刷半價兒童Suica；避開特急與直方/遠賀川',
+            note: '19:07, 20:19, 20:52；小學生刷半價兒童Suica；避開特急與直方/遠賀川',
             origin: '八幡駅', dest: '博多駅',
             copy: ['八幡'],
             links: [{ label: '八幡站時刻表 ↗', url: 'https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28351' }]
@@ -1471,7 +1614,7 @@
           },
           {
             time: '17:41~19:20', isBackup: true, title: '備案(PLAN B)：返回天神',
-            fare: '¥1300+一日券', mode: '鹿兒島本線 + 機場線',
+            fare: '¥1300+¥210', mode: '鹿兒島本線 + 機場線',
             origin: '八幡駅', dest: '博多駅'
           }
         ]
@@ -1504,24 +1647,24 @@
         ]
       },
       {
-        day: 7, date: '1/25 (一)', title: 'DAY 7｜集中火力掃貨（自由行程）', sub: '住宿：Mystays天神', city: 'fukuoka',
+        day: 7, date: '1/25 (一)', title: 'DAY 7｜集中火力掃貨', sub: '住宿：Mystays天神', city: 'fukuoka',
         items: [
           {
-            time: '09:00~20:00', isLocked: false, fare: '一日券', title: '筥崎宮(洗錢)',
-            mode: '機場線（中洲川端轉箱崎線）',
-            note: '上午可先去筥崎宮洗錢祈福，再接續市區最後衝刺',
-            origin: '天神駅', dest: '箱崎宮前駅'
+            time: '09:00~10:30', isLocked: false, fare: '一日券', title: '筥崎宮(洗錢)',
+            mode: '機場線 > 箱崎線',
+            note: '上午先去筥崎宮洗錢祈福',
+            origin: 'ホテルマイステイズ福岡天神', dest: '箱崎宮前駅'
           },
           {
-            time: '彈性時間', isLocked: false, fare: '一日券', title: '博多 + 天神 最後衝刺',
-            mode: '機場線／公車',
-            note: '建議搭配：福岡市科學館、六本松蔦屋書店、思夢樂/生日城/Avail（大名1-15-1 天神西通Square 2.3F）、鼠逼必去清單',
+            time: '10:30~20:00', isLocked: false, fare: '一日券', title: '博多 + 天神 最後衝刺',
+            mode: '機場線',
+            note: '可依體力串聯：福岡市科學館、六本松蔦屋書店、天神掃貨（思夢樂/生日城/Avail：大名1-15-1 天神西通Square 2.3F）、鼠逼必去清單',
             origin: 'ホテルマイステイズ福岡天神', dest: '博多駅'
           },
           {
-            time: '18:00~19:40', isLocked: true, title: '博多港塔（務必先登塔再泡湯）',
+            time: '18:00~19:40', isLocked: true, title: '博多港塔 + 波葉之湯',
             mode: '公車或計程車至博多ふ頭',
-            note: '19:40 最後入場、20:00 閉館；波葉之湯開到 23:00',
+            note: '19:40 最後入場、20:00 閉館；波葉之湯開到 23:00，務必先登塔再泡湯',
             origin: '天神北', dest: '博多ふ頭',
             copy: ['博多ふ頭']
           }
@@ -1708,8 +1851,48 @@
       }
     }
 
+    /* ========== 頂部藍色塊：隨行程天數自動切換動畫（做法 A） ========== */
+    function renderHeaderAnim(day) {
+      const layer = document.getElementById('header-anim-layer');
+      if (!layer) return;
+      const themes = {
+        1: `
+          <span class="ha-item ha-drift" style="top:6px;animation-duration:13s;animation-delay:-3s;">☁️</span>
+          <span class="ha-item ha-drift" style="bottom:6px;animation-duration:15s;animation-delay:-9s;font-size:14px;">☁️</span>
+          <span class="ha-item ha-fly-right">✈️</span>`,
+        2: `
+          <span class="ha-item ha-fall" style="left:18%;animation-duration:8.5s;animation-delay:-1s;">❄️</span>
+          <span class="ha-item ha-fall" style="left:52%;animation-duration:10s;animation-delay:-4.5s;font-size:12px;">❄️</span>
+          <span class="ha-item ha-fall" style="left:78%;animation-duration:9s;animation-delay:-2.5s;">❄️</span>
+          <span class="ha-item ha-rise">♨️</span>`,
+        3: `
+          <span class="ha-item ha-sail">⛴️</span>
+          <span class="ha-item ha-float" style="right:18px;top:10px;">⚾</span>`,
+        4: `
+          <span class="ha-item ha-glide">🛒</span>
+          <span class="ha-item ha-hop" style="right:42px;top:12px;animation-delay:-0.6s;">🐾</span>
+          <span class="ha-item ha-hop" style="right:16px;bottom:8px;">🐾</span>`,
+        5: `
+          <span class="ha-item ha-trot">🐎</span>
+          <span class="ha-item ha-sway" style="right:18px;top:12px;">🛍️</span>`,
+        6: `
+          <span class="ha-item ha-fall" style="left:22%;animation-duration:9s;animation-delay:-1s;">🌸</span>
+          <span class="ha-item ha-fall" style="left:55%;animation-duration:10.5s;animation-delay:-5s;font-size:13px;">🌸</span>
+          <span class="ha-item ha-fall" style="left:74%;animation-duration:8.5s;animation-delay:-3s;">🌸</span>
+          <span class="ha-item ha-float" style="right:16px;bottom:6px;font-size:21px;">⛩️</span>`,
+        7: `
+          <span class="ha-item ha-hop" style="right:46px;bottom:6px;font-size:20px;">🐭</span>
+          <span class="ha-item ha-sway" style="right:14px;top:10px;font-size:20px;">🐵</span>`,
+        8: `
+          <span class="ha-item ha-fly-right" style="animation-duration:11s;">✈️</span>
+          <span class="ha-item ha-float" style="right:16px;bottom:6px;font-size:20px;">🏠</span>`
+      };
+      layer.innerHTML = themes[day] || themes[1];
+    }
+
     /* ========== TAB 1：行程渲染 ========== */
     function renderItinerary() {
+      renderHeaderAnim(state.selectedDay);
       const strip = document.getElementById('day-strip');
       strip.innerHTML = ITINERARY.map(d => `
         <button type="button" class="day-pill ${d.day === state.selectedDay ? 'active' : ''}" data-day="${d.day}">
@@ -2384,14 +2567,14 @@
     });
 
     document.getElementById('btn-reset-defaults').addEventListener('click', () => {
-      openConfirm('重置預設資料', '這將清除本機所有自訂紀錄與勾選狀態，並還原為 v2.7 預設清單，確定嗎？', () => {
+      openConfirm('重置預設資料', '這將清除本機所有自訂紀錄與勾選狀態，並還原為 v2.8 預設清單，確定嗎？', () => {
         try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
         state = loadAndMergeState();
         saveState();
         document.getElementById('fx-rate').value = state.exchangeRate;
         document.getElementById('fx-taxfree').checked = state.taxFreePreview;
         renderItinerary(); renderWishlist(); renderFood(); renderMustBuy(); renderCoupons(); renderChecklist(); syncFxValues('jpy');
-        showToast('已重置為 v2.7 預設資料');
+        showToast('已重置為 v2.8 預設資料');
       });
     });
 
