@@ -704,7 +704,7 @@
         </div>
 
         <div id="itinerary-list"></div>
-        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.11</div>
+        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.12</div>
       </section>
 
       <!-- ==================== TAB 2：逛吃（2 子分頁） ==================== -->
@@ -959,11 +959,12 @@
         </div>
 
         <div class="card">
-          <div class="section-title">🚌 DAY 6 週日西鐵巴士「兒童 ¥50 優惠」＆轉乘口訣</div>
+          <div class="section-title">🚌 DAY 6 週日西鐵巴士「兒童 ¥50 優惠」＆兒童西瓜卡提醒</div>
           <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--text-secondary);">
-            <li style="margin-bottom:5px;"><strong>兒童 ¥50 優惠（週日限定）：</strong>小學生搭西鐵公車<strong>上車抽整理券、下車不刷卡</strong>，將整理券＋<strong>¥50 硬幣</strong>投入運賃箱並對司機說 <strong>「Kodomo desu」</strong>。</li>
-            <li style="margin-bottom:5px;"><strong>太宰府 → LaLaport 轉乘：</strong>搭西鐵電車經 <code>西鉄二日市</code> 後，務必在 <strong>「西鐵大橋站（東口）」</strong> 下車轉乘直行接駁巴士，別一路坐回天神。</li>
-            <li><strong>平日兒童半價：</strong>DAY 3、DAY 4 搭公車若使用無記名 Suica，下車刷卡前先告知司機 <strong>「Kodomo desu」</strong> 再感應半價。</li>
+            <li style="margin-bottom:5px;"><strong>兒童記名西瓜卡（小児用 Suica，平日適用）：</strong>DAY 3、DAY 4 搭西鐵公車、JR 在來線與地鐵，<strong>無需先告知司機</strong>，依車門標示上下車<strong>直接感應</strong>即自動扣除兒童半價（常見兩聲短音／高音，螢幕顯示「小児」或半價金額）。</li>
+            <li style="margin-bottom:5px;"><strong>無記名／大人西瓜卡（備用提醒）：</strong>若臨時使用未設定兒童身分的無記名卡，下車刷卡前才需告知司機 <strong>「Kodomo desu」</strong>，待切換兒童票價後再感應。</li>
+            <li style="margin-bottom:5px;"><strong>週日「兒童 ¥50 優惠」（DAY 6 限定）：</strong>小學生若要享週日西鐵巴士 ¥50 現金優惠，請<strong>上車抽整理券、下車不刷任何卡</strong>（直接刷兒童西瓜卡多半仍扣平日半價），將整理券＋<strong>¥50 硬幣</strong>投入運賃箱並對司機說 <strong>「Kodomo desu」</strong>；搭車前留意車上或站牌公告是否適用。</li>
+            <li><strong>太宰府 → LaLaport 轉乘：</strong>搭西鐵電車經 <code>西鉄二日市</code> 後，務必在 <strong>「西鐵大橋站（東口）」</strong> 下車轉乘直行接駁巴士，別一路坐回天神。</li>
           </ul>
         </div>
       </section>
@@ -1034,7 +1035,7 @@
           </div>
         </div>
 
-        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.11</div>
+        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.12</div>
       </section>
     </main>
 
@@ -1077,7 +1078,7 @@
     'use strict';
 
     const STORAGE_KEY = 'fukuoka_trip_app_v2';
-    const SEED_VERSION = 'v2.11';
+    const SEED_VERSION = 'v2.12';
 
     /* ==================== 安全 HTML 跳脫與網址驗證 ==================== */
     function escapeHtml(str) {
@@ -1225,7 +1226,7 @@
         id: 'mb_mentaiko_powder',
         name: '明太子粉',
         price: 1058,
-        place: '伴手禮/超市',
+        place: '超市/土產店',
         imageUrl: 'https://ai-customs.tw/uploads/202611/item_20261130_134318_86380ccf50ce48fe_0.webp',
         mapUrl: '',
         note: '',
@@ -1233,12 +1234,13 @@
       }
     ];
 
-    /* ==================== 預設 4 筆優惠券 ==================== */
+    /* ==================== 預設 5 筆優惠券 ==================== */
     const DEFAULT_COUPONS = [
       { id: 'cp_all', name: '優惠券大集合', note: '各大藥妝、百貨與免稅商家優惠券總覽', url: 'https://www.taxfreeshops.jp/zhtw/tieup/2' },
       { id: 'cp_donki', name: '驚安殿堂 Donki', note: '唐吉訶德免稅＋滿額折扣電子優惠券', url: 'https://japanportal.donki-global.com/coupon/cp001_zhtw.html' },
       { id: 'cp_bic', name: 'Bic Camera', note: '電器／藥妝免稅＋最高 7% 折扣券', url: 'https://www.taxfreeshops.jp/img/tieup2/coupon_zhtw.png?v=20261028' },
-      { id: 'cp_fukuoka', name: '福岡優惠券', note: '福岡旅遊精選優惠券彙整', url: 'https://gogojp.tw/fukuoka-coupon/' }
+      { id: 'cp_fukuoka', name: '福岡優惠券', note: '福岡旅遊精選優惠券彙整', url: 'https://gogojp.tw/fukuoka-coupon/' },
+      { id: 'cp_aeon', name: 'AEON優惠券', note: 'HappyCoupon 5% OFF（適用全日本 AEON 與 AEON Style）＆ AEON Mall 部分專櫃優惠；訪日外國人限定，可能須出示護照，請勿刪除 Cookie 以免失效', url: 'https://www.welcome-aeon.com/coupon/?lang=zh-CHT' }
     ];
 
     /* ==================== 預設 17 筆鼠逼必去清單 ==================== */
@@ -1563,7 +1565,7 @@
           {
             time: '16:00~16:30', isLocked: false, title: '返回博多車站或天神',
             fare: '¥370', mode: '公車 46L、L',
-            note: '週日小學生搭西鐵巴士享「兒童 ¥50 優惠」（抽整理券＋下車投¥50現金）；回飯店洗衣服',
+            note: '週日小學生搭西鐵巴士享「兒童 ¥50 優惠」（抽整理券＋下車投¥50現金、勿刷卡）；回飯店洗衣服',
             origin: 'ららぽーと福岡', dest: '天神北',
             links: [
               { label: '46L/L 時刻表 ↗', url: 'https://drive.google.com/file/d/1W1cu47DvVr7NyLs4S2OmcUFQPpeE2QrS/view?usp=sharing' },
@@ -1677,7 +1679,7 @@
       );
       const restaurants = [...DEFAULT_RESTAURANTS.map(d => ({ ...d })), ...customRes];
 
-      // 4. 優惠券合併（自動補入福岡優惠券）
+      // 4. 優惠券合併（自動補入福岡優惠券與 AEON優惠券）
       const oldCp = Array.isArray(s.coupons) ? s.coupons : [];
       const defaultCpIds = new Set(DEFAULT_COUPONS.map(d => d.id));
       const customCp = oldCp.filter(item =>
@@ -3334,14 +3336,14 @@
     });
 
     document.getElementById('btn-reset-defaults').addEventListener('click', () => {
-      openConfirm('重置預設資料', '這將清除本機所有自訂紀錄與勾選狀態，並還原為 v2.11 預設清單，確定嗎？', () => {
+      openConfirm('重置預設資料', '這將清除本機所有自訂紀錄與勾選狀態，並還原為 v2.12 預設清單，確定嗎？', () => {
         try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
         state = loadAndMergeState();
         saveState();
         document.getElementById('fx-rate').value = state.exchangeRate;
         document.getElementById('fx-taxfree').checked = state.taxFreePreview;
         renderItinerary(); renderWishlist(); renderFood(); renderMustBuy(); renderCoupons(); renderChecklist(); syncFxValues('jpy');
-        showToast('已重置為 v2.11 預設資料');
+        showToast('已重置為 v2.12 預設資料');
       });
     });
 
