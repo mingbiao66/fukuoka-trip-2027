@@ -61,217 +61,100 @@
       padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 22px);
     }
 
-    /* ==================== v2.9 繽紛可愛 Q 版繪本風頂部動畫舞台 ==================== */
+    /* ==================== v2.10 手機絕對穩定版 Q 版繪本風頂部動畫舞台 ==================== */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      height: 98px;
-      padding: 12px 14px 10px;
+      min-height: 92px;
+      padding: 11px 14px 12px;
       color: #FFFFFF;
       overflow: hidden;
       cursor: pointer;
       user-select: none;
-      background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(135deg, #1D4ED8 0%, #38BDF8 100%);
       transition: background 0.65s ease;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
     }
-    .app-header[data-scene="d1"] { background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%); }
-    .app-header[data-scene="d2"] { background: linear-gradient(135deg, #4F46E5 0%, #0EA5E9 100%); }
-    .app-header[data-scene="d3"] { background: linear-gradient(135deg, #06B6D4 0%, #2563EB 100%); }
-    .app-header[data-scene="d4"] { background: linear-gradient(135deg, #10B981 0%, #0284C7 100%); }
-    .app-header[data-scene="d5"] { background: linear-gradient(135deg, #7C3AED 0%, #1E3A8A 100%); }
-    .app-header[data-scene="d6"] { background: linear-gradient(135deg, #EC4899 0%, #6366F1 100%); }
-    .app-header[data-scene="d7"] { background: linear-gradient(135deg, #2563EB 0%, #EC4899 100%); }
-    .app-header[data-scene="d8"] { background: linear-gradient(135deg, #F97316 0%, #2563EB 100%); }
+    .app-header[data-scene="d1"] { background: linear-gradient(135deg, #1D4ED8 0%, #38BDF8 100%); }
+    .app-header[data-scene="d2"] { background: linear-gradient(135deg, #1E3A8A 0%, #4338CA 52%, #60A5FA 100%); }
+    .app-header[data-scene="d3"] { background: linear-gradient(135deg, #0369A1 0%, #0284C7 55%, #22D3EE 100%); }
+    .app-header[data-scene="d4"] { background: linear-gradient(135deg, #0F766E 0%, #14B8A6 55%, #4ADE80 100%); }
+    .app-header[data-scene="d5"] { background: linear-gradient(135deg, #1E1B4B 0%, #4C1D95 55%, #7C3AED 100%); }
+    .app-header[data-scene="d6"] { background: linear-gradient(135deg, #831843 0%, #BE185D 55%, #F472B6 100%); }
+    .app-header[data-scene="d7"] { background: linear-gradient(135deg, #4338CA 0%, #9333EA 55%, #EC4899 100%); }
+    .app-header[data-scene="d8"] { background: linear-gradient(135deg, #C2410C 0%, #EA580C 55%, #FB923C 100%); }
 
-    #header-particles {
+    #header-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
       z-index: 1;
-    }
-
-    .header-svg-stage {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 2;
-      overflow: hidden;
-    }
-    .header-svg-stage svg {
-      width: 100%;
-      height: 100%;
       display: block;
     }
 
-    .header-inner {
-      position: relative;
-      z-index: 3;
-      max-width: 68%;
+    #header-actors {
+      position: absolute;
+      inset: 0;
       pointer-events: none;
+      z-index: 3;
+      overflow: hidden;
     }
-    .header-text-scrim {
-      display: inline-block;
-      background: rgba(15, 23, 42, 0.16);
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
-      border-radius: 12px;
-      padding: 4px 10px 5px;
+
+    .actor {
+      position: absolute;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: none;
+      will-change: transform;
     }
-    .app-header h1 {
-      margin: 0;
-      font-size: 15.5px;
-      font-weight: 800;
-      letter-spacing: 0.015em;
-      line-height: 1.25;
+    .actor svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .header-text {
+      position: relative;
+      z-index: 5;
+      pointer-events: none;
       text-shadow: 0 1px 4px rgba(15, 23, 42, 0.45);
     }
+    /* 有右側常駐角色的日子：預留右側空間 */
+    .app-header.layout-right {
+      justify-content: center;
+    }
+    .app-header.layout-right .header-text {
+      padding-right: 118px;
+    }
+    /* 有橫向移動角色的日子：靠左上並預留下方舞台 */
+    .app-header.layout-move {
+      justify-content: flex-start;
+      padding-bottom: 42px;
+    }
+    .app-header.layout-move .header-text {
+      align-items: flex-start;
+      padding-right: 6px;
+    }
+
+    .app-header h1 {
+      font-size: clamp(14.5px, 4.2vw, 17px);
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0;
+      letter-spacing: 0.01em;
+    }
     .app-header .subtitle {
+      font-size: 11.5px;
+      opacity: 0.94;
       margin: 2px 0 0;
-      font-size: 11px;
-      font-weight: 600;
-      opacity: 0.96;
-      text-shadow: 0 1px 3px rgba(15, 23, 42, 0.4);
-    }
-    .header-tap-hint {
-      position: absolute;
-      left: 16px;
-      bottom: 6px;
-      z-index: 3;
-      font-size: 10px;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.78);
-      letter-spacing: 0.02em;
-      pointer-events: none;
-      text-shadow: 0 1px 2px rgba(15, 23, 42, 0.35);
-    }
-
-    /* 繪本角色與背景關鍵幀 */
-    .sb-cloud-a { animation: sbCloudDrift 18s linear infinite; }
-    .sb-cloud-b { animation: sbCloudDrift 24s linear infinite reverse; }
-    .sb-plane { animation: sbPlaneFloat 3.6s ease-in-out infinite; transform-origin: center; }
-    .sb-plane-dash { stroke-dasharray: 6 6; animation: sbDashFlow 1.2s linear infinite; }
-    .sb-steam-1 { animation: sbSteam 3.2s ease-in-out infinite; }
-    .sb-steam-2 { animation: sbSteam 3.8s ease-in-out infinite 0.7s; }
-    .sb-steam-3 { animation: sbSteam 3.5s ease-in-out infinite 1.4s; }
-    .sb-bob-slow { animation: sbBob 3.2s ease-in-out infinite; transform-origin: bottom center; }
-    .sb-bob-fast { animation: sbBob 1.9s ease-in-out infinite; transform-origin: bottom center; }
-    .sb-wave-a { animation: sbWave 6.5s linear infinite; }
-    .sb-wave-b { animation: sbWave 9s linear infinite reverse; }
-    .sb-ferry { animation: sbFerryPitch 3s ease-in-out infinite; transform-origin: 210px 76px; }
-    .sb-beacon { animation: sbTwinkle 1.6s ease-in-out infinite; transform-origin: 365px 17px; }
-    .sb-ball { animation: sbBallArc 5s ease-in-out infinite; transform-origin: center; }
-    .sb-wheel { animation: sbSpin 1.6s linear infinite; transform-box: fill-box; transform-origin: center; }
-    .sb-cart { animation: sbCartRoll 6s ease-in-out infinite; }
-    .sb-ear-wiggle { animation: sbWiggle 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
-    .sb-tail-sway { animation: sbTail 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
-    .sb-horse-run { animation: sbGallop 0.9s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
-    .sb-dust { animation: sbDust 1.2s ease-out infinite; }
-    .sb-bag-a { animation: sbSway 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
-    .sb-bag-b { animation: sbSway 2.8s ease-in-out infinite 0.5s; transform-box: fill-box; transform-origin: top center; }
-    .sb-lantern { animation: sbSway 3.1s ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
-    .sb-blink { animation: sbBlink 3.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-    .sb-wave-arm { animation: sbWaveArm 1.7s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
-    .sb-twinkle { animation: sbTwinkle 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-    .sb-smoke-heart { animation: sbSteam 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-
-    /* 點擊頂部慶祝彈跳 */
-    .app-header.is-celebrating .sb-hero {
-      animation: sbCelebrate 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
-      transform-box: fill-box;
-      transform-origin: center bottom;
-    }
-
-    @keyframes sbCloudDrift {
-      0% { transform: translateX(0); }
-      50% { transform: translateX(-18px); }
-      100% { transform: translateX(0); }
-    }
-    @keyframes sbPlaneFloat {
-      0%, 100% { transform: translate(0, 0) rotate(-3deg); }
-      50% { transform: translate(6px, -6px) rotate(1deg); }
-    }
-    @keyframes sbDashFlow {
-      to { stroke-dashoffset: -24; }
-    }
-    @keyframes sbSteam {
-      0% { transform: translateY(4px) scale(0.92); opacity: 0.25; }
-      50% { transform: translateY(-6px) scale(1.06); opacity: 0.85; }
-      100% { transform: translateY(-14px) scale(1.14); opacity: 0; }
-    }
-    @keyframes sbBob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-    @keyframes sbWave {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-60px); }
-    }
-    @keyframes sbFerryPitch {
-      0%, 100% { transform: translateY(0) rotate(-2.5deg); }
-      50% { transform: translateY(-3px) rotate(2.5deg); }
-    }
-    @keyframes sbBallArc {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      50% { transform: translate(18px, -12px) rotate(180deg); }
-    }
-    @keyframes sbSpin {
-      to { transform: rotate(360deg); }
-    }
-    @keyframes sbCartRoll {
-      0%, 100% { transform: translateX(0); }
-      50% { transform: translateX(12px); }
-    }
-    @keyframes sbWiggle {
-      0%, 100% { transform: rotate(-6deg); }
-      50% { transform: rotate(7deg); }
-    }
-    @keyframes sbTail {
-      0%, 100% { transform: rotate(-10deg); }
-      50% { transform: rotate(12deg); }
-    }
-    @keyframes sbGallop {
-      0%, 100% { transform: translateY(0) rotate(-3deg); }
-      50% { transform: translateY(-6px) rotate(3deg); }
-    }
-    @keyframes sbDust {
-      0% { transform: translate(0, 0) scale(0.7); opacity: 0.7; }
-      100% { transform: translate(-12px, -4px) scale(1.3); opacity: 0; }
-    }
-    @keyframes sbSway {
-      0%, 100% { transform: rotate(-6deg); }
-      50% { transform: rotate(6deg); }
-    }
-    @keyframes sbBlink {
-      0%, 92%, 100% { transform: scaleY(1); }
-      95%, 97% { transform: scaleY(0.12); }
-    }
-    @keyframes sbWaveArm {
-      0%, 100% { transform: rotate(-12deg); }
-      50% { transform: rotate(18deg); }
-    }
-    @keyframes sbTwinkle {
-      0%, 100% { opacity: 0.45; transform: scale(0.85); }
-      50% { opacity: 1; transform: scale(1.2); }
-    }
-    @keyframes sbCelebrate {
-      0% { transform: scale(1) translateY(0); }
-      30% { transform: scale(1.12, 0.92) translateY(-10px) rotate(-4deg); }
-      55% { transform: scale(0.96, 1.08) translateY(-14px) rotate(5deg); }
-      80% { transform: scale(1.04) translateY(-3px) rotate(-2deg); }
-      100% { transform: scale(1) translateY(0); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .header-svg-stage *, .app-header {
-        animation: none !important;
-        transition: none !important;
-      }
+      line-height: 1.3;
     }
 
     /* ==================== 主內容與共用元件 ==================== */
@@ -757,17 +640,14 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- ==================== 頂部 Q 版繪本風動畫舞台（點擊可觸發慶祝爆發） ==================== -->
-    <header id="app-header" class="app-header" data-scene="d1" title="點我觸發小驚喜動畫！">
-      <canvas id="header-particles" aria-hidden="true"></canvas>
-      <div id="header-svg-stage" class="header-svg-stage" aria-hidden="true"></div>
-      <div class="header-inner">
-        <div class="header-text-scrim">
-          <h1>🇯🇵 福岡 8 天 7 夜｜家族自由行</h1>
-          <p class="subtitle">2027/1/19–1/26 · 3 大 1 小 · Mystays 福岡天神</p>
-        </div>
+    <!-- ==================== 頂部 Q 版繪本風動畫舞台（無版本號膠囊） ==================== -->
+    <header id="app-header" class="app-header layout-move" data-scene="d1" title="點我觸發驚喜動畫！">
+      <canvas id="header-canvas" aria-hidden="true"></canvas>
+      <div id="header-actors" aria-hidden="true"></div>
+      <div class="header-text">
+        <h1>🇯🇵 福岡 8 天 7 夜｜家族自由行</h1>
+        <p class="subtitle">2027/1/19–1/26 · 3 大 1 小 · Mystays 福岡天神</p>
       </div>
-      <div class="header-tap-hint" id="header-tap-hint">DAY 1 · 點背景有驚喜 ✨</div>
     </header>
 
     <main class="main-content">
@@ -824,7 +704,7 @@
         </div>
 
         <div id="itinerary-list"></div>
-        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.9</div>
+        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.10</div>
       </section>
 
       <!-- ==================== TAB 2：逛吃（2 子分頁） ==================== -->
@@ -1154,7 +1034,7 @@
           </div>
         </div>
 
-        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.9</div>
+        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.10</div>
       </section>
     </main>
 
@@ -1197,9 +1077,9 @@
     'use strict';
 
     const STORAGE_KEY = 'fukuoka_trip_app_v2';
-    const SEED_VERSION = 'v2.9';
+    const SEED_VERSION = 'v2.10';
 
-    /* 安全 HTML 跳脫與網址驗證 */
+    /* ==================== 安全 HTML 跳脫與網址驗證 ==================== */
     function escapeHtml(str) {
       return String(str == null ? '' : str)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -1271,7 +1151,7 @@
       return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
     }
 
-    /* 天氣城市座標 */
+    /* ==================== 天氣城市座標 ==================== */
     const WEATHER_CITIES = {
       fukuoka: { name: '福岡市區', lat: 33.60, lon: 130.42 },
       yufuin: { name: '由布院', lat: 33.26, lon: 131.35 },
@@ -1279,7 +1159,7 @@
       dazaifu: { name: '太宰府', lat: 33.51, lon: 130.52 }
     };
 
-    /* 預設 7 筆必買商品（已移除草莓） */
+    /* ==================== 預設 7 筆必買商品（已移除草莓） ==================== */
     const DEFAULT_MUSTBUYS = [
       {
         id: 'mb_squid',
@@ -1345,7 +1225,7 @@
         id: 'mb_mentaiko_powder',
         name: '明太子粉',
         price: 1058,
-        place: '超市/伴手禮店',
+        place: '伴手禮/超市',
         imageUrl: 'https://ai-customs.tw/uploads/202611/item_20261130_134318_86380ccf50ce48fe_0.webp',
         mapUrl: '',
         note: '',
@@ -1353,15 +1233,15 @@
       }
     ];
 
-    /* 預設 4 筆優惠券 */
+    /* ==================== 預設 4 筆優惠券 ==================== */
     const DEFAULT_COUPONS = [
       { id: 'cp_all', name: '優惠券大集合', note: '各大藥妝、百貨與免稅商家優惠券總覽', url: 'https://www.taxfreeshops.jp/zhtw/tieup/2' },
       { id: 'cp_donki', name: '驚安殿堂 Donki', note: '唐吉訶德免稅＋滿額折扣電子優惠券', url: 'https://japanportal.donki-global.com/coupon/cp001_zhtw.html' },
       { id: 'cp_bic', name: 'Bic Camera', note: '電器／藥妝免稅＋最高 7% 折扣券', url: 'https://www.taxfreeshops.jp/img/tieup2/coupon_zhtw.png?v=20261028' },
-      { id: 'cp_fukuoka', name: '福岡優惠券', note: '福岡旅遊常用優惠券懶人包', url: 'https://gogojp.tw/fukuoka-coupon/' }
+      { id: 'cp_fukuoka', name: '福岡優惠券', note: '福岡旅遊精選優惠券彙整', url: 'https://gogojp.tw/fukuoka-coupon/' }
     ];
 
-    /* 預設 17 筆鼠逼必去清單 */
+    /* ==================== 預設 17 筆鼠逼必去清單 ==================== */
     const DEFAULT_STORES = [
       { id: 'wl_01', order: 1, name: 'サンリオギャラリー 博多店', area: '博多(DAY1)', filterKey: '博多', category: '角色周邊', offRoute: false, note: '博多一番街/博多站周邊 10:00–20:30', mapUrl: 'https://maps.app.goo.gl/26kzEihjTJSGBhJ6A', visited: false },
       { id: 'wl_02', order: 2, name: 'らしんばん博多マルイ店', area: '博多(DAY1)', filterKey: '博多', category: '動漫二手', offRoute: false, note: '博多マルイ 7樓 10:00–21:00', mapUrl: 'https://maps.app.goo.gl/cthnnRDkpZ3w457Z6', visited: false },
@@ -1376,13 +1256,13 @@
       { id: 'wl_11', order: 11, name: 'タワーレコード 福岡パルコ店', area: '天神(DAY7)', filterKey: '天神', category: '唱片周邊', offRoute: false, note: '福岡PARCO 本館6樓 10:00–20:30', mapUrl: 'https://maps.app.goo.gl/T8eFtLpNsTYA92qZ7', visited: false },
       { id: 'wl_12', order: 12, name: 'ジュンク堂書店 福岡店', area: '天神(DAY7)', filterKey: '天神', category: '書店', offRoute: false, note: '福岡大名西通/天神周邊（大名1丁目 1-3F）10:00–21:00', mapUrl: 'https://maps.app.goo.gl/PVUGVBNjTUhEjCKV6', visited: false },
       { id: 'wl_13', order: 13, name: 'MANDARAKE 福岡店', area: '天神(DAY7)', filterKey: '天神', category: '動漫二手', offRoute: false, note: '大名2丁目 12:00–20:00', mapUrl: 'https://maps.app.goo.gl/9xAbf7C7p1WmZqhR8', visited: false },
-      { id: 'wl_17', order: 14, name: 'ファミクラストア 福岡店', area: '天神(DAY7)', filterKey: '天神', category: '偶像周邊', offRoute: false, note: '天神周邊・請於地圖確認最新樓層與營業時間', mapUrl: 'https://maps.app.goo.gl/zL4gDmAugR7UG9W58', visited: false },
+      { id: 'wl_17', order: 14, name: 'ファミクラストア 福岡店', area: '天神(DAY7)', filterKey: '天神', category: '偶像周邊', offRoute: false, note: '天神區（建議出發前確認官方入場/預約規則）', mapUrl: 'https://maps.app.goo.gl/zL4gDmAugR7UG9W58', visited: false },
       { id: 'wl_14', order: 15, name: '古賀神社', area: '古賀(不順路)', filterKey: '不順路', category: '神社', offRoute: true, note: '不順路・距JR古賀站步行約10分', mapUrl: 'https://maps.app.goo.gl/QsVDEQUagJMEcWe98', visited: false },
       { id: 'wl_15', order: 16, name: 'HMV福津', area: '福津(不順路)', filterKey: '不順路', category: '唱片', offRoute: true, note: '不順路・AEON MALL福津 3樓 10:00–21:00', mapUrl: 'https://maps.app.goo.gl/Rpzq8q1SJPSZDrYB8', visited: false },
       { id: 'wl_16', order: 17, name: 'HMV直方', area: '直方(不順路)', filterKey: '不順路', category: '唱片', offRoute: true, note: '不順路・AEON MALL直方 2樓 10:00–21:00', mapUrl: 'https://maps.app.goo.gl/TEhzDKLmFtBkPojE6', visited: false }
     ];
 
-    /* 預設 17 筆推薦餐廳 */
+    /* ==================== 預設 17 筆推薦餐廳 ==================== */
     const DEFAULT_RESTAURANTS = [
       { id: 'res_01', name: '焼肉ライク', cat: '燒肉', area: '天神/博多', note: '一人燒肉也方便、出餐快', url: 'https://maps.app.goo.gl/Z8Pc8vUbzmF9Z9UR9' },
       { id: 'res_02', name: '焼肉 参星', cat: '燒肉', area: '天神', note: '天神人氣燒肉', url: 'https://maps.app.goo.gl/UjkjzjGXxghSEJmu5' },
@@ -1393,9 +1273,9 @@
       { id: 'res_07', name: '一風堂', cat: '拉麵', area: '天神/博多', note: '經典拉麵（無豬臭味）', url: '' },
       { id: 'res_08', name: '一蘭', cat: '拉麵', area: '天神/博多', note: '經典豚骨（無豬臭味）', url: '' },
       { id: 'res_09', name: 'どんぶり居酒屋 喜水丸', cat: '早餐', area: '天神/博多', note: '平日07:30 / 假日08:00', url: 'https://maps.app.goo.gl/BUBxZ3ekXMxM5ke3A' },
-      { id: 'res_10', name: '博多やりうどん 福岡店', cat: '早餐', area: '天神', note: '週一～六 07:30 / 週日 08:30（DAY 5 早餐推薦）', url: 'https://maps.app.goo.gl/cr3GP6WTF76Y9RGp9' },
+      { id: 'res_10', name: '博多やりうどん 福岡店', cat: '早餐', area: '天神', note: '週一~六 07:30 / 週日 08:30（DAY 5 早餐推薦）', url: 'https://maps.app.goo.gl/cr3GP6WTF76Y9RGp9' },
       { id: 'res_11', name: 'だし茶漬け＋肉うどん えん', cat: '早餐', area: '天神/博多', note: '07:30~11:00', url: 'https://maps.app.goo.gl/HwbAghN3xUHuHXwy7' },
-      { id: 'res_12', name: 'VIE DE FRANCE', cat: '早餐', area: '天神/博多', note: '07:00 起 麵包咖啡早餐', url: 'https://maps.app.goo.gl/cmyxFDvLLLtR1rvJ6' },
+      { id: 'res_12', name: 'VIE DE FRANCE', cat: '早餐', area: '天神/博多', note: '07:00起 麵包咖啡早餐', url: 'https://maps.app.goo.gl/cmyxFDvLLLtR1rvJ6' },
       { id: 'res_13', name: '涮涮鍋禪 花柚香', cat: '涮涮鍋', area: '天神/博多', note: '週一、二、四至日為 11:00–16:00，週三僅營業午餐時段（11:00–17:00）', url: 'https://maps.app.goo.gl/6KAFTxgdMZw9UqZF6' },
       { id: 'res_14', name: '但馬屋ソラリアプラザ店', cat: '涮涮鍋', area: '天神', note: '涮涮鍋／壽喜燒（Solaria Plaza）', url: 'https://maps.app.goo.gl/kZZ2XqU8MqoxQWgLA' },
       { id: 'res_15', name: 'ひょうたんの回転寿司', cat: '迴轉壽司', area: '天神', note: '天神人氣葫蘆迴轉壽司', url: 'https://maps.app.goo.gl/zZZFLPWNSH4fT8UTA' },
@@ -1403,7 +1283,7 @@
       { id: 'res_17', name: 'はま寿司 博多筑紫通り店', cat: '迴轉壽司', area: '博多', note: '平價迴轉壽司', url: 'https://maps.app.goo.gl/9FBh6tFZgjonfGaT6' }
     ];
 
-    /* 預設行前＆隨身勾選清單（9 項） */
+    /* ==================== 預設行前＆隨身勾選清單（9 項） ==================== */
     const DEFAULT_CHECKLIST = [
       { id: 'cl_01', text: '4本護照', done: false },
       { id: 'cl_02', text: '網路SIM卡', done: false },
@@ -1416,13 +1296,13 @@
       { id: 'cl_09', text: '愉快的心情 😊', done: false }
     ];
 
-    /* 交通頁快複製站名 */
+    /* ==================== 交通頁快複製站名 ==================== */
     const QUICK_STOPS = [
       '天神北', '能古渡船場', '九州医療センター', '福岡タワー', 'トリアス久山',
       '天神三丁目', 'スペースワールド', '八幡', '太宰府', 'ららぽーと福岡', '博多ふ頭'
     ];
 
-    /* 完整 DAY 1–8 行程資料（100% 與 Google 文件最新內容同步） */
+    /* ==================== 完整 DAY 1–8 行程資料 ==================== */
     const ITINERARY = [
       {
         day: 1, date: '1/19 (二)', title: 'DAY 1｜初訪先試掃一波', sub: '住宿：Mystays天神（場勘集合地點）', city: 'fukuoka',
@@ -1439,17 +1319,17 @@
           {
             time: '12:30~13:00', isLocked: false, title: '飯店寄放行李（Mystays天神）',
             fare: '一日券', mode: 'A3搭乘巴士至國內線 > 機場線',
-            note: '家庭地下鐵一日券 ¥700',
+            note: '家庭地下鐵一日券 ¥700；順路場勘隔天 KKDay 集合地點',
             origin: '福岡空港国際線', dest: 'ホテルマイステイズ福岡天神',
             copy: ['天神'],
             links: [
-              { label: '家庭一日券說明 ↗', url: 'https://nicklee.tw/3549/fukuoka-family-ticket/' },
-              { label: '福岡地鐵優惠票券 ↗', url: 'https://subway.city.fukuoka.lg.jp/fare/card/?fbclid=IwY2xjawVjX0lleHRuA2FlbQIxMABwZG9mBWJyaWQRMUcxNzR1YU82cWZOT1lPeGtzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfuOzRaLOIb07SXZg_rIClciyvGXAt_Lem5JaEgf5EcO73epglYu6GQZrpEIg_aem_QhvmlWeaBwtyd351Fijubw' }
+              { label: '家庭地下鐵一日券 ↗', url: 'https://nicklee.tw/3549/fukuoka-family-ticket/' },
+              { label: '福岡地鐵優惠票券 ↗', url: 'https://subway.city.fukuoka.lg.jp/fare/card/' }
             ]
           },
           {
             time: '彈性時間', isLocked: false, fare: '一日券', title: '川端通商店街 + 櫛田神社',
-            mode: '步行 or 地鐵', note: '午餐可選焼肉口袋名單',
+            mode: '步行 or 地鐵', note: '午餐可選燒肉口袋名單',
             origin: 'ホテルマイステイズ福岡天神', dest: '櫛田神社'
           },
           {
@@ -1459,7 +1339,7 @@
           },
           {
             time: '彈性時間', isLocked: false, fare: '一日券', title: '返回天神',
-            mode: '機場線', note: '順路場勘隔天 KKDay 集合地點',
+            mode: '機場線', note: '場勘隔天 KKDay 集合地點',
             origin: '博多駅', dest: 'ホテルマイステイズ福岡天神'
           }
         ]
@@ -1498,7 +1378,7 @@
             origin: '天神北', dest: '能古渡船場',
             copy: ['能古渡船場'],
             links: [
-              { label: '姪浜渡船場 ↗', url: 'https://maps.app.goo.gl/A7nURRkuPJPrckRR8' },
+              { label: '姪浜渡船場地圖 ↗', url: 'https://maps.app.goo.gl/A7nURRkuPJPrckRR8' },
               { label: '天神北 3號站牌 ↗', url: 'https://maps.app.goo.gl/2DvQZT9RaC29WK839' },
               { label: '時刻表 ↗', url: 'https://drive.google.com/file/d/1btwBIPQITzsBNWoCFJvfSVwiiM1RrWTE/view?usp=sharing' }
             ],
@@ -1507,7 +1387,7 @@
           {
             time: '09:15~09:52', isLocked: true, title: '能古島海島公園',
             fare: '¥230+¥260', mode: '渡輪 > 島內公車',
-            note: '船每15分/h、門票¥1500',
+            note: '船每15分/h · 門票¥1500',
             links: [{ label: '能古島官網交通 ↗', url: 'https://nokonoshima.com/zh-hant/access' }]
           },
           {
@@ -1535,7 +1415,7 @@
             origin: '福岡タワー', dest: '天神北',
             copy: ['福岡タワー'],
             links: [
-              { label: '公車302 ↗', url: 'https://jik.nishitetsu.jp/route?f_zahyo_flg=0&f_list=0001%2C724175&t_zahyo_flg=0&t_list=0000%2CD00113&rightnow_flg=2&sdate=2026%2F10%2F10&stime_h=15&stime_m=00&stime_flg=1&jkn_busnavi=1&syosaiFlg=0' },
+              { label: '公車302路線 ↗', url: 'https://jik.nishitetsu.jp/route?f_zahyo_flg=0&f_list=0001%2C724175&t_zahyo_flg=0&t_list=0000%2CD00113&rightnow_flg=2&sdate=2026%2F10%2F10&stime_h=15&stime_m=00&stime_flg=1&jkn_busnavi=1&syosaiFlg=0' },
               { label: '福岡塔站點 ↗', url: 'https://maps.app.goo.gl/uc3GqxrE2kgCZicZ8' }
             ],
             backupText: '300/301/302/305/306 皆回天神北。'
@@ -1546,14 +1426,14 @@
         day: 4, date: '1/22 (五)', title: 'DAY 4｜COSTCO + トリアスふれあい動物園', sub: '住宿：Mystays天神（洗衣服）', city: 'fukuoka',
         items: [
           {
-            time: '09:55~10:46', isLocked: false, title: 'COSTCO(久山倉庫店) + Workman Colors',
+            time: '09:55~10:46', isLocked: false, title: 'COSTCO(久山倉庫店) + Workman Colors + トリアスふれあい動物園',
             fare: '¥620', mode: '270巴士直達',
-            note: '站牌：天神中央郵便局前 18B：東向き(トリアス久山)；同區可順逛トリアスふれあい動物園',
+            note: '站牌：天神中央郵便局前 18B：東向き(トリアス久山)',
             origin: '天神中央郵便局前', dest: 'トリアス久山',
             copy: ['トリアス久山'],
             links: [
               { label: '18B 站牌地圖 ↗', url: 'https://maps.app.goo.gl/cpubcSz9g4Z7FgQY9' },
-              { label: '時刻表 ↗', url: 'https://drive.google.com/file/d/1ChT2g0o4wkO08KYC2LWd8QDVklIbAmHp/view?usp=sharing' }
+              { label: '270時刻表 ↗', url: 'https://drive.google.com/file/d/1ChT2g0o4wkO08KYC2LWd8QDVklIbAmHp/view?usp=sharing' }
             ],
             backupText: '錯過直達車可開啟灰底備案改由香椎参道轉270。'
           },
@@ -1569,14 +1449,14 @@
           },
           {
             time: '11:18~11:43', isBackup: true, title: '備案：COSTCO(久山倉庫店) + Workman Colors',
-            fare: '¥340', mode: '香椎参道 270巴士（名子方面，每18分、平日34）',
+            fare: '¥340', mode: '香椎参道 270巴士（每18分、平日34）',
             origin: '香椎参道', dest: 'トリアス久山',
             links: [{ label: '香椎参道站牌 ↗', url: 'https://maps.app.goo.gl/NSbzS3FuoWZA5kFdA' }]
           },
           {
             time: '17:09~17:58', isLocked: false, title: '返回天神',
             fare: '¥620', mode: '270巴士（大濠公園・西新方面，每09分）',
-            note: '下車於天神三丁目 15:西向き，回飯店洗衣服',
+            note: '下車：天神三丁目 15:西向き，回飯店洗衣服',
             origin: 'トリアス久山', dest: '天神三丁目',
             copy: ['天神三丁目']
           }
@@ -1587,7 +1467,9 @@
         items: [
           {
             time: '08:45~09:00', isLocked: false, fare: '一日券', title: '博多車站',
-            mode: '機場線', origin: 'ホテルマイステイズ福岡天神', dest: '博多駅'
+            mode: '機場線', note: '先至博多站筑紫口領取新幹線車票（早餐：博多やりうどん 福岡店 07:30）',
+            origin: 'ホテルマイステイズ福岡天神', dest: '博多駅',
+            links: [{ label: '早餐地圖 ↗', url: 'https://maps.app.goo.gl/4rEaETUuj4Cnf9ms6' }]
           },
           {
             time: '09:15~09:30', isLocked: true, title: '小倉駅',
@@ -1609,7 +1491,7 @@
           {
             time: '12:38~13:00', isLocked: false, title: '小倉駅（午餐＋逛街）',
             fare: '¥290', mode: '北九州單軌電車',
-            note: '午餐 迴轉壽司平四郎，順逛駿河屋小倉Aruaru City',
+            note: '午餐：迴轉壽司平四郎，順逛駿河屋小倉Aruaru City',
             origin: '競馬場前駅', dest: '小倉駅',
             links: [{ label: '迴轉壽司平四郎 ↗', url: 'https://maps.app.goo.gl/ZX8zup9rSDVia4AH7' }]
           },
@@ -1621,8 +1503,8 @@
           },
           {
             time: '16:45~17:00', isLocked: true, title: '皿倉山纜車 (PLAN A)',
-            fare: '免費接駁', mode: '太空世界站搭JR 1站(3分)→八幡站轉免費接駁車',
-            note: '纜車來回¥1230、OUTLETS逛街2~3hr',
+            fare: 'FREE', mode: '八幡站巴士 / 免費接駁車',
+            note: '纜車來回費用¥1230 · ▲逛街2~3hr',
             origin: 'スペースワールド駅', dest: '八幡駅',
             links: [
               { label: '纜車時刻表 ↗', url: 'https://www.sarakurayama-cablecar.co.jp/timetable/' },
@@ -1632,27 +1514,30 @@
           },
           {
             time: '18:55~19:10', isLocked: false, title: '下山至 JR八幡站',
-            fare: '免費接駁', mode: '皿倉山免費接駁巴士 A or B',
-            note: '出發前先看皿倉山即時天氣',
-            links: [{ label: '皿倉山即時天氣 ↗', url: 'https://www.sarakurayama-cablecar.co.jp/' }]
+            fare: 'FREE', mode: '直達巴士 A or B',
+            note: '★出發前先看皿倉山即時天氣',
+            links: [
+              { label: '直達巴士 A ↗', url: 'https://www.sarakurayama-cablecar.co.jp/shuttlebus/' },
+              { label: '皿倉山天氣 ↗', url: 'https://www.sarakurayama-cablecar.co.jp/' }
+            ]
           },
           {
             time: '19:33~21:00', isLocked: false, title: '返回天神',
             fare: '¥1300+¥210', mode: '鹿兒島本線（快速／区間快速）+ 機場線',
-            note: '班次參考 19:07, 20:19, 20:52；小學生刷半價兒童Suica；避開特急與直方/遠賀川',
+            note: '八幡站班次參考：19:07, 20:19, 20:52；小學生刷半價兒童Suica；避開特急與直方/遠賀川',
             origin: '八幡駅', dest: '博多駅',
             copy: ['八幡'],
             links: [{ label: '八幡站時刻表 ↗', url: 'https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28351' }]
           },
           {
             time: '17:20~17:30', isBackup: true, title: '備案(PLAN B)：太空世界站',
-            mode: '至八幡站換車', note: '若不上皿倉山，OUTLETS可逛3~4hr',
+            mode: '至八幡站換車', note: '▲逛街3~4hr',
             origin: 'スペースワールド駅', dest: '八幡駅'
           },
           {
             time: '17:41~19:20', isBackup: true, title: '備案(PLAN B)：返回天神',
             fare: '¥1300+一日券', mode: '鹿兒島本線 + 機場線',
-            note: '班次參考 16:24, 17:24, 18:25',
+            note: '太空世界站班次參考：16:24, 17:24, 18:25',
             origin: '八幡駅', dest: '博多駅',
             links: [{ label: '太空世界站時刻表 ↗', url: 'https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=29268&year_month=202611&date=19&rs=1' }]
           }
@@ -1666,7 +1551,6 @@
             fare: '¥480', mode: '西鐵天神大牟田線 > 西鐵太宰府線（旅人號）',
             origin: '西鉄福岡（天神）駅', dest: '太宰府駅',
             copy: ['太宰府'],
-            links: [{ label: '旅人號照片 ↗', url: 'https://attach.mobile01.com/attach/202411/mobile01-278d2ad892668285fdd98c21f0422792.jpg' }],
             backupText: '沒趕上旅人號可搭任一特急/急行至西鉄二日市轉車。'
           },
           {
@@ -1682,10 +1566,9 @@
             note: '週日小學生搭西鐵巴士享「兒童 ¥50 優惠」（抽整理券＋下車投¥50現金）；回飯店洗衣服',
             origin: 'ららぽーと福岡', dest: '天神北',
             links: [
-              { label: '46L/L時刻表 ↗', url: 'https://drive.google.com/file/d/1W1cu47DvVr7NyLs4S2OmcUFQPpeE2QrS/view?usp=sharing' },
+              { label: '46L/L 時刻表 ↗', url: 'https://drive.google.com/file/d/1W1cu47DvVr7NyLs4S2OmcUFQPpeE2QrS/view?usp=sharing' },
               { label: '公車站點 ↗', url: 'https://maps.app.goo.gl/Kdc9rU4bkk6qbP5B9' }
-            ],
-            backupText: '錯過46L可搭直行接駁回西鉄大橋駅轉西鐵電車。'
+            ]
           }
         ]
       },
@@ -1694,13 +1577,13 @@
         items: [
           {
             time: '09:00~20:00', isLocked: false, fare: '一日券', title: '筥崎宮(洗錢)',
-            mode: '機場線', note: '建議早段安排參拜',
+            mode: '機場線', note: '上午先至筥崎宮(洗錢)',
             origin: 'ホテルマイステイズ福岡天神', dest: '箱崎宮前駅'
           },
           {
-            time: '彈性時間', isLocked: false, fare: '一日券', title: '博多 + 天神 最後衝刺',
+            time: '彈性時間', isLocked: false, fare: '一日券', title: '博多+天神 最後衝刺',
             mode: '機場線',
-            note: '順遊建議：福岡市科學館、六本松-蔦屋書店、思夢樂/生日城/Avail（大名1-15-1 天神西通Square 2.3樓）及鼠逼必去清單（含ファミクラストア 福岡店）',
+            note: '可彈性串連：福岡市科學館、六本松-蔦屋書店、思夢樂/生日城/Avail（福岡市中央區大名1-15-1 天神西通Square 2.3F）、鼠逼必去清單（天神區）、博多港塔、波葉之湯',
             origin: '箱崎宮前駅', dest: '天神駅'
           },
           {
@@ -1719,11 +1602,7 @@
             time: '07:30~07:45', isLocked: false, title: '步行至西鉄天神高速巴士總站',
             mode: '經福岡三越獅子廣場',
             origin: 'ホテルマイステイズ福岡天神', dest: '西鉄天神高速バスターミナル',
-            links: [
-              { label: '巴士總站 ↗', url: 'https://maps.app.goo.gl/3h8rPohNzqVeEF2u8' },
-              { label: '獅子廣場 ↗', url: 'https://maps.app.goo.gl/7WScwb7ZiWYTwvER8' },
-              { label: '步行路線 ↗', url: 'https://maps.app.goo.gl/X86uNzavp13NuBh28' }
-            ]
+            links: [{ label: '步行路線 ↗', url: 'https://maps.app.goo.gl/X86uNzavp13NuBh28' }]
           },
           {
             time: '08:10~08:50', isLocked: true, title: '福岡機場國際線',
@@ -1740,7 +1619,7 @@
       }
     ];
 
-    /* ========== localStorage 載入與非破壞性自動合併（v2.9） ========== */
+    /* ==================== localStorage 載入與非破壞性自動合併（v2.10） ==================== */
     function loadAndMergeState() {
       let raw = null;
       try {
@@ -1749,11 +1628,9 @@
         raw = null;
       }
       const s = (raw && typeof raw === 'object') ? raw : {};
-      const oldVer = s.seedVersion || 'v2.0';
       const isUpgrade = !s.seedVersion || s.seedVersion < SEED_VERSION;
-      const isBeforeV27 = !s.seedVersion || s.seedVersion < 'v2.7';
 
-      // 1. 必買商品合併（移除草莓；若從 < v2.7 升級則更新猩猩之握吹風機價格為 16277）
+      // 1. 必買商品合併（移除草莓；若猩猩之握吹風機未被手動編輯或舊價為 3390，強制更新為 16277）
       const oldMb = Array.isArray(s.mustBuys) ? s.mustBuys : (Array.isArray(s.mustBuy) ? s.mustBuy : []);
       const oldMbById = new Map();
       oldMb.forEach(item => { if (item && item.id) oldMbById.set(item.id, item); });
@@ -1761,7 +1638,7 @@
       const mergedDefaultMb = DEFAULT_MUSTBUYS.map(def => {
         const existing = oldMbById.get(def.id);
         if (existing) {
-          if (def.id === 'mb_gorilla_dryer' && isBeforeV27) {
+          if (def.id === 'mb_gorilla_dryer' && (!existing.userEdited || Number(existing.price) === 3390)) {
             return { ...def, bought: !!existing.bought, price: 16277, userEdited: false };
           }
           return existing.userEdited
@@ -1778,7 +1655,7 @@
       );
       const mustBuys = [...mergedDefaultMb, ...customMb];
 
-      // 2. 鼠逼必去清單合併（保留 visited 與自訂店家）
+      // 2. 鼠逼必去清單合併（保留 visited 與自訂店家，自動補入ファミクラストア 福岡店）
       const oldStores = Array.isArray(s.stores) ? s.stores : [];
       const oldStoreByName = new Map();
       oldStores.forEach(item => { if (item && item.name) oldStoreByName.set(item.name, item); });
@@ -1800,7 +1677,7 @@
       );
       const restaurants = [...DEFAULT_RESTAURANTS.map(d => ({ ...d })), ...customRes];
 
-      // 4. 優惠券合併
+      // 4. 優惠券合併（自動補入福岡優惠券）
       const oldCp = Array.isArray(s.coupons) ? s.coupons : [];
       const defaultCpIds = new Set(DEFAULT_COUPONS.map(d => d.id));
       const customCp = oldCp.filter(item =>
@@ -1808,7 +1685,7 @@
       );
       const coupons = [...DEFAULT_COUPONS.map(d => ({ ...d })), ...customCp];
 
-      // 5. 行前＆隨身勾選清單合併（排除過期票券，保留已勾選狀態）
+      // 5. 行前＆隨身勾選清單合併（硬性過濾移除「兒童冒險一日券 ¥100」）
       const expiredPattern = /兒童冒險|こどもぼうけん/;
       const oldCl = Array.isArray(s.checklist) ? s.checklist : [];
       const cleanedOldCl = oldCl.filter(item => item && !expiredPattern.test(item.text || ''));
@@ -1824,14 +1701,13 @@
       );
       const checklist = [...mergedDefaultCl, ...customCl];
 
-      // 6. 灰底備案預設不勾選
+      // 6. 灰底備案預設不勾選，版本升級時重設
       const showBackupByDay = isUpgrade
         ? {}
         : ((s.showBackupByDay && typeof s.showBackupByDay === 'object') ? s.showBackupByDay : {});
 
       return {
         seedVersion: SEED_VERSION,
-        _prevVersion: oldVer,
         selectedDay: Number(s.selectedDay) || 1,
         dayTimeOffsets: (s.dayTimeOffsets && typeof s.dayTimeOffsets === 'object') ? s.dayTimeOffsets : {},
         showBackupByDay,
@@ -1852,561 +1728,849 @@
     }
     saveState();
 
-    /* ==================== v2.9 Q 版繪本風 SVG 舞台與 60fps 粒子引擎 ==================== */
-    const STORYBOOK_SCENES = {
-      // DAY 1：初訪起飛（多層雲朵 + Q版微笑飛機 + 虛線尾跡）
-      1: `
-        <svg viewBox="0 0 420 98" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="sun1" cx="0.5" cy="0.5" r="0.5">
-              <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95"/>
-              <stop offset="100%" stop-color="#FEF08A" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <circle cx="388" cy="18" r="28" fill="url(#sun1)"/>
-          <circle cx="388" cy="18" r="12" fill="#FEF08A" stroke="#F59E0B" stroke-width="2"/>
-          <!-- 遠層雲朵 -->
-          <g class="sb-cloud-a" opacity="0.88">
-            <path d="M235 84 Q242 66 262 70 Q272 56 292 64 Q306 60 314 74 Q326 76 322 86 Z" fill="#E0F2FE" stroke="#1E3A8A" stroke-width="1.8" stroke-linejoin="round"/>
-          </g>
-          <g class="sb-cloud-b" opacity="0.95">
-            <path d="M312 96 Q320 74 345 78 Q358 60 384 68 Q402 64 410 82 Q424 84 422 98 Z" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2" stroke-linejoin="round"/>
-          </g>
-          <!-- 凝結尾跡 -->
-          <path class="sb-plane-dash" d="M208 64 Q264 56 308 42" fill="none" stroke="#FEF9C3" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
-          <!-- Q 版微笑小飛機 -->
-          <g class="sb-hero">
-            <g class="sb-plane" transform="translate(306,24)">
-              <!-- 尾翼 -->
-              <path d="M8 14 L2 4 L14 8 Z" fill="#FB7185" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
-              <!-- 機身 -->
-              <path d="M8 18 C8 10 24 8 42 10 C56 11 66 15 66 21 C66 27 54 28 38 28 C20 28 8 25 8 18 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2"/>
-              <!-- 珊瑚紅飾條 -->
-              <path d="M12 20 Q36 22 61 20" fill="none" stroke="#FB7185" stroke-width="3" stroke-linecap="round"/>
-              <!-- 機翼 -->
-              <path d="M26 21 L18 33 L36 25 Z" fill="#38BDF8" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
-              <!-- 窗戶與微笑 -->
-              <circle cx="48" cy="16" r="2.2" fill="#1E293B"/>
-              <circle cx="54" cy="16.5" r="1.4" fill="#F472B6" opacity="0.85"/>
-              <path d="M46 23 Q50 26 54 23" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round"/>
-              <rect x="27" y="13.5" width="5" height="4.5" rx="2" fill="#BAE6FD" stroke="#1E293B" stroke-width="1.3"/>
-              <rect x="35" y="13" width="5" height="4.5" rx="2" fill="#BAE6FD" stroke="#1E293B" stroke-width="1.3"/>
-            </g>
-          </g>
-        </svg>`,
+    /* ==================== v2.10 HeaderAnimator 單一 60fps 穩定動畫引擎 ==================== */
+    const HeaderAnimator = (function () {
+      let headerEl, canvas, ctx, actorsEl;
+      let W = 390, H = 96;
+      let day = 1;
+      let rafId = null;
+      let lastTs = 0;
+      let elapsed = 0;
+      let celebrateT = 0;
 
-      // DAY 2：由布院（雪冠由布岳 + 木桶溫泉湯煙 + 探頭小熊）
-      2: `
-        <svg viewBox="0 0 420 98" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <!-- 雙峰由布岳剪影 -->
-          <path d="M210 98 L256 38 L280 56 L306 28 L354 98 Z" fill="#6366F1" stroke="#1E1B4B" stroke-width="2" stroke-linejoin="round"/>
-          <!-- 雪冠 -->
-          <path d="M256 38 L244 54 L256 50 L268 54 L264 44 Z" fill="#FFFFFF"/>
-          <path d="M306 28 L292 48 L302 44 L310 50 L320 45 Z" fill="#FFFFFF"/>
-          <!-- 柔綠山丘 -->
-          <path d="M180 98 Q265 62 355 82 Q395 72 424 88 L424 98 Z" fill="#34D399" stroke="#1E293B" stroke-width="2"/>
-          <!-- 溫泉湯煙 -->
-          <path class="sb-steam-1" d="M342 54 Q336 42 344 34 Q350 26 344 18" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-          <path class="sb-steam-2" d="M358 52 Q364 40 356 30 Q350 22 358 12" fill="none" stroke="#E0F2FE" stroke-width="4.5" stroke-linecap="round"/>
-          <path class="sb-steam-3" d="M376 54 Q370 43 378 35 Q384 28 378 20" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Q 版木桶溫泉與探頭小水豚/小熊 -->
-          <g class="sb-hero">
-            <g class="sb-bob-slow">
-              <!-- 小熊耳朵 -->
-              <circle cx="344" cy="56" r="4.5" fill="#D97706" stroke="#451A03" stroke-width="1.8"/>
-              <circle cx="364" cy="56" r="4.5" fill="#D97706" stroke="#451A03" stroke-width="1.8"/>
-              <!-- 小熊頭 -->
-              <ellipse cx="354" cy="64" rx="14" ry="11" fill="#F59E0B" stroke="#451A03" stroke-width="2"/>
-              <circle cx="348" cy="63" r="1.7" fill="#451A03" class="sb-blink"/>
-              <circle cx="360" cy="63" r="1.7" fill="#451A03" class="sb-blink"/>
-              <ellipse cx="344" cy="66" rx="2.8" ry="1.8" fill="#FB7185" opacity="0.8"/>
-              <ellipse cx="364" cy="66" rx="2.8" ry="1.8" fill="#FB7185" opacity="0.8"/>
-              <ellipse cx="354" cy="67" rx="4.5" ry="3.2" fill="#FEF3C7"/>
-              <circle cx="354" cy="66" r="1.5" fill="#451A03"/>
-              <!-- 橘子小毛巾 -->
-              <rect x="348" y="49" width="12" height="5" rx="2" fill="#FFFFFF" stroke="#451A03" stroke-width="1.4"/>
-            </g>
-            <!-- 木桶浴槽 -->
-            <ellipse cx="360" cy="74" rx="34" ry="9" fill="#38BDF8" stroke="#451A03" stroke-width="2"/>
-            <path d="M326 74 L331 94 Q360 100 389 94 L394 74 Q360 82 326 74 Z" fill="#B45309" stroke="#451A03" stroke-width="2"/>
-            <path d="M329 84 Q360 91 391 84" fill="none" stroke="#FCD34D" stroke-width="2.5"/>
-          </g>
-        </svg>`,
+      // 橫向移動角色真實像素位置
+      let moverEl = null;
+      let moverW = 64;
+      let moverX = 50;
 
-      // DAY 3：能古島＋巨蛋＋福岡塔（雙層海浪 + 紅白小渡輪 + 發光福岡塔 + 小棒球）
-      3: `
-        <svg viewBox="0 0 420 98" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <!-- 福岡塔剪影與閃爍塔頂燈 -->
-          <g transform="translate(362,14)">
-            <path class="sb-beacon" d="M12 -4 L14 2 L20 4 L14 6 L12 12 L10 6 L4 4 L10 2 Z" fill="#FEF08A"/>
-            <path d="M12 4 L20 82 L4 82 Z" fill="#BAE6FD" stroke="#1E3A8A" stroke-width="2" stroke-linejoin="round"/>
-            <rect x="5" y="28" width="14" height="8" rx="2" fill="#38BDF8" stroke="#1E3A8A" stroke-width="1.6"/>
-            <line x1="12" y1="6" x2="12" y2="82" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/>
-          </g>
-          <!-- 飛越的小棒球 -->
-          <g class="sb-ball" transform="translate(274,26)">
-            <circle cx="0" cy="0" r="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
-            <path d="M-5 -5 Q-1 0 -5 5" fill="none" stroke="#EF4444" stroke-width="1.6"/>
-            <path d="M5 -5 Q1 0 5 5" fill="none" stroke="#EF4444" stroke-width="1.6"/>
-          </g>
-          <!-- 後層海浪 -->
-          <path class="sb-wave-a" d="M0 78 Q30 68 60 78 T120 78 T180 78 T240 78 T300 78 T360 78 T420 78 T480 78 L480 100 L0 100 Z" fill="#0EA5E9" stroke="#1E3A8A" stroke-width="1.8"/>
-          <!-- Q 版紅白渡輪 -->
-          <g class="sb-hero">
-            <g class="sb-ferry" transform="translate(272,44)">
-              <!-- 煙囪與泡泡煙 -->
-              <rect x="26" y="4" width="9" height="12" rx="2" fill="#F43F5E" stroke="#1E293B" stroke-width="1.8"/>
-              <circle class="sb-steam-1" cx="30" cy="-2" r="4" fill="#FFFFFF"/>
-              <circle class="sb-steam-2" cx="24" cy="-9" r="3" fill="#E0F2FE"/>
-              <!-- 船艙 -->
-              <rect x="14" y="13" width="38" height="16" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
-              <rect x="20" y="18" width="7" height="6" rx="1.5" fill="#38BDF8" stroke="#1E293B" stroke-width="1.3"/>
-              <rect x="31" y="18" width="7" height="6" rx="1.5" fill="#38BDF8" stroke="#1E293B" stroke-width="1.3"/>
-              <rect x="42" y="18" width="6" height="6" rx="1.5" fill="#38BDF8" stroke="#1E293B" stroke-width="1.3"/>
-              <!-- 船身 -->
-              <path d="M4 28 L64 28 L56 42 L12 42 Z" fill="#FB7185" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
-              <circle cx="24" cy="35" r="2.2" fill="#FEF08A"/>
-              <circle cx="38" cy="35" r="2.2" fill="#FEF08A"/>
-              <path d="M48 34 Q51 37 54 34" fill="none" stroke="#1E293B" stroke-width="1.5" stroke-linecap="round"/>
-            </g>
-          </g>
-          <!-- 前層海浪 -->
-          <path class="sb-wave-b" d="M0 86 Q30 78 60 86 T120 86 T180 86 T240 86 T300 86 T360 86 T420 86 T480 86 L480 100 L0 100 Z" fill="#38BDF8" opacity="0.92"/>
-        </svg>`,
+      // Canvas 物件池
+      let particles = [];
+      let bursts = [];
+      let gifts = [];
+      let meteors = [];
+      let nextMeteorIn = 0.2;
+      let trails = [];
 
-      // DAY 4：COSTCO + 動物園（草坡 + 滾輪滿載購物車 + 探頭小兔）
-      4: `
-        <svg viewBox="0 0 420 98" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <!-- 草坡背景 -->
-          <path d="M160 98 Q260 56 360 76 Q398 70 426 84 L426 98 Z" fill="#34D399" stroke="#065F46" stroke-width="2"/>
-          <!-- 小腳印點綴 -->
-          <g fill="#FEF9C3" opacity="0.85">
-            <circle cx="236" cy="84" r="2.2"/><circle cx="242" cy="82" r="1.4"/><circle cx="243" cy="86" r="1.4"/>
-            <circle cx="258" cy="78" r="2.2"/><circle cx="264" cy="76" r="1.4"/><circle cx="265" cy="80" r="1.4"/>
-          </g>
-          <!-- 滿載 Q 版購物車 -->
-          <g class="sb-hero">
-            <g class="sb-cart" transform="translate(274,38)">
-              <!-- 彩色包裹 -->
-              <rect x="16" y="6" width="14" height="16" rx="2" fill="#FB7185" stroke="#1E293B" stroke-width="1.8"/>
-              <rect x="28" y="1" width="15" height="20" rx="2" fill="#FDE047" stroke="#1E293B" stroke-width="1.8"/>
-              <ellipse cx="47" cy="14" rx="7" ry="10" fill="#4ADE80" stroke="#1E293B" stroke-width="1.6"/>
-              <!-- 車籃 -->
-              <path d="M6 12 L12 12 L18 36 L52 36 L57 17 L13 17" fill="#E0F2FE" fill-opacity="0.92" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <line x1="26" y1="17" x2="28" y2="36" stroke="#1E293B" stroke-width="1.6"/>
-              <line x1="40" y1="17" x2="40" y2="36" stroke="#1E293B" stroke-width="1.6"/>
-              <!-- 滾動輪子 -->
-              <circle class="sb-wheel" cx="23" cy="43" r="5" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/>
-              <circle class="sb-wheel" cx="46" cy="43" r="5" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/>
-            </g>
-            <!-- 探頭 Q 版小兔子 -->
-            <g class="sb-bob-fast" transform="translate(362,40)">
-              <ellipse class="sb-ear-wiggle" cx="12" cy="10" rx="5" ry="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
-              <ellipse class="sb-ear-wiggle" cx="12" cy="10" rx="2.5" ry="7.5" fill="#FBCFE8"/>
-              <ellipse class="sb-ear-wiggle" cx="26" cy="10" rx="5" ry="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8" style="animation-delay:0.25s"/>
-              <ellipse class="sb-ear-wiggle" cx="26" cy="10" rx="2.5" ry="7.5" fill="#FBCFE8" style="animation-delay:0.25s"/>
-              <ellipse cx="19" cy="28" rx="16" ry="14" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
-              <circle cx="13" cy="26" r="2" fill="#1E293B" class="sb-blink"/>
-              <circle cx="25" cy="26" r="2" fill="#1E293B" class="sb-blink"/>
-              <ellipse cx="9" cy="30" rx="3" ry="1.8" fill="#FDA4AF"/>
-              <ellipse cx="29" cy="30" rx="3" ry="1.8" fill="#FDA4AF"/>
-              <path d="M16 30 Q19 33 22 30" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round"/>
-            </g>
-          </g>
-        </svg>`,
+      // 獨立 SVG 元件參照（JS 直接更新 ry 與 rotate）
+      let refs = {};
 
-      // DAY 5：北九州（彎月星空 + 奔跑超萌 Q 版小馬 + 雙購物袋）
-      5: `
-        <svg viewBox="0 0 420 98" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <!-- 彎月與閃星 -->
-          <path d="M396 14 A12 12 0 1 0 396 36 A9 9 0 1 1 396 14 Z" fill="#FEF08A" stroke="#F59E0B" stroke-width="1.4"/>
-          <path class="sb-twinkle" d="M294 14 L296 19 L301 21 L296 23 L294 28 L292 23 L287 21 L292 19 Z" fill="#FDE047"/>
-          <path class="sb-twinkle" d="M342 10 L343.5 13.5 L347 15 L343.5 16.5 L342 20 L340.5 16.5 L337 15 L340.5 13.5 Z" fill="#FFFFFF" style="animation-delay:0.8s"/>
-          <!-- 夜空丘陵 -->
-          <path d="M180 98 Q285 64 424 84 L424 98 Z" fill="#312E81" stroke="#1E1B4B" stroke-width="2"/>
-          <!-- 奔跑小灰塵 -->
-          <circle class="sb-dust" cx="268" cy="80" r="4.5" fill="#E0E7FF"/>
-          <circle class="sb-dust" cx="278" cy="84" r="3" fill="#FFFFFF" style="animation-delay:0.4s"/>
-          <!-- 可愛 Q 版栗色小馬 -->
-          <g class="sb-hero">
-            <g class="sb-horse-run" transform="translate(274,36)">
-              <!-- 蓬鬆尾巴 -->
-              <path class="sb-tail-sway" d="M12 28 Q0 24 2 36 Q10 38 14 31 Z" fill="#FEF3C7" stroke="#451A03" stroke-width="1.8" stroke-linejoin="round"/>
-              <!-- 奔跑小腳 -->
-              <rect x="16" y="38" width="6" height="12" rx="3" fill="#92400E" stroke="#451A03" stroke-width="1.8" transform="rotate(14 19 38)"/>
-              <rect x="33" y="38" width="6" height="12" rx="3" fill="#92400E" stroke="#451A03" stroke-width="1.8" transform="rotate(-16 36 38)"/>
-              <!-- 圓滾滾身體 -->
-              <ellipse cx="27" cy="32" rx="18" ry="12" fill="#B45309" stroke="#451A03" stroke-width="2"/>
-              <!-- 馬鞍小紅布 -->
-              <rect x="20" y="21" width="14" height="11" rx="4" fill="#FB7185" stroke="#451A03" stroke-width="1.6"/>
-              <!-- 可愛大頭與耳朵 -->
-              <path d="M40 8 L37 0 L45 6 Z" fill="#B45309" stroke="#451A03" stroke-width="1.6"/>
-              <path d="M49 8 L53 1 L56 9 Z" fill="#B45309" stroke="#451A03" stroke-width="1.6"/>
-              <ellipse cx="48" cy="18" rx="13" ry="11" fill="#D97706" stroke="#451A03" stroke-width="2"/>
-              <!-- 奶油色瀏海 -->
-              <path d="M37 12 Q42 6 49 11 Q44 15 39 17 Z" fill="#FEF3C7" stroke="#451A03" stroke-width="1.4"/>
-              <circle cx="52" cy="16" r="2" fill="#451A03" class="sb-blink"/>
-              <ellipse cx="47" cy="21" rx="2.8" ry="1.8" fill="#FDA4AF"/>
-              <ellipse cx="59" cy="20" rx="5" ry="4" fill="#FEF3C7" stroke="#451A03" stroke-width="1.6"/>
-              <circle cx="60" cy="19.5" r="1.2" fill="#451A03"/>
-            </g>
-            <!-- 雙購物袋 -->
-            <g class="sb-bag-a" transform="translate(350,48)">
-              <path d="M6 10 Q13 -2 20 10" fill="none" stroke="#FEF9C3" stroke-width="2.4"/>
-              <rect x="2" y="10" width="22" height="24" rx="4" fill="#FB7185" stroke="#1E293B" stroke-width="2"/>
-              <circle cx="13" cy="22" r="4" fill="#FDE047"/>
-            </g>
-            <g class="sb-bag-b" transform="translate(378,52)">
-              <path d="M6 9 Q12 -1 18 9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
-              <rect x="2" y="9" width="20" height="22" rx="4" fill="#FDE047" stroke="#1E293B" stroke-width="2"/>
-              <path d="M12 16 L14 20 L18 20 L15 23 L16 27 L12 24 L8 27 L9 23 L6 20 L10 20 Z" fill="#FB7185"/>
-            </g>
-          </g>
-        </svg>`,
+      const RIGHT_LAYOUT_DAYS = new Set([2, 4, 6, 7, 8]);
+      const MOVE_LAYOUT_DAYS = new Set([1, 3, 5]);
 
-      // DAY 6：太宰府（朱紅鳥居 + 搖晃暖黃燈籠 + 粉嫩梅枝）
-      6: `
-        <svg viewBox="0 0 420 98" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <!-- 粉紫色暮色遠山 -->
-          <path d="M170 98 Q265 60 355 80 Q395 68 424 84 L424 98 Z" fill="#A78BFA" opacity="0.65"/>
-          <!-- 右側朱紅 Q 版鳥居 -->
-          <g class="sb-hero" transform="translate(310,16)">
-            <!-- 柱子 -->
-            <rect x="16" y="16" width="10" height="68" rx="3" fill="#EF4444" stroke="#450A0A" stroke-width="2"/>
-            <rect x="64" y="16" width="10" height="68" rx="3" fill="#EF4444" stroke="#450A0A" stroke-width="2"/>
-            <!-- 橫樑 -->
-            <rect x="8" y="28" width="74" height="8" rx="3" fill="#EF4444" stroke="#450A0A" stroke-width="2"/>
-            <path d="M2 10 Q45 19 88 10 L85 20 Q45 27 5 20 Z" fill="#DC2626" stroke="#450A0A" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M0 7 Q45 16 90 7 L88 12 Q45 20 2 12 Z" fill="#1E293B"/>
-            <!-- 扁額 -->
-            <rect x="39" y="19" width="12" height="14" rx="2" fill="#1E293B" stroke="#FCD34D" stroke-width="1.4"/>
-            <!-- 晃動小燈籠 -->
-            <g class="sb-lantern" transform="translate(45,36)">
-              <line x1="0" y1="0" x2="0" y2="6" stroke="#450A0A" stroke-width="1.8"/>
-              <ellipse cx="0" cy="14" rx="8" ry="9" fill="#FDE047" stroke="#450A0A" stroke-width="1.8"/>
-              <rect x="-4" y="4" width="8" height="3" rx="1" fill="#450A0A"/>
-              <rect x="-4" y="22" width="8" height="3" rx="1" fill="#450A0A"/>
-            </g>
-          </g>
-          <!-- 角落粉嫩梅枝 -->
-          <path d="M424 12 Q398 16 376 8" fill="none" stroke="#78350F" stroke-width="3" stroke-linecap="round"/>
-          <g transform="translate(396,12)">
-            <circle cx="0" cy="-4" r="4" fill="#FBCFE8"/><circle cx="4" cy="-1" r="4" fill="#FBCFE8"/>
-            <circle cx="2" cy="4" r="4" fill="#FBCFE8"/><circle cx="-3" cy="4" r="4" fill="#FBCFE8"/>
-            <circle cx="-4" cy="-1" r="4" fill="#FBCFE8"/><circle cx="0" cy="0" r="2.2" fill="#FDE047"/>
-          </g>
-          <g transform="translate(376,20) scale(0.75)">
-            <circle cx="0" cy="-4" r="4" fill="#F9A8D4"/><circle cx="4" cy="-1" r="4" fill="#F9A8D4"/>
-            <circle cx="2" cy="4" r="4" fill="#F9A8D4"/><circle cx="-3" cy="4" r="4" fill="#F9A8D4"/>
-            <circle cx="-4" cy="-1" r="4" fill="#F9A8D4"/><circle cx="0" cy="0" r="2.2" fill="#FEF08A"/>
-          </g>
-        </svg>`,
+      function createActorsHTML(d) {
+        if (d === 1) {
+          return `
+            <div class="actor" id="act-plane-d1" style="left:0;bottom:10px;width:64px;height:36px;">
+              <svg viewBox="0 0 64 36" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 14 L2 4 L15 9 Z" fill="#FB7185" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M8 18 C8 10 24 8 42 10 C55 11 62 15 62 20 C62 26 52 27 36 27 C19 27 8 24 8 18 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+                <path d="M12 20 Q36 22 59 20" fill="none" stroke="#FB7185" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M25 21 L18 32 L35 25 Z" fill="#38BDF8" stroke="#1E293B" stroke-width="1.8" stroke-linejoin="round"/>
+                <rect x="24" y="13" width="5" height="4.5" rx="1.8" fill="#BAE6FD" stroke="#1E293B" stroke-width="1.2"/>
+                <rect x="32" y="12.8" width="5" height="4.5" rx="1.8" fill="#BAE6FD" stroke="#1E293B" stroke-width="1.2"/>
+                <ellipse id="d1-eye" cx="46" cy="16" rx="1.9" ry="2.2" fill="#1E293B"/>
+                <ellipse cx="52" cy="17.5" rx="2.4" ry="1.4" fill="#FDA4AF"/>
+                <path d="M44 22 Q48 24.5 52 22" fill="none" stroke="#1E293B" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </div>`;
+        }
+        if (d === 2) {
+          return `
+            <div class="actor" id="act-bear-d2" style="right:6px;bottom:0;width:96px;height:74px;">
+              <svg viewBox="0 0 96 74" xmlns="http://www.w3.org/2000/svg">
+                <g id="d2-bear-head">
+                  <circle cx="31" cy="24" r="6" fill="#D97706" stroke="#451A03" stroke-width="2"/>
+                  <circle cx="65" cy="24" r="6" fill="#D97706" stroke="#451A03" stroke-width="2"/>
+                  <ellipse cx="48" cy="34" rx="19" ry="15" fill="#F59E0B" stroke="#451A03" stroke-width="2"/>
+                  <ellipse id="d2-eye-l" cx="40" cy="33" rx="2.3" ry="2.8" fill="#451A03"/>
+                  <ellipse id="d2-eye-r" cx="56" cy="33" rx="2.3" ry="2.8" fill="#451A03"/>
+                  <ellipse cx="34" cy="37" rx="3.4" ry="2.1" fill="#FB7185" opacity="0.85"/>
+                  <ellipse cx="62" cy="37" rx="3.4" ry="2.1" fill="#FB7185" opacity="0.85"/>
+                  <ellipse cx="48" cy="38" rx="6" ry="4.2" fill="#FEF3C7"/>
+                  <circle cx="48" cy="36.5" r="1.9" fill="#451A03"/>
+                  <path d="M44 40 Q48 42.5 52 40" fill="none" stroke="#451A03" stroke-width="1.4" stroke-linecap="round"/>
+                  <rect x="38" y="16" width="20" height="7" rx="3" fill="#FFFFFF" stroke="#451A03" stroke-width="1.6"/>
+                </g>
+                <ellipse cx="48" cy="48" rx="38" ry="10" fill="#7DD3FC" stroke="#451A03" stroke-width="2"/>
+                <path d="M10 48 L15 71 Q48 77 81 71 L86 48 Q48 56 10 48 Z" fill="#B45309" stroke="#451A03" stroke-width="2"/>
+                <path d="M13 59 Q48 66 83 59" fill="none" stroke="#FCD34D" stroke-width="2.6"/>
+              </svg>
+            </div>`;
+        }
+        if (d === 3) {
+          return `
+            <div class="actor" id="act-ferry-d3" style="left:0;bottom:6px;width:62px;height:44px;">
+              <svg viewBox="0 0 62 44" xmlns="http://www.w3.org/2000/svg">
+                <rect x="26" y="3" width="9" height="12" rx="2" fill="#EF4444" stroke="#1E293B" stroke-width="1.8"/>
+                <rect x="13" y="13" width="36" height="15" rx="4" fill="#FFFBEB" stroke="#1E293B" stroke-width="2"/>
+                <path d="M11 13 Q31 7 51 13 Z" fill="#EF4444" stroke="#1E293B" stroke-width="1.6"/>
+                <circle cx="22" cy="21" r="3" fill="#FDE047" stroke="#1E293B" stroke-width="1.2"/>
+                <circle cx="32" cy="21" r="3" fill="#FDE047" stroke="#1E293B" stroke-width="1.2"/>
+                <circle cx="42" cy="21" r="3" fill="#FDE047" stroke="#1E293B" stroke-width="1.2"/>
+                <path d="M4 27 L58 27 L51 40 L11 40 Z" fill="#FB7185" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="20" cy="33" r="2" fill="#1E293B"/>
+                <path d="M44 33 Q47 36 51 33" fill="none" stroke="#1E293B" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>`;
+        }
+        if (d === 4) {
+          // 天竺鼠在畫面右邊推購物車（移除兔子）
+          return `
+            <div class="actor" id="act-gp-d4" style="right:4px;bottom:0;width:118px;height:76px;">
+              <svg viewBox="0 0 118 76" xmlns="http://www.w3.org/2000/svg">
+                <g id="d4-gp-group">
+                  <!-- 天竺鼠身體（三色奶油白＋焦糖棕斑點） -->
+                  <ellipse cx="26" cy="49" rx="20" ry="18" fill="#FFFBEB" stroke="#451A03" stroke-width="2"/>
+                  <!-- 焦糖棕斑點 -->
+                  <path d="M12 39 Q20 31 31 36 Q26 48 11 47 Z" fill="#D97706"/>
+                  <ellipse cx="16" cy="56" rx="8" ry="6" fill="#92400E" opacity="0.85"/>
+                  <!-- 圓小耳 -->
+                  <ellipse cx="16" cy="33" rx="5.5" ry="4" fill="#FDE68A" stroke="#451A03" stroke-width="1.8"/>
+                  <ellipse cx="36" cy="32" rx="5" ry="3.8" fill="#D97706" stroke="#451A03" stroke-width="1.8"/>
+                  <!-- 眨眼大眼與粉紅腮紅 -->
+                  <ellipse id="d4-eye-l" cx="24" cy="42" rx="2.4" ry="3.0" fill="#1E293B"/>
+                  <circle cx="23.2" cy="40.8" r="0.9" fill="#FFFFFF"/>
+                  <ellipse id="d4-eye-r" cx="35" cy="42" rx="2.4" ry="3.0" fill="#1E293B"/>
+                  <circle cx="34.2" cy="40.8" r="0.9" fill="#FFFFFF"/>
+                  <ellipse cx="19" cy="47" rx="3.4" ry="2.1" fill="#FDA4AF"/>
+                  <ellipse cx="40" cy="47" rx="3.2" ry="2.0" fill="#FDA4AF"/>
+                  <!-- 可愛小嘴鼻 -->
+                  <circle cx="30" cy="46" r="1.6" fill="#F472B6"/>
+                  <path d="M27 49 Q30 51.5 33 49" fill="none" stroke="#451A03" stroke-width="1.4" stroke-linecap="round"/>
+                  <!-- 小腳 -->
+                  <ellipse cx="20" cy="67" rx="5" ry="3.2" fill="#FDE68A" stroke="#451A03" stroke-width="1.6"/>
+                  <ellipse cx="33" cy="67" rx="5" ry="3.2" fill="#FDE68A" stroke="#451A03" stroke-width="1.6"/>
+                  <!-- 扶推車把手的可愛小手 -->
+                  <path d="M41 48 L52 44" stroke="#FDE68A" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M41 48 L52 44" stroke="#451A03" stroke-width="1.6" stroke-linecap="round" fill="none"/>
 
-      // DAY 7：集中掃貨（Q版小老鼠＋Q版小猴子 雙萌友會眨眼揮手＋禮物盒）
-      7: `
-        <svg viewBox="0 0 420 98" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <!-- 背景閃亮星星 -->
-          <path class="sb-twinkle" d="M268 18 L270 23 L275 25 L270 27 L268 32 L266 27 L261 25 L266 23 Z" fill="#FEF08A"/>
-          <path class="sb-twinkle" d="M336 12 L338 16 L342 18 L338 20 L336 24 L334 20 L330 18 L334 16 Z" fill="#FFFFFF" style="animation-delay:0.9s"/>
-          <g class="sb-hero">
-            <!-- Q 版小老鼠（左） -->
-            <g class="sb-bob-fast" transform="translate(274,26)">
-              <!-- 大圓耳朵 -->
-              <g class="sb-ear-wiggle">
-                <circle cx="10" cy="14" r="11" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
-                <circle cx="10" cy="14" r="6" fill="#F9A8D4"/>
-              </g>
-              <g class="sb-ear-wiggle" style="animation-delay:0.3s">
-                <circle cx="42" cy="14" r="11" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
-                <circle cx="42" cy="14" r="6" fill="#F9A8D4"/>
-              </g>
-              <!-- 揮手小爪 -->
-              <ellipse class="sb-wave-arm" cx="50" cy="40" rx="5" ry="9" fill="#E2E8F0" stroke="#334155" stroke-width="1.8"/>
-              <!-- 身體與頭 -->
-              <ellipse cx="26" cy="52" rx="18" ry="18" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
-              <ellipse cx="26" cy="30" rx="20" ry="17" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
-              <!-- 眨眼與腮紅 -->
-              <circle cx="19" cy="29" r="2.6" fill="#0F172A" class="sb-blink"/>
-              <circle cx="18" cy="28" r="0.9" fill="#FFFFFF"/>
-              <circle cx="33" cy="29" r="2.6" fill="#0F172A" class="sb-blink"/>
-              <circle cx="32" cy="28" r="0.9" fill="#FFFFFF"/>
-              <ellipse cx="14" cy="34" rx="4" ry="2.4" fill="#FDA4AF" opacity="0.9"/>
-              <ellipse cx="38" cy="34" rx="4" ry="2.4" fill="#FDA4AF" opacity="0.9"/>
-              <!-- 粉紅小鼻與鬍鬚 -->
-              <circle cx="26" cy="33" r="2.5" fill="#F472B6" stroke="#334155" stroke-width="1.2"/>
-              <path d="M22 37 Q26 40 30 37" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
-              <line x1="6" y1="32" x2="13" y2="33" stroke="#475569" stroke-width="1.2" stroke-linecap="round"/>
-              <line x1="39" y1="33" x2="46" y2="32" stroke="#475569" stroke-width="1.2" stroke-linecap="round"/>
-            </g>
+                  <!-- 購物車推車把手與車架 -->
+                  <path d="M49 36 L55 36 L62 60 L103 60 L109 39 L57 39" fill="#E0F2FE" fill-opacity="0.92" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- 滿載商品：蔬菜、粉紅禮盒、法國麵包、牛奶盒 -->
+                  <ellipse cx="68" cy="34" rx="7" ry="10" fill="#4ADE80" stroke="#065F46" stroke-width="1.6"/>
+                  <rect x="74" y="25" width="14" height="16" rx="2" fill="#F472B6" stroke="#831843" stroke-width="1.6"/>
+                  <line x1="81" y1="25" x2="81" y2="41" stroke="#FEF08A" stroke-width="2.2"/>
+                  <rect x="86" y="18" width="9" height="22" rx="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.6" transform="rotate(14 90 29)"/>
+                  <rect x="94" y="24" width="11" height="17" rx="1.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/>
+                  <rect x="94" y="29" width="11" height="4" fill="#60A5FA"/>
+                  <!-- 籃子網格 -->
+                  <line x1="72" y1="39" x2="74" y2="60" stroke="#1E293B" stroke-width="1.4"/>
+                  <line x1="86" y1="39" x2="86" y2="60" stroke="#1E293B" stroke-width="1.4"/>
+                  <line x1="98" y1="39" x2="96" y2="60" stroke="#1E293B" stroke-width="1.4"/>
+                  <line x1="59" y1="49" x2="106" y2="49" stroke="#1E293B" stroke-width="1.4"/>
+                  <!-- 前後旋轉車輪 -->
+                  <g id="d4-wheel-l">
+                    <circle cx="67" cy="66" r="5.5" fill="#FB7185" stroke="#1E293B" stroke-width="1.8"/>
+                    <line x1="67" y1="61" x2="67" y2="71" stroke="#FFFFFF" stroke-width="1.5"/>
+                    <line x1="62" y1="66" x2="72" y2="66" stroke="#FFFFFF" stroke-width="1.5"/>
+                  </g>
+                  <g id="d4-wheel-r">
+                    <circle cx="96" cy="66" r="5.5" fill="#FB7185" stroke="#1E293B" stroke-width="1.8"/>
+                    <line x1="96" y1="61" x2="96" y2="71" stroke="#FFFFFF" stroke-width="1.5"/>
+                    <line x1="91" y1="66" x2="101" y2="66" stroke="#FFFFFF" stroke-width="1.5"/>
+                  </g>
+                </g>
+              </svg>
+            </div>`;
+        }
+        if (d === 5) {
+          return `
+            <div class="actor" id="act-horse-d5" style="left:0;bottom:4px;width:68px;height:52px;">
+              <svg viewBox="0 0 68 52" xmlns="http://www.w3.org/2000/svg">
+                <g id="d5-tail">
+                  <path d="M13 28 Q2 24 4 36 Q12 38 15 31 Z" fill="#FDE047" stroke="#451A03" stroke-width="1.7" stroke-linejoin="round"/>
+                </g>
+                <g id="d5-leg-bl"><rect x="14" y="34" width="5.5" height="12" rx="2.7" fill="#92400E" stroke="#451A03" stroke-width="1.6"/></g>
+                <g id="d5-leg-br"><rect x="21" y="34" width="5.5" height="12" rx="2.7" fill="#78350F" stroke="#451A03" stroke-width="1.6"/></g>
+                <g id="d5-leg-fl"><rect x="33" y="34" width="5.5" height="12" rx="2.7" fill="#92400E" stroke="#451A03" stroke-width="1.6"/></g>
+                <g id="d5-leg-fr"><rect x="39" y="34" width="5.5" height="12" rx="2.7" fill="#78350F" stroke="#451A03" stroke-width="1.6"/></g>
+                <ellipse cx="28" cy="29" rx="17" ry="11" fill="#B45309" stroke="#451A03" stroke-width="2"/>
+                <rect x="21" y="19" width="14" height="10" rx="3.5" fill="#FB7185" stroke="#451A03" stroke-width="1.5"/>
+                <path d="M25 19 L28 16 L31 19 Z" fill="#FDE047"/>
+                <path d="M40 9 L37 2 L45 7 Z" fill="#B45309" stroke="#451A03" stroke-width="1.6"/>
+                <path d="M48 9 L52 2 L55 10 Z" fill="#B45309" stroke="#451A03" stroke-width="1.6"/>
+                <ellipse cx="48" cy="18" rx="12" ry="10" fill="#D97706" stroke="#451A03" stroke-width="2"/>
+                <path d="M37 12 Q42 7 49 12 Q44 15 39 17 Z" fill="#FDE047" stroke="#451A03" stroke-width="1.4"/>
+                <ellipse id="d5-eye" cx="52" cy="16.5" rx="2" ry="2.4" fill="#1E293B"/>
+                <ellipse cx="46" cy="21" rx="2.8" ry="1.8" fill="#FDA4AF"/>
+                <ellipse cx="58" cy="20" rx="4.5" ry="3.8" fill="#FEF3C7" stroke="#451A03" stroke-width="1.5"/>
+                <circle cx="59" cy="19.5" r="1.1" fill="#451A03"/>
+              </svg>
+            </div>`;
+        }
+        if (d === 6) {
+          return `
+            <div class="actor" id="act-torii-d6" style="right:6px;bottom:0;width:96px;height:76px;">
+              <svg viewBox="0 0 96 76" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="20" width="10" height="56" rx="3" fill="#EF4444" stroke="#450A0A" stroke-width="2"/>
+                <rect x="66" y="20" width="10" height="56" rx="3" fill="#EF4444" stroke="#450A0A" stroke-width="2"/>
+                <rect x="10" y="30" width="76" height="8" rx="3" fill="#EF4444" stroke="#450A0A" stroke-width="2"/>
+                <path d="M4 12 Q48 21 92 12 L89 22 Q48 29 7 22 Z" fill="#DC2626" stroke="#450A0A" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M2 9 Q48 18 94 9 L92 14 Q48 22 4 14 Z" fill="#1E293B"/>
+                <rect x="42" y="21" width="12" height="14" rx="2" fill="#1E293B" stroke="#FCD34D" stroke-width="1.4"/>
+                <g id="d6-lantern">
+                  <line x1="48" y1="35" x2="48" y2="42" stroke="#450A0A" stroke-width="1.8"/>
+                  <ellipse cx="48" cy="50" rx="8" ry="9" fill="#FDE047" stroke="#450A0A" stroke-width="1.8"/>
+                  <rect x="44" y="40" width="8" height="3" rx="1" fill="#450A0A"/>
+                  <rect x="44" y="58" width="8" height="3" rx="1" fill="#450A0A"/>
+                </g>
+                <g transform="translate(80,14)">
+                  <circle cx="0" cy="-4" r="4" fill="#FBCFE8"/><circle cx="4" cy="-1" r="4" fill="#FBCFE8"/>
+                  <circle cx="2" cy="4" r="4" fill="#FBCFE8"/><circle cx="-3" cy="4" r="4" fill="#FBCFE8"/>
+                  <circle cx="-4" cy="-1" r="4" fill="#FBCFE8"/><circle cx="0" cy="0" r="2" fill="#FDE047"/>
+                </g>
+              </svg>
+            </div>`;
+        }
+        if (d === 7) {
+          // 猴子＋兔子併排常駐右側眨眼揮手（opacity: 1 永久可見）
+          return `
+            <div class="actor" id="act-duo-d7" style="right:2px;bottom:0;width:122px;height:76px;">
+              <svg viewBox="0 0 122 76" xmlns="http://www.w3.org/2000/svg">
+                <!-- 左側 Q 版小猴子 -->
+                <g id="d7-monkey">
+                  <g id="d7-mk-tail">
+                    <path d="M12 60 Q0 56 3 43" fill="none" stroke="#78350F" stroke-width="4.2" stroke-linecap="round"/>
+                  </g>
+                  <circle cx="13" cy="30" r="7.5" fill="#92400E" stroke="#451A03" stroke-width="1.9"/>
+                  <circle cx="13" cy="30" r="4" fill="#FBCFE8"/>
+                  <circle cx="51" cy="30" r="7.5" fill="#92400E" stroke="#451A03" stroke-width="1.9"/>
+                  <circle cx="51" cy="30" r="4" fill="#FBCFE8"/>
+                  <ellipse cx="32" cy="58" rx="16" ry="16" fill="#92400E" stroke="#451A03" stroke-width="2"/>
+                  <ellipse cx="32" cy="34" rx="19" ry="16.5" fill="#92400E" stroke="#451A03" stroke-width="2"/>
+                  <path d="M32 24 C24 18 15 26 20 38 C24 46 40 46 44 38 C49 26 40 18 32 24 Z" fill="#FEF3C7"/>
+                  <path d="M30 18 Q32 10 37 16" fill="none" stroke="#451A03" stroke-width="2" stroke-linecap="round"/>
+                  <ellipse id="d7-mk-eye-l" cx="26" cy="33" rx="2.5" ry="3.2" fill="#451A03"/>
+                  <ellipse id="d7-mk-eye-r" cx="38" cy="33" rx="2.5" ry="3.2" fill="#451A03"/>
+                  <ellipse cx="21" cy="38" rx="3.4" ry="2.1" fill="#FDA4AF"/>
+                  <ellipse cx="43" cy="38" rx="3.4" ry="2.1" fill="#FDA4AF"/>
+                  <path d="M27 40 Q32 44.5 37 40" fill="none" stroke="#451A03" stroke-width="1.7" stroke-linecap="round"/>
+                  <g id="d7-mk-arm">
+                    <ellipse cx="52" cy="48" rx="5.2" ry="9.5" fill="#92400E" stroke="#451A03" stroke-width="1.8"/>
+                  </g>
+                </g>
 
-            <!-- 中間閃亮小禮物盒 -->
-            <g class="sb-bob-slow" transform="translate(328,62)">
-              <rect x="0" y="6" width="22" height="20" rx="3" fill="#FDE047" stroke="#1E293B" stroke-width="1.8"/>
-              <rect x="9" y="6" width="4" height="20" fill="#FB7185"/>
-              <rect x="-2" y="2" width="26" height="6" rx="2" fill="#FB7185" stroke="#1E293B" stroke-width="1.6"/>
-              <path d="M11 2 Q5 -5 4 2 Z" fill="#FB7185" stroke="#1E293B" stroke-width="1.3"/>
-              <path d="M11 2 Q17 -5 18 2 Z" fill="#FB7185" stroke="#1E293B" stroke-width="1.3"/>
-            </g>
+                <!-- 右側 Q 版小兔子 -->
+                <g id="d7-bunny">
+                  <g id="d7-bn-ear-l">
+                    <ellipse cx="82" cy="17" rx="5.2" ry="13.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+                    <ellipse cx="82" cy="17" rx="2.6" ry="8.5" fill="#F9A8D4"/>
+                  </g>
+                  <g id="d7-bn-ear-r">
+                    <ellipse cx="98" cy="17" rx="5.2" ry="13.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+                    <ellipse cx="98" cy="17" rx="2.6" ry="8.5" fill="#F9A8D4"/>
+                  </g>
+                  <g id="d7-bn-arm">
+                    <ellipse cx="70" cy="48" rx="5" ry="9.2" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+                  </g>
+                  <ellipse cx="90" cy="58" rx="16" ry="16" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+                  <ellipse cx="90" cy="36" rx="18.5" ry="15.5" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+                  <ellipse id="d7-bn-eye-l" cx="83" cy="35" rx="2.5" ry="3.2" fill="#0F172A"/>
+                  <ellipse id="d7-bn-eye-r" cx="97" cy="35" rx="2.5" ry="3.2" fill="#0F172A"/>
+                  <ellipse cx="78" cy="40" rx="3.4" ry="2.1" fill="#FBCFE8"/>
+                  <ellipse cx="102" cy="40" rx="3.4" ry="2.1" fill="#FBCFE8"/>
+                  <circle cx="90" cy="38.5" r="2" fill="#F472B6"/>
+                  <path d="M87 41.5 Q90 44 93 41.5" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </div>`;
+        }
+        // DAY 8：返航小飛機 + 右側溫馨小屋
+        return `
+          <div class="actor" id="act-house-d8" style="right:6px;bottom:0;width:82px;height:66px;">
+            <svg viewBox="0 0 82 66" xmlns="http://www.w3.org/2000/svg">
+              <rect x="52" y="10" width="11" height="20" rx="2" fill="#FB923C" stroke="#431407" stroke-width="1.8"/>
+              <rect x="14" y="29" width="54" height="36" rx="4" fill="#FFFBEB" stroke="#431407" stroke-width="2"/>
+              <path d="M6 31 L41 6 L76 31 Z" fill="#FB7185" stroke="#431407" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="23" y="38" width="13" height="13" rx="2" fill="#FDE047" stroke="#431407" stroke-width="1.6"/>
+              <line x1="29.5" y1="38" x2="29.5" y2="51" stroke="#431407" stroke-width="1.2"/>
+              <rect x="44" y="42" width="14" height="23" rx="3" fill="#F59E0B" stroke="#431407" stroke-width="1.6"/>
+              <circle cx="54" cy="53" r="1.5" fill="#431407"/>
+            </svg>
+          </div>
+          <div class="actor" id="act-plane-d8" style="left:0;bottom:14px;width:56px;height:32px;">
+            <svg viewBox="0 0 64 36" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 14 L2 4 L15 9 Z" fill="#FB7185" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M8 18 C8 10 24 8 42 10 C55 11 62 15 62 20 C62 26 52 27 36 27 C19 27 8 24 8 18 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+              <path d="M12 20 Q36 22 59 20" fill="none" stroke="#F97316" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M25 21 L18 32 L35 25 Z" fill="#FDE047" stroke="#1E293B" stroke-width="1.8" stroke-linejoin="round"/>
+              <ellipse id="d8-eye" cx="46" cy="16" rx="1.9" ry="2.2" fill="#1E293B"/>
+              <path d="M44 22 Q48 24.5 52 22" fill="none" stroke="#1E293B" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>`;
+      }
 
-            <!-- Q 版小猴子（右） -->
-            <g class="sb-bob-fast" transform="translate(352,24)" style="animation-delay:0.25s">
-              <!-- 彎尾巴 -->
-              <path class="sb-tail-sway" d="M46 56 Q62 52 58 38" fill="none" stroke="#78350F" stroke-width="4.5" stroke-linecap="round"/>
-              <!-- 圓耳朵 -->
-              <circle cx="8" cy="24" r="7.5" fill="#92400E" stroke="#451A03" stroke-width="2"/>
-              <circle cx="8" cy="24" r="4" fill="#FDE68A"/>
-              <circle cx="48" cy="24" r="7.5" fill="#92400E" stroke="#451A03" stroke-width="2"/>
-              <circle cx="48" cy="24" r="4" fill="#FDE68A"/>
-              <!-- 揮手小手 -->
-              <ellipse class="sb-wave-arm" cx="4" cy="44" rx="5" ry="9" fill="#92400E" stroke="#451A03" stroke-width="1.8" style="animation-delay:0.35s"/>
-              <!-- 頭與身體 -->
-              <ellipse cx="28" cy="54" rx="18" ry="18" fill="#92400E" stroke="#451A03" stroke-width="2"/>
-              <ellipse cx="28" cy="29" rx="20" ry="18" fill="#92400E" stroke="#451A03" stroke-width="2"/>
-              <!-- 愛心奶油臉 -->
-              <path d="M28 19 C20 12 10 21 15 34 C19 42 37 42 41 34 C46 21 36 12 28 19 Z" fill="#FEF3C7"/>
-              <!-- 頭頂呆毛 -->
-              <path d="M26 12 Q28 4 33 10" fill="none" stroke="#451A03" stroke-width="2.2" stroke-linecap="round"/>
-              <!-- 眨眼與腮紅 -->
-              <circle cx="21" cy="29" r="2.6" fill="#451A03" class="sb-blink" style="animation-delay:0.6s"/>
-              <circle cx="20" cy="28" r="0.9" fill="#FFFFFF"/>
-              <circle cx="35" cy="29" r="2.6" fill="#451A03" class="sb-blink" style="animation-delay:0.6s"/>
-              <circle cx="34" cy="28" r="0.9" fill="#FFFFFF"/>
-              <ellipse cx="16" cy="34" rx="3.8" ry="2.2" fill="#FDA4AF"/>
-              <ellipse cx="40" cy="34" rx="3.8" ry="2.2" fill="#FDA4AF"/>
-              <path d="M23 36 Q28 41 33 36" fill="none" stroke="#451A03" stroke-width="1.8" stroke-linecap="round"/>
-            </g>
-          </g>
-        </svg>`,
+      function resize() {
+        if (!headerEl || !canvas) return;
+        const rect = headerEl.getBoundingClientRect();
+        W = Math.max(260, rect.width || 390);
+        H = Math.max(92, rect.height || 92);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
 
-      // DAY 8：平安返家（暖橘夕陽雲朵 + 溫馨小屋煙囪愛心 + 飛回家的 Q 版飛機）
-      8: `
-        <svg viewBox="0 0 420 98" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="sun8" cx="0.5" cy="0.5" r="0.5">
-              <stop offset="0%" stop-color="#FDE047" stop-opacity="0.9"/>
-              <stop offset="100%" stop-color="#FB923C" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <circle cx="348" cy="58" r="42" fill="url(#sun8)"/>
-          <!-- 夕陽雲朵 -->
-          <g class="sb-cloud-a" opacity="0.88">
-            <path d="M210 82 Q218 66 238 70 Q248 56 268 64 Q282 62 288 78 L210 82 Z" fill="#FFEDD5" stroke="#7C2D12" stroke-width="1.6"/>
-          </g>
-          <!-- 溫馨 Q 版小屋 -->
-          <g class="sb-hero">
-            <g transform="translate(340,36)">
-              <!-- 煙囪與愛心煙 -->
-              <rect x="38" y="4" width="10" height="18" rx="2" fill="#FB923C" stroke="#431407" stroke-width="1.8"/>
-              <path class="sb-smoke-heart" d="M43 -2 C40 -7 35 -3 38 1 L43 5 L48 1 C51 -3 46 -7 43 -2 Z" fill="#FBCFE8" stroke="#FFFFFF" stroke-width="0.8"/>
-              <!-- 屋身 -->
-              <rect x="8" y="24" width="48" height="36" rx="4" fill="#FFFBEB" stroke="#431407" stroke-width="2"/>
-              <!-- 屋頂 -->
-              <path d="M2 27 L32 4 L62 27 Z" fill="#FB7185" stroke="#431407" stroke-width="2" stroke-linejoin="round"/>
-              <!-- 暖黃發光窗戶與門 -->
-              <rect x="16" y="34" width="12" height="12" rx="2" fill="#FDE047" stroke="#431407" stroke-width="1.6"/>
-              <line x1="22" y1="34" x2="22" y2="46" stroke="#431407" stroke-width="1.2"/>
-              <rect x="35" y="38" width="13" height="22" rx="3" fill="#F59E0B" stroke="#431407" stroke-width="1.6"/>
-              <circle cx="44" cy="49" r="1.4" fill="#431407"/>
-            </g>
-            <!-- 返航小飛機 -->
-            <g class="sb-plane" transform="translate(262,14) scale(0.85)">
-              <path d="M8 18 C8 10 24 8 42 10 C56 11 66 15 66 21 C66 27 54 28 38 28 C20 28 8 25 8 18 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2"/>
-              <path d="M12 20 Q36 22 61 20" fill="none" stroke="#F97316" stroke-width="3" stroke-linecap="round"/>
-              <path d="M26 21 L18 33 L36 25 Z" fill="#FDE047" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M8 14 L2 4 L14 8 Z" fill="#FB7185" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
-              <circle cx="48" cy="16" r="2.2" fill="#1E293B"/>
-              <path d="M46 23 Q50 26 54 23" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round"/>
-            </g>
-          </g>
-        </svg>`
-    };
+      function seedSceneObjects(d) {
+        particles = [];
+        gifts = [];
+        meteors = [];
+        trails = [];
+        nextMeteorIn = 0.2;
 
-    const PARTICLE_THEMES = {
-      1: { colors: ['#FFFFFF', '#FEF08A', '#BAE6FD'], type: 'sparkle', count: 16, speed: 0.35 },
-      2: { colors: ['#FFFFFF', '#E0F2FE', '#BAE6FD'], type: 'snow', count: 28, speed: 0.65 },
-      3: { colors: ['#FFFFFF', '#BAE6FD', '#67E8F9'], type: 'bubble', count: 20, speed: 0.5 },
-      4: { colors: ['#FEF08A', '#BBF7D0', '#FBCFE8', '#FFFFFF'], type: 'pollen', count: 20, speed: 0.45 },
-      5: { colors: ['#FEF08A', '#FDE047', '#FFFFFF', '#E9D5FF'], type: 'star', count: 22, speed: 0.25 },
-      6: { colors: ['#FBCFE8', '#F9A8D4', '#FFFFFF', '#FDA4AF'], type: 'petal', count: 24, speed: 0.65 },
-      7: { colors: ['#FDE047', '#FBCFE8', '#67E8F9', '#FFFFFF', '#FDA4AF'], type: 'party', count: 26, speed: 0.6 },
-      8: { colors: ['#FED7AA', '#FDE047', '#FBCFE8', '#FFFFFF'], type: 'heart', count: 18, speed: 0.45 }
-    };
+        if (d === 1 || d === 8) {
+          for (let i = 0; i < 6; i++) {
+            particles.push({ x: Math.random() * W, y: 12 + Math.random() * (H - 36), s: 0.7 + Math.random() * 0.65, vx: 8 + Math.random() * 12 });
+          }
+        } else if (d === 2) {
+          for (let i = 0; i < 28; i++) {
+            particles.push({ x: Math.random() * W, y: Math.random() * H, r: 1.5 + Math.random() * 3, vy: 18 + Math.random() * 24, phase: Math.random() * 6.28 });
+          }
+        } else if (d === 3) {
+          // 預備立刻在 0.25s 內發射第一顆棒球流星
+          nextMeteorIn = 0.2;
+          for (let i = 0; i < 14; i++) {
+            particles.push({ x: Math.random() * W, y: Math.random() * (H - 28), r: 1.5 + Math.random() * 2, phase: Math.random() * 6.28 });
+          }
+        } else if (d === 4) {
+          for (let i = 0; i < 14; i++) {
+            particles.push({ x: Math.random() * W, y: 12 + Math.random() * (H - 28), r: 1.8 + Math.random() * 2.5, phase: Math.random() * 6.28 });
+          }
+        } else if (d === 5) {
+          // 星空閃星
+          for (let i = 0; i < 20; i++) {
+            particles.push({ x: Math.random() * W, y: Math.random() * (H - 26), r: 1.2 + Math.random() * 2, phase: Math.random() * 6.28 });
+          }
+          // 預先放 5 個正在天空飄落的繽紛禮物盒
+          const giftColors = ['#F472B6', '#38BDF8', '#FDE047', '#4ADE80', '#FB923C'];
+          for (let i = 0; i < 5; i++) {
+            gifts.push({
+              x: 24 + Math.random() * Math.max(120, W - 48),
+              y: -12 + Math.random() * (H * 0.78),
+              size: 13 + Math.random() * 5,
+              vy: 22 + Math.random() * 16,
+              phase: Math.random() * 6.28,
+              color: giftColors[i % giftColors.length],
+              ribbon: i % 2 === 0 ? '#FEF08A' : '#FFFFFF'
+            });
+          }
+        } else if (d === 6) {
+          for (let i = 0; i < 24; i++) {
+            particles.push({
+              x: Math.random() * W, y: Math.random() * H, r: 3 + Math.random() * 3,
+              vy: 18 + Math.random() * 20, rot: Math.random() * 6.28, rotSpd: 1.8 + Math.random() * 2,
+              phase: Math.random() * 6.28, color: i % 2 === 0 ? '#FBCFE8' : '#F9A8D4'
+            });
+          }
+        } else if (d === 7) {
+          const cols = ['#FDE047', '#FBCFE8', '#67E8F9', '#FFFFFF', '#FDA4AF'];
+          for (let i = 0; i < 22; i++) {
+            particles.push({
+              x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 3,
+              vy: (i % 3 === 0 ? -16 : 16) + (Math.random() - 0.5) * 10,
+              phase: Math.random() * 6.28, color: cols[i % cols.length], kind: i % 3
+            });
+          }
+        }
+      }
 
-    let pCanvas, pCtx, pW = 480, pH = 98, pParticles = [], pBursts = [], pRaf = null;
-    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function createAmbientParticle(day) {
-      const cfg = PARTICLE_THEMES[day] || PARTICLE_THEMES[1];
-      return {
-        x: Math.random() * pW,
-        y: Math.random() * pH,
-        r: 1.8 + Math.random() * 3.2,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: cfg.type === 'bubble' ? -(0.35 + Math.random() * 0.6) : (0.25 + Math.random() * cfg.speed),
-        phase: Math.random() * Math.PI * 2,
-        rot: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.06,
-        color: cfg.colors[Math.floor(Math.random() * cfg.colors.length)],
-        type: cfg.type,
-        alpha: 0.45 + Math.random() * 0.45
-      };
-    }
-
-    function resizeParticleCanvas() {
-      const header = document.getElementById('app-header');
-      pCanvas = document.getElementById('header-particles');
-      if (!header || !pCanvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const rect = header.getBoundingClientRect();
-      pW = rect.width || 390;
-      pH = rect.height || 98;
-      pCanvas.width = Math.round(pW * dpr);
-      pCanvas.height = Math.round(pH * dpr);
-      pCtx = pCanvas.getContext('2d');
-      pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function seedParticlesForDay(day) {
-      const cfg = PARTICLE_THEMES[day] || PARTICLE_THEMES[1];
-      pParticles = Array.from({ length: cfg.count }, () => createAmbientParticle(day));
-    }
-
-    function triggerHeaderBurst(clientX, clientY) {
-      const header = document.getElementById('app-header');
-      if (!header) return;
-      header.classList.remove('is-celebrating');
-      void header.offsetWidth;
-      header.classList.add('is-celebrating');
-      setTimeout(() => header.classList.remove('is-celebrating'), 700);
-
-      if (reducedMotion) return;
-      const rect = header.getBoundingClientRect();
-      const ox = (clientX != null ? clientX - rect.left : pW * 0.72);
-      const oy = (clientY != null ? clientY - rect.top : pH * 0.5);
-      const cfg = PARTICLE_THEMES[state.selectedDay] || PARTICLE_THEMES[1];
-      for (let i = 0; i < 22; i++) {
-        const ang = (Math.PI * 2 * i) / 22 + (Math.random() - 0.5) * 0.25;
-        const spd = 1.6 + Math.random() * 2.8;
-        pBursts.push({
-          x: ox,
-          y: oy,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd - 1.1,
-          life: 1,
-          r: 2.5 + Math.random() * 3.5,
-          rot: Math.random() * Math.PI * 2,
-          color: cfg.colors[Math.floor(Math.random() * cfg.colors.length)],
-          type: cfg.type
+      function spawnBaseballMeteor() {
+        meteors.push({
+          x: W * (0.04 + Math.random() * 0.16),
+          y: 12 + Math.random() * 16,
+          vx: W * (0.48 + Math.random() * 0.12),
+          vy: 16 + Math.random() * 18,
+          rot: 0,
+          life: 1
         });
       }
-    }
 
-    function drawFourPointStar(ctx, r) {
-      ctx.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const rad = i % 2 === 0 ? r * 1.4 : r * 0.48;
-        const a = (Math.PI * i) / 4;
-        if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
-        else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
-      }
-      ctx.closePath();
-      ctx.fill();
-    }
-
-    function drawMiniHeart(ctx, r) {
-      ctx.beginPath();
-      ctx.moveTo(0, r * 0.6);
-      ctx.bezierCurveTo(-r * 1.2, -r * 0.2, -r * 0.8, -r * 1.2, 0, -r * 0.35);
-      ctx.bezierCurveTo(r * 0.8, -r * 1.2, r * 1.2, -r * 0.2, 0, r * 0.6);
-      ctx.fill();
-    }
-
-    function drawSingleParticle(p, isBurst) {
-      const ctx = pCtx;
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot || 0);
-      ctx.globalAlpha = isBurst ? Math.max(0, p.life) : p.alpha;
-      ctx.fillStyle = p.color;
-
-      if (p.type === 'petal') {
-        const sx = 0.35 + 0.65 * Math.abs(Math.cos(p.rot * 1.6));
-        ctx.scale(sx, 1);
+      function drawFourStar(x, y, r, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
         ctx.beginPath();
-        ctx.ellipse(0, 0, p.r * 1.25, p.r * 0.8, 0, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (p.type === 'star' || p.type === 'sparkle') {
-        drawFourPointStar(ctx, p.r * 0.85);
-      } else if (p.type === 'heart') {
-        drawMiniHeart(ctx, p.r);
-      } else if (p.type === 'bubble') {
-        ctx.strokeStyle = p.color;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.arc(0, 0, p.r, 0, Math.PI * 2);
-        ctx.stroke();
-      } else if (p.type === 'party') {
-        if (p.r > 3.6) drawMiniHeart(ctx, p.r * 0.9);
-        else if (p.r > 2.6) drawFourPointStar(ctx, p.r * 0.8);
-        else { ctx.beginPath(); ctx.arc(0, 0, p.r, 0, Math.PI * 2); ctx.fill(); }
-      } else {
-        ctx.beginPath();
-        ctx.arc(0, 0, p.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    function animateHeaderParticles() {
-      if (!pCtx) return;
-      pCtx.clearRect(0, 0, pW, pH);
-      const t = Date.now() * 0.0015;
-
-      for (const p of pParticles) {
-        p.phase += 0.02;
-        p.rot += p.rotSpeed;
-        if (!reducedMotion) {
-          if (p.type === 'star') {
-            p.alpha = 0.25 + 0.7 * (0.5 + 0.5 * Math.sin(t * 2 + p.phase));
-            p.x += p.vx * 0.3;
-          } else {
-            p.x += p.vx + Math.sin(p.phase) * 0.32;
-            p.y += p.vy;
-          }
-          if (p.y > pH + 8) { p.y = -6; p.x = Math.random() * pW; }
-          if (p.y < -8) { p.y = pH + 6; p.x = Math.random() * pW; }
-          if (p.x > pW + 8) p.x = -6;
-          if (p.x < -8) p.x = pW + 6;
+        for (let i = 0; i < 8; i++) {
+          const rad = i % 2 === 0 ? r * 1.4 : r * 0.45;
+          const a = (Math.PI * i) / 4;
+          if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+          else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
         }
-        drawSingleParticle(p, false);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
       }
 
-      for (let i = pBursts.length - 1; i >= 0; i--) {
-        const b = pBursts[i];
-        b.x += b.vx;
-        b.y += b.vy;
-        b.vy += 0.09;
-        b.rot += 0.08;
-        b.life -= 0.026;
-        if (b.life <= 0) pBursts.splice(i, 1);
-        else drawSingleParticle(b, true);
+      function drawHeart(x, y, r, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, r * 0.65);
+        ctx.bezierCurveTo(-r * 1.25, -r * 0.2, -r * 0.85, -r * 1.2, 0, -r * 0.35);
+        ctx.bezierCurveTo(r * 0.85, -r * 1.2, r * 1.25, -r * 0.2, 0, r * 0.65);
+        ctx.fill();
+        ctx.restore();
       }
 
-      pRaf = requestAnimationFrame(animateHeaderParticles);
-    }
+      function drawCloud(x, y, s, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(s, s);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(0, 0, 12, 0, Math.PI * 2);
+        ctx.arc(14, -5, 14, 0, Math.PI * 2);
+        ctx.arc(28, 0, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
 
-    function renderHeaderScene(day) {
-      const header = document.getElementById('app-header');
-      const stage = document.getElementById('header-svg-stage');
-      const hint = document.getElementById('header-tap-hint');
-      const d = Math.min(8, Math.max(1, Number(day) || 1));
-      if (header) header.setAttribute('data-scene', 'd' + d);
-      if (stage) stage.innerHTML = STORYBOOK_SCENES[d] || STORYBOOK_SCENES[1];
-      if (hint) hint.textContent = `DAY ${d} · 點背景有驚喜 ✨`;
-      seedParticlesForDay(d);
-    }
+      function drawGiftBox(g, t) {
+        const s = g.size;
+        ctx.save();
+        ctx.translate(g.x, g.y);
+        ctx.rotate(Math.sin(t * 2.5 + g.phase) * 0.22);
+        // trailing 小星星
+        drawFourStar(-s * 0.6, -s * 0.7, 2.4, '#FEF08A', 0.75);
+        // 盒身
+        ctx.fillStyle = g.color;
+        ctx.strokeStyle = '#1E1B4B';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(-s / 2, -s / 2, s, s, 2.5) : ctx.rect(-s / 2, -s / 2, s, s);
+        ctx.fill();
+        ctx.stroke();
+        // 十字緞帶
+        ctx.fillStyle = g.ribbon;
+        ctx.fillRect(-s * 0.14, -s / 2, s * 0.28, s);
+        ctx.fillRect(-s / 2, -s * 0.14, s, s * 0.28);
+        // 蝴蝶結
+        ctx.fillStyle = '#FB7185';
+        ctx.beginPath();
+        ctx.ellipse(-s * 0.22, -s / 2 - 1.5, s * 0.2, s * 0.13, -0.4, 0, Math.PI * 2);
+        ctx.ellipse(s * 0.22, -s / 2 - 1.5, s * 0.2, s * 0.13, 0.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
 
-    /* ========== TAB 1：極簡單行天氣條 ========== */
+      function drawBaseballMeteor(m) {
+        ctx.save();
+        // 金白漸層流星尾跡
+        const grad = ctx.createLinearGradient(m.x - 68, m.y - 16, m.x, m.y);
+        grad.addColorStop(0, 'rgba(254, 240, 138, 0)');
+        grad.addColorStop(0.55, 'rgba(254, 240, 138, 0.55)');
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0.95)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 7;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(m.x - 68, m.y - (m.vy / m.vx) * 68);
+        ctx.lineTo(m.x, m.y);
+        ctx.stroke();
+        // 旋轉白色棒球與鮮紅縫線
+        ctx.translate(m.x, m.y);
+        ctx.rotate(m.rot);
+        ctx.shadowColor = '#FEF08A';
+        ctx.shadowBlur = 10;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#1E293B';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(0, 0, 7.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = '#EF4444';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(-6, 0, 5.5, -0.8, 0.8);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(6, 0, 5.5, Math.PI - 0.8, Math.PI + 0.8);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function renderCanvasBg(dt, t) {
+        ctx.clearRect(0, 0, W, H);
+
+        if (day === 1) {
+          for (const c of particles) {
+            c.x += c.vx * dt;
+            if (c.x > W + 40) c.x = -55;
+            drawCloud(c.x, c.y, c.s, 0.28);
+          }
+          // 飛機白色尾跡泡泡
+          if (Math.random() < 0.45) trails.push({ x: moverX + 6, y: H - 24 + Math.sin(t * 4) * 3, life: 1, r: 2.5 + Math.random() * 2.5 });
+          for (let i = trails.length - 1; i >= 0; i--) {
+            const tr = trails[i];
+            tr.life -= dt * 1.1;
+            if (tr.life <= 0) { trails.splice(i, 1); continue; }
+            ctx.save(); ctx.globalAlpha = tr.life * 0.65; ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.r * tr.life, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+          }
+        } else if (day === 2) {
+          // 遠方雪冠由布岳剪影
+          ctx.save();
+          ctx.fillStyle = 'rgba(30, 27, 75, 0.35)';
+          ctx.beginPath();
+          ctx.moveTo(W * 0.42, H);
+          ctx.lineTo(W * 0.57, H * 0.36);
+          ctx.lineTo(W * 0.65, H * 0.56);
+          ctx.lineTo(W * 0.74, H * 0.26);
+          ctx.lineTo(W * 0.90, H);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+          ctx.beginPath();
+          ctx.moveTo(W * 0.74, H * 0.26);
+          ctx.lineTo(W * 0.695, H * 0.48);
+          ctx.lineTo(W * 0.74, H * 0.44);
+          ctx.lineTo(W * 0.785, H * 0.48);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+          // 溫泉湯煙泡泡
+          if (Math.random() < 0.08) trails.push({ x: W - 46 + (Math.random() - 0.5) * 38, y: H - 28, vy: -22 - Math.random() * 14, r: 4 + Math.random() * 4, life: 1 });
+          for (let i = trails.length - 1; i >= 0; i--) {
+            const tr = trails[i];
+            tr.y += tr.vy * dt; tr.x += Math.sin(t * 3 + i) * 10 * dt; tr.life -= dt * 0.55;
+            if (tr.life <= 0) { trails.splice(i, 1); continue; }
+            ctx.save(); ctx.globalAlpha = tr.life * 0.45; ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+          }
+          // 飄雪
+          for (const p of particles) {
+            p.y += p.vy * dt; p.x += Math.sin(t * 1.8 + p.phase) * 14 * dt;
+            if (p.y > H + 6) { p.y = -6; p.x = Math.random() * W; }
+            ctx.save(); ctx.globalAlpha = 0.72; ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+          }
+        } else if (day === 3) {
+          // 迷你福岡塔剪影
+          ctx.save();
+          ctx.fillStyle = 'rgba(224, 242, 254, 0.35)';
+          ctx.beginPath();
+          ctx.moveTo(W - 32, H - 14); ctx.lineTo(W - 24, 16); ctx.lineTo(W - 16, H - 14);
+          ctx.closePath(); ctx.fill();
+          drawFourStar(W - 24, 14, 3.8, '#FEF08A', 0.5 + 0.5 * Math.sin(t * 4));
+          ctx.restore();
+          // 棒球流星
+          nextMeteorIn -= dt;
+          if (nextMeteorIn <= 0) {
+            spawnBaseballMeteor();
+            nextMeteorIn = 2.6 + Math.random() * 0.6;
+          }
+          for (let i = meteors.length - 1; i >= 0; i--) {
+            const m = meteors[i];
+            m.x += m.vx * dt; m.y += m.vy * dt; m.rot += dt * 11;
+            drawBaseballMeteor(m);
+            if (m.x > W + 80 || m.y > H + 20) meteors.splice(i, 1);
+          }
+          // 兩層海浪
+          for (let layer = 0; layer < 2; layer++) {
+            ctx.save();
+            ctx.fillStyle = layer === 0 ? 'rgba(14, 165, 233, 0.6)' : 'rgba(125, 211, 252, 0.78)';
+            ctx.beginPath();
+            const baseY = layer === 0 ? H - 20 : H - 12;
+            const amp = layer === 0 ? 4.5 : 3.5;
+            const spd = layer === 0 ? 2.4 : -3.1;
+            ctx.moveTo(0, H);
+            for (let x = 0; x <= W; x += 12) {
+              ctx.lineTo(x, baseY + Math.sin(x * 0.045 + t * spd) * amp);
+            }
+            ctx.lineTo(W, H);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          }
+        } else if (day === 4) {
+          // 柔綠草坡與小雛菊
+          ctx.save();
+          ctx.fillStyle = 'rgba(22, 163, 74, 0.45)';
+          ctx.beginPath();
+          ctx.moveTo(0, H);
+          ctx.quadraticCurveTo(W * 0.35, H - 30, W * 0.7, H - 18);
+          ctx.quadraticCurveTo(W * 0.9, H - 12, W, H - 22);
+          ctx.lineTo(W, H);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = '#FEF9C3';
+          [0.14, 0.32, 0.56].forEach((r, idx) => {
+            ctx.beginPath(); ctx.arc(W * r, H - 10 - (idx % 2) * 5, 3, 0, Math.PI * 2); ctx.fill();
+          });
+          ctx.restore();
+          for (const p of particles) {
+            drawFourStar(p.x, p.y, p.r * 0.85, '#FEF08A', 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(t * 2.5 + p.phase)));
+          }
+        } else if (day === 5) {
+          // 彎月
+          ctx.save();
+          ctx.fillStyle = '#FEF08A';
+          ctx.beginPath(); ctx.arc(W - 26, 20, 10, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#4C1D95';
+          ctx.beginPath(); ctx.arc(W - 22, 17, 8.5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+          // 閃爍星空
+          for (const p of particles) {
+            drawFourStar(p.x, p.y, p.r, '#FFFFFF', 0.25 + 0.7 * (0.5 + 0.5 * Math.sin(t * 3 + p.phase)));
+          }
+          // 天空持續掉落的禮物盒
+          for (const g of gifts) {
+            g.y += g.vy * dt;
+            g.x += Math.sin(t * 1.6 + g.phase) * 14 * dt;
+            if (g.y > H + 18) {
+              g.y = -18;
+              g.x = 20 + Math.random() * Math.max(120, W - 40);
+            }
+            drawGiftBox(g, t);
+          }
+          // 小馬跑過星塵尾跡
+          if (Math.random() < 0.35) trails.push({ x: moverX + 8, y: H - 10 + (Math.random() - 0.5) * 8, life: 1, r: 2.2 });
+          for (let i = trails.length - 1; i >= 0; i--) {
+            const tr = trails[i];
+            tr.life -= dt * 1.4;
+            if (tr.life <= 0) { trails.splice(i, 1); continue; }
+            drawFourStar(tr.x, tr.y, tr.r, '#FDE047', tr.life * 0.85);
+          }
+        } else if (day === 6) {
+          // 3D 翻轉感粉紅梅花瓣
+          for (const p of particles) {
+            p.y += p.vy * dt;
+            p.x += Math.sin(t * 1.8 + p.phase) * 20 * dt;
+            p.rot += p.rotSpd * dt;
+            if (p.y > H + 10) { p.y = -8; p.x = Math.random() * W; }
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.scale(0.35 + 0.65 * Math.abs(Math.cos(p.rot)), 1);
+            ctx.globalAlpha = 0.85;
+            ctx.fillStyle = p.color;
+            ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.25, p.r * 0.78, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+        } else if (day === 7) {
+          for (const p of particles) {
+            p.y += p.vy * dt;
+            p.x += Math.sin(t * 1.5 + p.phase) * 14 * dt;
+            if (p.y > H + 10) p.y = -8;
+            if (p.y < -10) p.y = H + 8;
+            if (p.kind === 0) drawHeart(p.x, p.y, p.r, p.color, 0.72);
+            else if (p.kind === 1) drawFourStar(p.x, p.y, p.r * 0.8, p.color, 0.78);
+            else { ctx.save(); ctx.globalAlpha = 0.7; ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.85, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+          }
+        } else if (day === 8) {
+          for (const c of particles) {
+            c.x += c.vx * dt;
+            if (c.x > W + 40) c.x = -55;
+            drawCloud(c.x, c.y, c.s, 0.25);
+          }
+          // 溫馨小屋煙囪冒出的粉紅愛心煙圈
+          if (Math.random() < 0.06) trails.push({ x: W - 26, y: H - 56, vy: -22 - Math.random() * 8, r: 4.5, life: 1 });
+          for (let i = trails.length - 1; i >= 0; i--) {
+            const tr = trails[i];
+            tr.y += tr.vy * dt; tr.x += Math.sin(t * 2.5 + i) * 8 * dt; tr.life -= dt * 0.65;
+            if (tr.life <= 0) { trails.splice(i, 1); continue; }
+            drawHeart(tr.x, tr.y, tr.r, '#FBCFE8', tr.life * 0.9);
+          }
+        }
+
+        // 點擊驚喜爆發粒子
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i];
+          b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 120 * dt; b.life -= dt * 1.4;
+          if (b.life <= 0) { bursts.splice(i, 1); continue; }
+          if (b.kind === 0) drawHeart(b.x, b.y, b.r, b.color, b.life);
+          else drawFourStar(b.x, b.y, b.r, b.color, b.life);
+        }
+      }
+
+      function updateBlink(el, period, offset, openRy) {
+        if (!el) return;
+        const m = (elapsed + offset) % period;
+        el.setAttribute('ry', m > period - 0.14 ? '0.35' : String(openRy));
+      }
+
+      function updateActors(dt, t) {
+        const bounce = celebrateT > 0 ? -Math.abs(Math.sin(celebrateT * 10)) * 12 * celebrateT : 0;
+
+        if (day === 1 && moverEl) {
+          moverX += 46 * dt;
+          if (moverX > W + 16) moverX = -moverW;
+          const y = Math.sin(t * 3.4) * 3 + bounce;
+          moverEl.style.transform = `translate3d(${moverX.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+          updateBlink(refs.d1Eye, 3.6, 0.4, 2.2);
+        } else if (day === 2) {
+          const bob = Math.sin(t * 2.4) * 2.6 + bounce;
+          if (refs.d2Bear) refs.d2Bear.setAttribute('transform', `translate(0 ${bob.toFixed(1)})`);
+          updateBlink(refs.d2EyeL, 3.4, 0, 2.8);
+          updateBlink(refs.d2EyeR, 3.4, 0, 2.8);
+        } else if (day === 3 && moverEl) {
+          moverX += 38 * dt;
+          if (moverX > W + 16) moverX = -moverW;
+          const y = Math.sin(t * 3.1) * 2.5 + bounce;
+          const pitch = Math.sin(t * 2.8) * 3;
+          moverEl.style.transform = `translate3d(${moverX.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${pitch.toFixed(1)}deg)`;
+        } else if (day === 4) {
+          const pushX = Math.sin(t * 2.6) * 2.5;
+          const pushY = Math.abs(Math.sin(t * 5.2)) * -1.8 + bounce;
+          if (refs.d4Gp) refs.d4Gp.setAttribute('transform', `translate(${pushX.toFixed(1)} ${pushY.toFixed(1)})`);
+          const wDeg = (elapsed * 160) % 360;
+          if (refs.d4WL) refs.d4WL.setAttribute('transform', `rotate(${wDeg.toFixed(1)} 67 66)`);
+          if (refs.d4WR) refs.d4WR.setAttribute('transform', `rotate(${wDeg.toFixed(1)} 96 66)`);
+          updateBlink(refs.d4EyeL, 3.1, 0.2, 3.0);
+          updateBlink(refs.d4EyeR, 3.1, 0.2, 3.0);
+        } else if (day === 5 && moverEl) {
+          moverX += 58 * dt;
+          if (moverX > W + 16) moverX = -moverW;
+          const gallopY = -Math.abs(Math.sin(t * 8.5)) * 4.5 + bounce;
+          moverEl.style.transform = `translate3d(${moverX.toFixed(1)}px, ${gallopY.toFixed(1)}px, 0)`;
+          const legA = Math.sin(t * 11) * 26;
+          if (refs.d5BL) refs.d5BL.setAttribute('transform', `rotate(${legA.toFixed(1)} 17 34)`);
+          if (refs.d5BR) refs.d5BR.setAttribute('transform', `rotate(${(-legA).toFixed(1)} 24 34)`);
+          if (refs.d5FL) refs.d5FL.setAttribute('transform', `rotate(${(-legA).toFixed(1)} 36 34)`);
+          if (refs.d5FR) refs.d5FR.setAttribute('transform', `rotate(${legA.toFixed(1)} 42 34)`);
+          if (refs.d5Tail) refs.d5Tail.setAttribute('transform', `rotate(${(Math.sin(t * 7) * 14).toFixed(1)} 14 30)`);
+          updateBlink(refs.d5Eye, 3.2, 0.5, 2.4);
+        } else if (day === 6) {
+          if (refs.d6Lantern) refs.d6Lantern.setAttribute('transform', `rotate(${(Math.sin(t * 2.5) * 9).toFixed(1)} 48 35)`);
+        } else if (day === 7) {
+          // 猴子＋兔子永遠顯示在右側，錯開時間眨眼＋持續揮手
+          if (refs.d7MkArm) refs.d7MkArm.setAttribute('transform', `rotate(${(Math.sin(t * 6.2) * 24 - 16).toFixed(1)} 52 54)`);
+          if (refs.d7MkTail) refs.d7MkTail.setAttribute('transform', `rotate(${(Math.sin(t * 3.8) * 12).toFixed(1)} 12 60)`);
+          if (refs.d7BnArm) refs.d7BnArm.setAttribute('transform', `rotate(${(Math.sin(t * 6.2 + 1.2) * 24 + 16).toFixed(1)} 70 54)`);
+          if (refs.d7BnEarL) refs.d7BnEarL.setAttribute('transform', `rotate(${(Math.sin(t * 3.2) * 6).toFixed(1)} 82 28)`);
+          if (refs.d7BnEarR) refs.d7BnEarR.setAttribute('transform', `rotate(${(-Math.sin(t * 3.2) * 6).toFixed(1)} 98 28)`);
+          updateBlink(refs.d7MkEyeL, 3.1, 0.0, 3.2);
+          updateBlink(refs.d7MkEyeR, 3.1, 0.0, 3.2);
+          updateBlink(refs.d7BnEyeL, 3.6, 1.5, 3.2);
+          updateBlink(refs.d7BnEyeR, 3.6, 1.5, 3.2);
+          if (celebrateT > 0 && refs.d7Monkey && refs.d7Bunny) {
+            refs.d7Monkey.setAttribute('transform', `translate(0 ${bounce.toFixed(1)})`);
+            refs.d7Bunny.setAttribute('transform', `translate(0 ${(bounce * 0.85).toFixed(1)})`);
+          } else if (refs.d7Monkey && refs.d7Bunny) {
+            refs.d7Monkey.setAttribute('transform', 'translate(0 0)');
+            refs.d7Bunny.setAttribute('transform', 'translate(0 0)');
+          }
+        } else if (day === 8 && moverEl) {
+          moverX += 40 * dt;
+          if (moverX > W - 82) moverX = -moverW;
+          const y = Math.sin(t * 3.2) * 2.8 + bounce;
+          moverEl.style.transform = `translate3d(${moverX.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+          updateBlink(refs.d8Eye, 3.5, 0.2, 2.2);
+        }
+      }
+
+      function tick(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        elapsed += dt;
+        if (celebrateT > 0) celebrateT = Math.max(0, celebrateT - dt * 1.3);
+        renderCanvasBg(dt, elapsed);
+        updateActors(dt, elapsed);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function bindRefs(d) {
+        refs = {};
+        moverEl = null;
+        if (d === 1) {
+          moverEl = document.getElementById('act-plane-d1');
+          moverW = 64;
+          refs.d1Eye = document.getElementById('d1-eye');
+        } else if (d === 2) {
+          refs.d2Bear = document.getElementById('d2-bear-head');
+          refs.d2EyeL = document.getElementById('d2-eye-l');
+          refs.d2EyeR = document.getElementById('d2-eye-r');
+        } else if (d === 3) {
+          moverEl = document.getElementById('act-ferry-d3');
+          moverW = 62;
+        } else if (d === 4) {
+          refs.d4Gp = document.getElementById('d4-gp-group');
+          refs.d4WL = document.getElementById('d4-wheel-l');
+          refs.d4WR = document.getElementById('d4-wheel-r');
+          refs.d4EyeL = document.getElementById('d4-eye-l');
+          refs.d4EyeR = document.getElementById('d4-eye-r');
+        } else if (d === 5) {
+          moverEl = document.getElementById('act-horse-d5');
+          moverW = 68;
+          refs.d5Tail = document.getElementById('d5-tail');
+          refs.d5BL = document.getElementById('d5-leg-bl');
+          refs.d5BR = document.getElementById('d5-leg-br');
+          refs.d5FL = document.getElementById('d5-leg-fl');
+          refs.d5FR = document.getElementById('d5-leg-fr');
+          refs.d5Eye = document.getElementById('d5-eye');
+        } else if (d === 6) {
+          refs.d6Lantern = document.getElementById('d6-lantern');
+        } else if (d === 7) {
+          refs.d7Monkey = document.getElementById('d7-monkey');
+          refs.d7Bunny = document.getElementById('d7-bunny');
+          refs.d7MkArm = document.getElementById('d7-mk-arm');
+          refs.d7MkTail = document.getElementById('d7-mk-tail');
+          refs.d7BnArm = document.getElementById('d7-bn-arm');
+          refs.d7BnEarL = document.getElementById('d7-bn-ear-l');
+          refs.d7BnEarR = document.getElementById('d7-bn-ear-r');
+          refs.d7MkEyeL = document.getElementById('d7-mk-eye-l');
+          refs.d7MkEyeR = document.getElementById('d7-mk-eye-r');
+          refs.d7BnEyeL = document.getElementById('d7-bn-eye-l');
+          refs.d7BnEyeR = document.getElementById('d7-bn-eye-r');
+        } else if (d === 8) {
+          moverEl = document.getElementById('act-plane-d8');
+          moverW = 56;
+          refs.d8Eye = document.getElementById('d8-eye');
+        }
+        // 初始位置直接放在畫面內 14% 處，確保手機一打開就看得到角色正在移動
+        moverX = Math.max(8, W * 0.14);
+        if (moverEl) moverEl.style.transform = `translate3d(${moverX.toFixed(1)}px, 0px, 0)`;
+      }
+
+      return {
+        init() {
+          headerEl = document.getElementById('app-header');
+          canvas = document.getElementById('header-canvas');
+          actorsEl = document.getElementById('header-actors');
+          if (!headerEl || !canvas || !actorsEl) return;
+          ctx = canvas.getContext('2d');
+          resize();
+          if (typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(resize).observe(headerEl);
+          }
+          window.addEventListener('resize', resize);
+          headerEl.addEventListener('click', e => {
+            const rect = headerEl.getBoundingClientRect();
+            const ox = e.clientX - rect.left;
+            const oy = e.clientY - rect.top;
+            celebrateT = 1;
+            const cols = ['#FEF08A', '#FBCFE8', '#67E8F9', '#FFFFFF', '#FB7185'];
+            for (let i = 0; i < 20; i++) {
+              const ang = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.25;
+              const spd = 45 + Math.random() * 85;
+              bursts.push({ x: ox, y: oy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 35, r: 3.5 + Math.random() * 2.5, life: 1, color: cols[i % cols.length], kind: i % 2 });
+            }
+          });
+          this.setDay(state.selectedDay);
+          if (!rafId) rafId = requestAnimationFrame(tick);
+        },
+        setDay(d) {
+          day = Math.min(8, Math.max(1, Number(d) || 1));
+          if (!headerEl || !actorsEl) return;
+          headerEl.setAttribute('data-scene', 'd' + day);
+          headerEl.classList.toggle('layout-right', RIGHT_LAYOUT_DAYS.has(day));
+          headerEl.classList.toggle('layout-move', MOVE_LAYOUT_DAYS.has(day));
+          actorsEl.innerHTML = createActorsHTML(day);
+          resize();
+          bindRefs(day);
+          seedSceneObjects(day);
+        }
+      };
+    })();
+
+    /* ==================== TAB 1：極簡單行天氣條 ==================== */
     function weatherIcon(code) {
       if (code === 0) return '☀️';
       if (code <= 3) return '⛅';
@@ -2471,9 +2635,9 @@
       }
     }
 
-    /* ========== TAB 1：行程渲染 ========== */
+    /* ==================== TAB 1：行程渲染 ==================== */
     function renderItinerary() {
-      renderHeaderScene(state.selectedDay);
+      HeaderAnimator.setDay(state.selectedDay);
       const strip = document.getElementById('day-strip');
       strip.innerHTML = ITINERARY.map(d => `
         <button type="button" class="day-pill ${d.day === state.selectedDay ? 'active' : ''}" data-day="${d.day}">
@@ -2544,7 +2708,7 @@
       listEl.querySelectorAll('.btn-copy').forEach(b => b.addEventListener('click', () => copyText(b.dataset.copy)));
     }
 
-    /* ========== TAB 2：鼠逼必去清單 ========== */
+    /* ==================== TAB 2：鼠逼必去清單 ==================== */
     const WISH_FILTERS = ['全部', '博多', '北九州', '六本松', '天神', '不順路'];
     let currentWishFilter = '全部';
 
@@ -2630,7 +2794,7 @@
       });
     }
 
-    /* ========== TAB 2：附近推薦餐廳 ========== */
+    /* ==================== TAB 2：附近推薦餐廳 ==================== */
     const FOOD_CATS = ['全部', '燒肉', '拉麵', '早餐', '涮涮鍋', '迴轉壽司'];
     let currentFoodCat = '全部';
 
@@ -2686,7 +2850,7 @@
       });
     }
 
-    /* ========== TAB 3：必買商品與優惠券（無預估總金額與待買剩餘） ========== */
+    /* ==================== TAB 3：必買商品與優惠券（無預估總金額與待買剩餘） ==================== */
     let currentMbView = 'all';
     let currentMbStatus = 'all';
 
@@ -2840,14 +3004,14 @@
       });
     }
 
-    /* ========== TAB 4：站名複製晶片 ========== */
+    /* ==================== TAB 4：站名複製晶片 ==================== */
     function renderQuickStops() {
       const el = document.getElementById('quick-stop-chips');
       el.innerHTML = QUICK_STOPS.map(s => `<button type="button" class="stop-chip" data-copy="${escapeHtml(s)}">📋 ${escapeHtml(s)}</button>`).join('');
       el.querySelectorAll('.stop-chip').forEach(b => b.addEventListener('click', () => copyText(b.dataset.copy)));
     }
 
-    /* ========== TAB 5：工具（勾選清單＋匯率換算） ========== */
+    /* ==================== TAB 5：工具（勾選清單＋匯率換算） ==================== */
     function syncFxValues(from) {
       const rate = parseFloat(document.getElementById('fx-rate').value) || 0.215;
       const taxFree = document.getElementById('fx-taxfree').checked;
@@ -2890,12 +3054,7 @@
       });
     }
 
-    /* ========== 事件綁定 ========== */
-    document.getElementById('app-header').addEventListener('click', e => {
-      triggerHeaderBurst(e.clientX, e.clientY);
-    });
-    window.addEventListener('resize', resizeParticleCanvas);
-
+    /* ==================== 事件綁定 ==================== */
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const target = btn.dataset.tab;
@@ -3152,19 +3311,19 @@
     });
 
     document.getElementById('btn-reset-defaults').addEventListener('click', () => {
-      openConfirm('重置預設資料', '這將清除本機所有自訂紀錄與勾選狀態，並還原為 v2.9 預設清單，確定嗎？', () => {
+      openConfirm('重置預設資料', '這將清除本機所有自訂紀錄與勾選狀態，並還原為 v2.10 預設清單，確定嗎？', () => {
         try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
         state = loadAndMergeState();
         saveState();
         document.getElementById('fx-rate').value = state.exchangeRate;
         document.getElementById('fx-taxfree').checked = state.taxFreePreview;
         renderItinerary(); renderWishlist(); renderFood(); renderMustBuy(); renderCoupons(); renderChecklist(); syncFxValues('jpy');
-        showToast('已重置為 v2.9 預設資料');
+        showToast('已重置為 v2.10 預設資料');
       });
     });
 
-    /* 初始化啟動 */
-    resizeParticleCanvas();
+    /* ==================== 初始化啟動 ==================== */
+    HeaderAnimator.init();
     renderItinerary();
     renderWishlist();
     renderFood();
@@ -3173,7 +3332,6 @@
     renderQuickStops();
     renderChecklist();
     syncFxValues('jpy');
-    animateHeaderParticles();
     const initDay = ITINERARY.find(x => x.day === state.selectedDay) || ITINERARY[0];
     fetchWeather(initDay.city, false);
   </script>
