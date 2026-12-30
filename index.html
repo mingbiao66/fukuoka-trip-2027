@@ -415,6 +415,19 @@
       border-radius: 12px;
       margin-bottom: 10px;
     }
+    .subtabs-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: #E2E8F0;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .subtabs-4 .subtab-btn {
+      font-size: 12.5px;
+      padding: 8px 4px;
+    }
     .subtab-btn {
       border: none;
       background: transparent;
@@ -704,7 +717,7 @@
         </div>
 
         <div id="itinerary-list"></div>
-        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.12</div>
+        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.13</div>
       </section>
 
       <!-- ==================== TAB 2：逛吃（2 子分頁） ==================== -->
@@ -812,9 +825,10 @@
 
       <!-- ==================== TAB 3：必買（無預估總金額與待買剩餘） ==================== -->
       <section id="tab-mustbuy" class="tab-panel">
-        <div class="subtabs-3">
+        <div class="subtabs-4">
           <button type="button" class="subtab-btn active" data-mbview="all">全部</button>
           <button type="button" class="subtab-btn" data-mbview="items">必買商品</button>
+          <button type="button" class="subtab-btn" data-mbview="wallets">皮夾專區</button>
           <button type="button" class="subtab-btn" data-mbview="coupons">優惠券</button>
         </div>
 
@@ -873,6 +887,49 @@
           </form>
 
           <div id="mb-items-container"></div>
+        </div>
+
+        <div id="mb-section-wallets" style="margin-top:14px;">
+          <div class="row-between" style="margin-bottom:8px;">
+            <div>
+              <span style="font-weight:800;font-size:15px;">👛 皮夾專區</span>
+              <span class="muted" id="wallet-count" style="margin-left:6px;">已逛 0 / 6</span>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" id="btn-toggle-wallet-form">+ 新增店家</button>
+          </div>
+
+          <form id="wallet-form" class="card hidden">
+            <div class="section-title" id="wallet-form-title">新增皮夾店家</div>
+            <input type="hidden" id="wallet-edit-id" />
+            <div class="form-group">
+              <label for="wallet-name">店家／品牌名稱 *</label>
+              <input id="wallet-name" class="input" type="text" placeholder="例如：HANDS 博多店" required />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div class="form-group">
+                <label for="wallet-area">區域／天數</label>
+                <input id="wallet-area" class="input" type="text" placeholder="博多(DAY1) / 北九州(DAY5)" />
+              </div>
+              <div class="form-group">
+                <label for="wallet-floor">樓層／櫃位</label>
+                <input id="wallet-floor" class="input" type="text" placeholder="AMU PLAZA 7F / 1F 1937" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="wallet-note">備註（選填）</label>
+              <input id="wallet-note" class="input" type="text" placeholder="推薦款式、預算或挑選重點" />
+            </div>
+            <div class="form-group">
+              <label for="wallet-url">地圖或商品頁連結 URL（選填）</label>
+              <input id="wallet-url" class="input" type="url" placeholder="https://..." />
+            </div>
+            <div class="action-row">
+              <button type="submit" class="btn btn-primary" style="flex:1;">儲存店家</button>
+              <button type="button" class="btn btn-outline" id="btn-cancel-wallet">取消</button>
+            </div>
+          </form>
+
+          <div id="mb-wallets-container"></div>
         </div>
 
         <div id="mb-section-coupons" style="margin-top:14px;">
@@ -1035,7 +1092,7 @@
           </div>
         </div>
 
-        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.12</div>
+        <div class="attribution-footer">資料來源：Open-Meteo (CC BY 4.0) · v2.13</div>
       </section>
     </main>
 
@@ -1078,7 +1135,7 @@
     'use strict';
 
     const STORAGE_KEY = 'fukuoka_trip_app_v2';
-    const SEED_VERSION = 'v2.12';
+    const SEED_VERSION = 'v2.13';
 
     /* ==================== 安全 HTML 跳脫與網址驗證 ==================== */
     function escapeHtml(str) {
@@ -1243,6 +1300,64 @@
       { id: 'cp_aeon', name: 'AEON優惠券', note: 'HappyCoupon 5% OFF（適用全日本 AEON 與 AEON Style）＆ AEON Mall 部分專櫃優惠；訪日外國人限定，可能須出示護照，請勿刪除 Cookie 以免失效', url: 'https://www.welcome-aeon.com/coupon/?lang=zh-CHT' }
     ];
 
+    /* ==================== 預設 6 筆皮夾專區店家 ==================== */
+    const DEFAULT_WALLETS = [
+      {
+        id: 'wlt_01',
+        name: '財布と鞄の専門店 フリースピリッツ 博多店',
+        area: '博多(DAY1)',
+        floor: 'AMU PLAZA博多 7F',
+        note: '與 Tower Records 同層；主打 Boosters 義大利植鞣牛皮短夾，部分款式可刻字',
+        url: 'https://maps.app.goo.gl/z1mWd5wABw3mi3aL8',
+        visited: false
+      },
+      {
+        id: 'wlt_02',
+        name: 'HANDS 博多店',
+        area: '博多(DAY1)',
+        floor: 'AMU PLAZA博多 2F（包包與皮夾專區）',
+        note: '2F 專區可一次試摸栃木皮革、TAKEO KIKUCHI 等多款日系男夾，支援刻字',
+        url: 'https://maps.app.goo.gl/D1Kyr3NvrNgzohG2A',
+        visited: false
+      },
+      {
+        id: 'wlt_03',
+        name: '北九州 OUTLET：TAKEO KIKUCHI',
+        area: '北九州(DAY5)',
+        floor: 'THE OUTLETS KITAKYUSHU 1F 1937',
+        note: 'Outlet 常態折扣 CP 值最高，實用盒型零錢袋／多卡槽男夾首選',
+        url: 'https://store.world.co.jp/s/brand/takeo-kikuchi/category/XK/XK13/?br=BR070&link=FACET&st=1&un=item&so=RCMD:BR',
+        visited: false
+      },
+      {
+        id: 'wlt_04',
+        name: '北九州 OUTLET：COACH',
+        area: '北九州(DAY5)',
+        floor: 'THE OUTLETS KITAKYUSHU 1F 1401',
+        note: '備選參考（男款短夾多無零錢袋，零錢款卡槽較少，現場可實摸確認）',
+        url: 'https://japan.coachoutlet.com/shop/mens/wallets/medium-wallets?page=2',
+        visited: false
+      },
+      {
+        id: 'wlt_05',
+        name: "SAC'S BAR LaLaport 福岡店",
+        area: 'LaLaport(DAY6)',
+        floor: 'LaLaport 福岡 2F',
+        note: '多品牌皮夾專賣店（含 Dakota BLACK LABEL、TAKEO KIKUCHI 等實用款）',
+        url: 'https://maps.app.goo.gl/cMnUXdD5nuZqCZbu9',
+        visited: false
+      },
+      {
+        id: 'wlt_06',
+        name: 'サックスバー 福岡店',
+        area: '天神(DAY7)',
+        floor: '天神地下街 西4番街 B2',
+        note: '天神掃貨最後補買點（多品牌日系真皮短夾）',
+        url: 'https://maps.app.goo.gl/2wUFQTo2k44mUopG7',
+        visited: false
+      }
+    ];
+
     /* ==================== 預設 17 筆鼠逼必去清單 ==================== */
     const DEFAULT_STORES = [
       { id: 'wl_01', order: 1, name: 'サンリオギャラリー 博多店', area: '博多(DAY1)', filterKey: '博多', category: '角色周邊', offRoute: false, note: '博多一番街/博多站周邊 10:00–20:30', mapUrl: 'https://maps.app.goo.gl/26kzEihjTJSGBhJ6A', visited: false },
@@ -1310,13 +1425,14 @@
         day: 1, date: '1/19 (二)', title: 'DAY 1｜初訪先試掃一波', sub: '住宿：Mystays天神（場勘集合地點）', city: 'fukuoka',
         items: [
           {
-            time: '04:30~05:00', isLocked: true, title: '桃園機場(第一航廈)',
-            mode: '開車', note: '★ 出發報到、托運行李',
-            origin: '桃園國際機場第一航廈', dest: '桃園國際機場第一航廈'
+            time: '04:20~05:00', isLocked: true, title: '桃園機場(第一航廈T1)',
+            mode: '開車→桃園P4(T2)→T1', note: '★ 出發報到、托運行李；T2 接駁巴士發車分：06、21、36、51',
+            origin: '桃園國際機場第一航廈', dest: '桃園國際機場第一航廈',
+            links: [{ label: 'T2巴士時刻表 ↗', url: 'https://www.taoyuan-airport.com/api/imagecrop/fileid/3E0D9C13-5F8A-F111-BC2D-0050569094FE' }]
           },
           {
             time: '07:45~11:00', isLocked: true, title: '福岡機場',
-            mode: '星宇航空', note: '飛行抵達福岡機場國際線'
+            mode: '星宇航空 JX842', note: '飛行抵達福岡機場國際線'
           },
           {
             time: '12:30~13:00', isLocked: false, title: '飯店寄放行李（Mystays天神）',
@@ -1336,13 +1452,14 @@
           },
           {
             time: '彈性時間', isLocked: false, fare: '一日券', title: '博多運河城 + 博多車站',
-            mode: '步行 or 地鐵', note: '可順逛鼠逼必去清單（博多區店家）',
+            mode: '步行 or 地鐵', note: '可順逛鼠逼必去清單（博多區店家）＆皮夾專區（AMU PLAZA 7F／2F HANDS）',
             origin: '櫛田神社', dest: '博多駅'
           },
           {
             time: '彈性時間', isLocked: false, fare: '一日券', title: '返回天神',
             mode: '機場線', note: '場勘隔天 KKDay 集合地點',
-            origin: '博多駅', dest: 'ホテルマイステイズ福岡天神'
+            origin: '博多駅', dest: 'ホテルマイステイズ福岡天神',
+            links: [{ label: '場勘集合地點 ↗', url: 'https://maps.app.goo.gl/ejCvan4kZYVdT27e7' }]
           }
         ]
       },
@@ -1390,20 +1507,24 @@
             time: '09:15~09:52', isLocked: true, title: '能古島海島公園',
             fare: '¥230+¥260', mode: '渡輪 > 島內公車',
             note: '船每15分/h · 門票¥1500',
-            links: [{ label: '能古島官網交通 ↗', url: 'https://nokonoshima.com/zh-hant/access' }]
+            links: [
+              { label: '島內公車(去) ↗', url: 'https://jik.nishitetsu.jp/menu?lang=ja&f_list=0001,690160&f_zahyo_flg=0&t_list=0001,690100&t_zahyo_flg=0' },
+              { label: '能古島官網交通 ↗', url: 'https://nokonoshima.com/zh-hant/access' }
+            ]
           },
           {
             time: '12:35~12:48 / 13:21~13:34', isLocked: true, title: '能古渡船場 > 姪浜渡船場',
             fare: '¥260+¥230', mode: '島內公車 > 渡輪',
             note: '船每整點00分開船',
-            links: [{ label: '島內公車時刻 ↗', url: 'https://jik.nishitetsu.jp/busroute?t=14358579201794886882' }]
+            links: [{ label: '島內公車(回) ↗', url: 'https://jik.nishitetsu.jp/route?f_list=0001,690100&f_zahyo_flg=0&t_list=0001,690160&t_zahyo_flg=0&sdate=2024/09/19&stime_h=17&stime_m=05&stime_flg=3&sort=2' }]
           },
           {
-            time: '13:14~13:40', isLocked: false, title: '福岡巨蛋 + 89 Park棒球體驗區',
-            fare: '¥240', mode: '公車300 (九州医療センター)',
+            time: '13:16~13:40', isLocked: false, title: '福岡巨蛋 + 89 Park棒球體驗區',
+            fare: '¥300', mode: '公車300、301 (Pay Pay)',
             note: '棒球體驗區¥1000',
             origin: '能古渡船場', dest: '九州医療センター',
             copy: ['九州医療センター'],
+            links: [{ label: '公車300/301時刻表 ↗', url: 'https://drive.google.com/file/d/1hjHluHu2SOpZZmXNO_BeN5Jszuly8VQj/view?usp=sharing' }],
             backupText: '錯過公車4人搭計程車約¥1,200~1,800。'
           },
           {
@@ -1520,6 +1641,7 @@
             note: '★出發前先看皿倉山即時天氣',
             links: [
               { label: '直達巴士 A ↗', url: 'https://www.sarakurayama-cablecar.co.jp/shuttlebus/' },
+              { label: '直達巴士 B ↗', url: 'https://japantravel.navitime.com/zh-tw/area/jp/timetable/00517543/00080842/?direction=up&date=2027-01-23&move=&next=&type=&summaryLine=' },
               { label: '皿倉山天氣 ↗', url: 'https://www.sarakurayama-cablecar.co.jp/' }
             ]
           },
@@ -1604,7 +1726,10 @@
             time: '07:30~07:45', isLocked: false, title: '步行至西鉄天神高速巴士總站',
             mode: '經福岡三越獅子廣場',
             origin: 'ホテルマイステイズ福岡天神', dest: '西鉄天神高速バスターミナル',
-            links: [{ label: '步行路線 ↗', url: 'https://maps.app.goo.gl/X86uNzavp13NuBh28' }]
+            links: [
+              { label: '巴士總站地圖 ↗', url: 'https://maps.app.goo.gl/3h8rPohNzqVeEF2u8' },
+              { label: '步行路線 ↗', url: 'https://maps.app.goo.gl/X86uNzavp13NuBh28' }
+            ]
           },
           {
             time: '08:10~08:50', isLocked: true, title: '福岡機場國際線',
@@ -1615,13 +1740,14 @@
           },
           {
             time: '12:10~13:50', isLocked: true, title: '桃園機場(第一航廈)',
-            mode: '星宇航空', note: '平安返家'
+            mode: '星宇航空 JX843', note: '平安返家（返抵 T1 可搭航廈接駁巴士至 T2 P4 取車）',
+            links: [{ label: 'T1巴士時刻表 ↗', url: 'https://www.taoyuan-airport.com/api/imagecrop/fileid/3D0D9C13-5F8A-F111-BC2D-0050569094FE' }]
           }
         ]
       }
     ];
 
-    /* ==================== localStorage 載入與非破壞性自動合併（v2.10） ==================== */
+    /* ==================== localStorage 載入與非破壞性自動合併（v2.13） ==================== */
     function loadAndMergeState() {
       let raw = null;
       try {
@@ -1687,6 +1813,22 @@
       );
       const coupons = [...DEFAULT_COUPONS.map(d => ({ ...d })), ...customCp];
 
+      // 4.5 皮夾專區合併（保留已逛狀態與自訂店家）
+      const oldWallets = Array.isArray(s.walletStores) ? s.walletStores : [];
+      const oldWalletById = new Map();
+      oldWallets.forEach(item => { if (item && item.id) oldWalletById.set(item.id, item); });
+      const defaultWalletIds = new Set(DEFAULT_WALLETS.map(d => d.id));
+      const mergedDefaultWallets = DEFAULT_WALLETS.map(def => {
+        const existing = oldWalletById.get(def.id);
+        return existing
+          ? (existing.userEdited ? { ...def, ...existing, visited: !!existing.visited } : { ...def, visited: !!existing.visited })
+          : { ...def };
+      });
+      const customWallets = oldWallets.filter(item =>
+        item && item.id && !defaultWalletIds.has(item.id) && String(item.id).startsWith('wlt_custom_')
+      );
+      const walletStores = [...mergedDefaultWallets, ...customWallets];
+
       // 5. 行前＆隨身勾選清單合併（硬性過濾移除「兒童冒險一日券 ¥100」）
       const expiredPattern = /兒童冒險|こどもぼうけん/;
       const oldCl = Array.isArray(s.checklist) ? s.checklist : [];
@@ -1716,6 +1858,7 @@
         stores,
         restaurants,
         mustBuys,
+        walletStores,
         coupons,
         checklist,
         exchangeRate: Number(s.exchangeRate) || 0.215,
@@ -2895,8 +3038,9 @@
     }
 
     function renderMustBuy() {
-      document.getElementById('mb-section-items').classList.toggle('hidden', currentMbView === 'coupons');
-      document.getElementById('mb-section-coupons').classList.toggle('hidden', currentMbView === 'items');
+      document.getElementById('mb-section-items').classList.toggle('hidden', currentMbView !== 'all' && currentMbView !== 'items');
+      document.getElementById('mb-section-wallets').classList.toggle('hidden', currentMbView !== 'all' && currentMbView !== 'wallets');
+      document.getElementById('mb-section-coupons').classList.toggle('hidden', currentMbView !== 'all' && currentMbView !== 'coupons');
 
       const total = state.mustBuys.length;
       const boughtCount = state.mustBuys.filter(x => x.bought).length;
@@ -2988,6 +3132,72 @@
           openConfirm('刪除必買商品', '確定要刪除這個必買商品嗎？', () => {
             state.mustBuys = state.mustBuys.filter(x => x.id !== b.dataset.id);
             saveState(); renderMustBuy(); showToast('已刪除商品');
+          });
+        });
+      });
+    }
+
+    function renderWallets() {
+      const list = Array.isArray(state.walletStores) ? state.walletStores : [];
+      const visitedCount = list.filter(w => w.visited).length;
+      document.getElementById('wallet-count').textContent = `已逛 ${visitedCount} / ${list.length}`;
+
+      const container = document.getElementById('mb-wallets-container');
+      if (!list.length) {
+        container.innerHTML = '<div class="card muted" style="text-align:center;">目前沒有皮夾店家</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(w => {
+        const u = safeUrl(w.url);
+        const isMap = u && /maps\.app\.goo\.gl|google\.com\/maps/i.test(u);
+        return `
+          <div class="card" style="padding:11px 13px;">
+            <div style="display:flex;align-items:flex-start;gap:10px;">
+              <input type="checkbox" class="wlt-check" data-id="${escapeHtml(w.id)}" ${w.visited ? 'checked' : ''} style="width:19px;height:19px;accent-color:var(--success);margin-top:3px;flex-shrink:0;" />
+              <div style="flex:1;min-width:0;">
+                <div style="font-weight:800;font-size:14.5px;${w.visited ? 'text-decoration:line-through;color:#94A3B8;' : ''}">${escapeHtml(w.name)}</div>
+                <div class="flex-wrap" style="margin-top:4px;">
+                  ${w.area ? `<span class="badge badge-soft">${escapeHtml(w.area)}</span>` : ''}
+                  ${w.floor ? `<span class="badge badge-amber">${escapeHtml(w.floor)}</span>` : ''}
+                </div>
+                ${w.note ? `<div class="it-note">${escapeHtml(w.note)}</div>` : ''}
+                <div class="action-row">
+                  ${u ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(u)}" target="_blank" rel="noopener">${isMap ? '📍 Google 地圖 ↗' : '🔗 商品頁 ↗'}</a>` : ''}
+                  <button type="button" class="btn btn-soft btn-sm wlt-edit" data-id="${escapeHtml(w.id)}">編輯</button>
+                  <button type="button" class="btn btn-danger-outline btn-sm wlt-del" data-id="${escapeHtml(w.id)}">刪除</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      container.querySelectorAll('.wlt-check').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const item = state.walletStores.find(x => x.id === cb.dataset.id);
+          if (item) { item.visited = cb.checked; saveState(); renderWallets(); }
+        });
+      });
+      container.querySelectorAll('.wlt-edit').forEach(b => {
+        b.addEventListener('click', () => {
+          const w = state.walletStores.find(x => x.id === b.dataset.id);
+          if (!w) return;
+          document.getElementById('wallet-form-title').textContent = '編輯皮夾店家';
+          document.getElementById('wallet-edit-id').value = w.id;
+          document.getElementById('wallet-name').value = w.name;
+          document.getElementById('wallet-area').value = w.area || '';
+          document.getElementById('wallet-floor').value = w.floor || '';
+          document.getElementById('wallet-note').value = w.note || '';
+          document.getElementById('wallet-url').value = w.url || '';
+          document.getElementById('wallet-form').classList.remove('hidden');
+          document.getElementById('wallet-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+      container.querySelectorAll('.wlt-del').forEach(b => {
+        b.addEventListener('click', () => {
+          openConfirm('刪除皮夾店家', '確定要從皮夾專區移除這家店嗎？', () => {
+            state.walletStores = state.walletStores.filter(x => x.id !== b.dataset.id);
+            saveState(); renderWallets(); showToast('已刪除皮夾店家');
           });
         });
       });
@@ -3235,6 +3445,35 @@
       saveState(); e.target.reset(); document.getElementById('mb-img-preview-wrap').classList.add('hidden'); e.target.classList.add('hidden'); renderMustBuy();
     });
 
+    document.getElementById('btn-toggle-wallet-form').addEventListener('click', () => {
+      document.getElementById('wallet-form-title').textContent = '新增皮夾店家';
+      document.getElementById('wallet-edit-id').value = '';
+      document.getElementById('wallet-form').reset();
+      document.getElementById('wallet-form').classList.toggle('hidden');
+    });
+    document.getElementById('btn-cancel-wallet').addEventListener('click', () => document.getElementById('wallet-form').classList.add('hidden'));
+    document.getElementById('wallet-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const editId = document.getElementById('wallet-edit-id').value;
+      const payload = {
+        name: document.getElementById('wallet-name').value.trim(),
+        area: document.getElementById('wallet-area').value.trim(),
+        floor: document.getElementById('wallet-floor').value.trim(),
+        note: document.getElementById('wallet-note').value.trim(),
+        url: document.getElementById('wallet-url').value.trim(),
+        userEdited: true
+      };
+      if (editId) {
+        const idx = state.walletStores.findIndex(x => x.id === editId);
+        if (idx !== -1) state.walletStores[idx] = { ...state.walletStores[idx], ...payload };
+        showToast('已更新皮夾店家');
+      } else {
+        state.walletStores.push({ id: 'wlt_custom_' + Date.now(), visited: false, ...payload });
+        showToast('已新增皮夾店家');
+      }
+      saveState(); e.target.reset(); e.target.classList.add('hidden'); renderWallets();
+    });
+
     document.getElementById('btn-toggle-coupon-form').addEventListener('click', () => {
       document.getElementById('coupon-form-title').textContent = '新增優惠券';
       document.getElementById('coupon-edit-id').value = '';
@@ -3324,7 +3563,7 @@
             saveState();
             document.getElementById('fx-rate').value = state.exchangeRate;
             document.getElementById('fx-taxfree').checked = state.taxFreePreview;
-            renderItinerary(); renderWishlist(); renderFood(); renderMustBuy(); renderCoupons(); renderChecklist(); syncFxValues('jpy');
+            renderItinerary(); renderWishlist(); renderFood(); renderMustBuy(); renderWallets(); renderCoupons(); renderChecklist(); syncFxValues('jpy');
             showToast('匯入備份成功！');
           });
         } catch (err) {
@@ -3336,14 +3575,14 @@
     });
 
     document.getElementById('btn-reset-defaults').addEventListener('click', () => {
-      openConfirm('重置預設資料', '這將清除本機所有自訂紀錄與勾選狀態，並還原為 v2.12 預設清單，確定嗎？', () => {
+      openConfirm('重置預設資料', '這將清除本機所有自訂紀錄與勾選狀態，並還原為 v2.13 預設清單，確定嗎？', () => {
         try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
         state = loadAndMergeState();
         saveState();
         document.getElementById('fx-rate').value = state.exchangeRate;
         document.getElementById('fx-taxfree').checked = state.taxFreePreview;
-        renderItinerary(); renderWishlist(); renderFood(); renderMustBuy(); renderCoupons(); renderChecklist(); syncFxValues('jpy');
-        showToast('已重置為 v2.12 預設資料');
+        renderItinerary(); renderWishlist(); renderFood(); renderMustBuy(); renderWallets(); renderCoupons(); renderChecklist(); syncFxValues('jpy');
+        showToast('已重置為 v2.13 預設資料');
       });
     });
 
@@ -3353,6 +3592,7 @@
     renderWishlist();
     renderFood();
     renderMustBuy();
+    renderWallets();
     renderCoupons();
     renderQuickStops();
     renderChecklist();
